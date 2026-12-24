@@ -1,0 +1,102 @@
+ControllCenter Plus 1.2.6-88 · Rootless
+SHA-256 DEB  d2a925e1559b38335c845d85115b440cebd98a6b6f98587537060fdb054a962b
+
+Hai vị trí GIF trong các ô Làm đẹp 2×1
+Mỗi bên có công tắc và lựa chọn riêng. 13 nút có trạng thái dùng được hai
+bộ ba GIF. Nếu trạng thái chưa có hình, chỉ dùng hình mặc định của cùng bên.
+Tắt hoặc bỏ hình mặc định và hình của trạng thái đang dùng để hiện hình gốc.
+
+Danh sách 28 dòng bố cục, số thứ tự nội bộ của ô GIF và các lựa chọn bên phải
+Hai mã Truy cập được hướng dẫn dùng chung ô 36. Ghi chú nhanh có thêm ô 27
+trên máy cung cấp nút đó. Riêng trong danh sách bố cục, AudioModule có nghĩa
+là Thính giác (ô 34). Thanh Âm lượng vẫn dùng ô 6.
+
+OrientationLockModule                          10  default, on, off
+SpokenNotificationsModule                      31  default, on, off
+MuteModule                                     14  default, on, off
+airplaymirroring                               11  default, on, off
+LowPowerModule                                 15  default, on, off
+ReplayKitModule                                16  default, on, off
+ShazamModule                                   17  default, on, off
+FlashlightModule                                8  default, on, off
+CameraModule                                   24  default
+TimerModule                                    20  default, on, off
+AlarmModule                                    21  default
+StopwatchModule                                22  default, on, off
+CalculatorModule                               23  default
+NotesModule                                    26  default
+VoiceMemosModule                               25  default
+WalletModule                                   28  default
+HomeModule                                     29  default
+MagnifierModule                                35  default
+AccessibilityShorcutsModule                    33  default
+TextSizeModule                                 32  default
+GuidedAccessModule                             36  default, on, off
+TVRemoteModule                                 30  default
+NightShiftModule                               41  default, on, off
+AppearanceModule                               13  default, on, off
+AudioModule                                    34  default
+AccessibilityGuidedAccessControlCenterModule   36  default, on, off
+TranslateModule                                49  default
+SafariModule                                   50  default
+
+Biên dịch và kiểm tra trên Linux x86_64, SDK iPhoneOS 16.5, arm64 và arm64e
+bash Tools/build.sh
+bash Tests/check88.sh
+bash Tests/run.sh --host-only
+python3 Tests/verify_package.py <88.deb>
+python3 Tests/verify_overlay.py <88.deb>
+python3 Tests/verify_upgrade88.py <83.deb đến 87.deb> <88.deb>
+
+Gói cài và mô phỏng giải nén trên thư mục mẫu
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-88 com.saoqiang.controllcenter 439 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 53 synthetic theme and preferences files
+PASS 1.2.6-84 to 88, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v88 extractions preserve ten synthetic private GIF folders and per-target settings.
+PASS 1.2.6-85 to 88, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 51 switches and 105 default/on/off settings preserved. New right switches default to OFF.
+PASS 1.2.6-86 to 88, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 1.2.6-87 to 88, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 1.2.6-83 to 88, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+
+Mô phỏng trên máy tính
+Tests/geometry88.c kiểm tra hai vùng, biên chữ, vị trí hình trang trí, độ
+phóng đại và độ lệch. Tests/coverage88.py đối chiếu từng dòng 2×1 với hàm
+nhận diện đã biên dịch, các khóa và ngôn ngữ. Tests/right_jobs88.py chạy
+mã chọn hình và nhận kết quả với hàng đợi giả lập. Tests/gif_binding85.py
+dùng mã của bản 88, lớp giao diện mô phỏng và Tests/right88_cases.h để
+kiểm tra từng bên, hai bên, đổi ảnh và khôi phục lớp khi tắt.
+PASS 2284256 two-sided layouts, 2048 independent variant combinations, four badge regions and caption boundaries.
+PASS all 28 layout entries mapped, Hearing distinct from Volume, Guided Access aliases, Quick Note, 28 right switches, 13 dual-state switches, 54 independent choices.
+PASS 240000 right-side updates, 39075 stale loads ignored, 2316 errors handled, 75693 delivered. No GIF retained on close.
+PASS 512 combinations of default and state GIFs, 3998 atlas budgets. Preserved timing and guard pixels.
+PASS 2000 Dark Mode changes with only right-side variants enabled.
+PASS 10000 Dark Mode changes with duplicate notifications, all GIF fallbacks, selected traits, module signals, Focus and power state.
+PASS 51 named GIF switches, 27 dual-state controls, 105 independent GIF choices, 13 device-specific slots.
+PASS 1000 selected/normal changes with replaced selectedGlyphView inside the round button background.
+PASS 20 settings pages, 374 unique labels and notes, 681 translations. Format specifiers preserved.
+PASS 960 display caps, 100000 paired ring updates at 60 vs 120 Hz.
+PASS 400000 simulated updates, 372266 stale replies ignored, 1684 load failures handled, 27303 deliveries, 64 slots and volume-only process.
+PASS 1000 animated opacity changes under individual Cellular and AirDrop masks, system mask ownership and teardown.
+PASS mixed artwork, shifted CA package, PNG, separate icon, protected decorations, 1000 swaps, 40000 stable layouts and mask ownership.
+PASS 28 slots, 2800 left/right combinations and swaps, dual cutouts, label, dot, badge, foreign mask and full cleanup.
+PASS actual mount and teardown with mock layers: 3940000 stable calls, zero additional transactions or GIF installs, replacement, detach, offset and 64-slot cleanup.
+PASS 80 display scenarios with the production method on 60/120 Hz mock screens, both storage formats, pause and resume.
+
+Kiểm tra các tính năng cũ
+PASS 600000 exact schedules, 65535 positive centisecond delays, all original boundaries including final 1.0.
+PASS 1200 simulated seconds at 60 Hz, regular + capture toggles, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, regular + capture toggles, 1309200 samples with unmodified timeline.
+PASS 1200 simulated seconds at 60 Hz, capture, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, capture, 1309200 samples with unmodified timeline.
+PASS 1x1, saved layout, expansion direction, grouping, split and theme policies
+PASS reversible glow visibility, endpoint resets, invalid samples and 1400 simulated 60/120 Hz reversals
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+
+Giới hạn và kiểm tra thực tế
+Chưa đo trực tiếp trên iPhone với chủ đề đang dùng. Số liệu trên là kiểm tra
+mã và hình học, chưa kiểm tra điểm ảnh hoặc hiệu năng thật của SpringBoard.
+Với hình gộp, mẫu tham chiếu có icon lớn ở khoảng 28% chiều ngang và hình nhỏ
+ở khoảng 73% chiều ngang, 66% chiều cao. Bố cục và lớp mặt nạ tùy chủ đề.
+Nên kiểm tra khi bật từng bên, bật cả hai, tắt cả hai, đổi trạng thái và đổi
+từ 2×1 sang 1×1. Thử lại nền video, viền sáng, nhấn giữ và mở lại bảng.

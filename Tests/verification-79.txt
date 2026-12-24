@@ -1,0 +1,114 @@
+ControllCenter Plus 1.2.6-79 · Rootless · Music Plus
+
+Điều kiện thử
+Các bài thử chạy trên Linux x86_64 với đồng hồ mô phỏng, dữ liệu tổng hợp và đối tượng thay thế cho iOS. Các nhánh chọn nguồn, tính phổ, kiểm tra lớp vẽ và điều phối cửa sổ lấy từ mã sản phẩm. Mô hình hạt dùng hình học và hàm chuyển động của dự án. Vùng biểu tượng được xấp xỉ bằng hình chữ nhật. Các phép đo dưới đây không xác nhận FPS, độ trễ cảm nhận, nhiệt, pin hoặc khả năng cấp phổ trên một iPhone cụ thể. Không có âm thanh hay thông tin bài hát cá nhân trong gói thử.
+
+Đối chiếu 78 và 79
+• Khi buộc các gói từ bộ trộn lặp mức âm trong lúc kênh khác thay đổi, số lần vòng thay đổi trong cửa sổ đánh giá tăng từ 0 lên 35.850/35.850. Với FFT trực tiếp bị đứng, số mẫu thiếu vòng hoặc phổ giảm từ 1.710/3.450 xuống 0. Thử sau giai đoạn chuyển nguồn, không tính độ trễ phát hiện ban đầu. Âm đều vẫn có thể hợp lệ.
+• Phổ trống khi chỉ một dải có năng lượng giảm từ 124/272 xuống 0. Khi cố tình chèn gói im lặng vào giữa vòng và phổ sau 6 ms, số cặp lệch giảm từ 2.000/2.000 xuống 0. Gói mới có hiệu lực ở lượt sau.
+• Mô hình chuyển cửa sổ 85 ms giữ được trạng thái 8.000/8.000 lần. Gián đoạn 170 ms xóa trạng thái 4.000/4.000 lần. Ép cập nhật hình dạng vòng trong khi đang phát không còn chèn trạng thái nghỉ ở 24.000 lượt. Đây là lượt gọi hàm, không phải số khung hình rơi trên điện thoại.
+• Thử hạt với 1, 5, 20 và 50 vị trí, ô 160 × 160 và trình phát 375 × 640. Mỗi mức có 36.000 lượt xen kẽ. Ở mức 1 hạt, số lượt không có tâm hạt khả kiến trong vùng mô hình mở rộng giảm từ 2.002/18.000 xuống 0. Mỗi hạt vẫn có vòng đời hữu hạn. Tín hiệu bằng 0 không sinh hạt.
+• Thử phát 1.200 giây mô phỏng với dữ liệu PCM gồm 15.000 lượt mở rộng, trong đó 6.000 lượt ở 20 Hz và 9.000 ở 30 Hz. Cả hai bản đều không mất mẫu vòng hay phổ khi bộ trộn hoạt động bình thường. Sau 41 đoạn im lặng cả hai đều nhận lại gói có tiếng đầu tiên. Bài thử độc lập 7.200 giây dùng nhiều cấu hình và 153 lần ngắt, kiểm tra đường truyền của bộ trộn.
+• Thử 36.000 lần yêu cầu khi quay với 239 lần đổi giữa 24 và 51 cột, không bật kiểu cột bìa riêng. Theo độ rộng yêu cầu, số từ dữ liệu 64 bit ước tính giảm từ 504.933 xuống 324.000, tương đương 35,8%. Chưa tính phần điều khiển, thông báo và độ trễ truyền. Giữ kênh 48 dải kèm RMS khi cần.
+• Kiểu quỹ đạo khi vẽ đủ mặt trước và sau giảm số thao tác kẻ nét từ 510 xuống 322, không tính hạt và chấm. Bộ thử so các đỉnh, màu, độ mờ và độ rộng trong mô hình. Nối nhiều đoạn thành một đường có thể làm thay đổi nhẹ nét ở điểm nối.
+• Đã chạy bộ kiểm tra trên máy phát triển và kiểm tra bộ nhớ phần C bằng AddressSanitizer, UndefinedBehaviorSanitizer. Tắt LeakSanitizer. Clang Static Analyzer không báo lỗi trên 7 tệp Objective-C được kiểm tra gồm trình đọc, hiệu ứng, trình phát và cài đặt. Kiểm tra nâng cấp bằng giải nén và so sánh dữ liệu mẫu. Chưa cài trên thiết bị.
+
+Đo riêng phần tính âm thanh
+Chạy Tests/bench79.c bằng GCC 14.2, -O3 -march=native, ba lần. Mỗi lần lấy trung vị 9 cặp chạy xen kẽ, mỗi bên 8.192 gói sau làm nóng. Dùng bộ trộn, hàm tạo vòng và phổ thông thường với độ rộng cố định. Số đo bỏ qua giao tiếp giữa các tiến trình, vẽ, video nền, thu màn hình và quản lý nhiệt. Tổng giá trị vòng trùng nhau. Phổ mới giữ các đỉnh hẹp nên tổng giá trị cột có thể khác.
+
+Linux CPU arithmetic, 24 columns, 9 x 8192 packets, median usec/packet v78 6.755, v79 5.778, change -14.5%, identical ring sums 110944, bar sums 24827 and 30048.
+Linux CPU arithmetic, 51 columns, 9 x 8192 packets, median usec/packet v78 6.132, v79 5.512, change -10.1%, identical ring sums 110944, bar sums 33887 and 43093.
+Linux CPU arithmetic, 24 columns, 9 x 8192 packets, median usec/packet v78 5.563, v79 5.211, change -6.3%, identical ring sums 110944, bar sums 24827 and 30048.
+Linux CPU arithmetic, 51 columns, 9 x 8192 packets, median usec/packet v78 5.932, v79 5.171, change -12.8%, identical ring sums 110944, bar sums 33887 and 43093.
+Linux CPU arithmetic, 24 columns, 9 x 8192 packets, median usec/packet v78 5.620, v79 5.384, change -4.2%, identical ring sums 110944, bar sums 24827 and 30048.
+Linux CPU arithmetic, 51 columns, 9 x 8192 packets, median usec/packet v78 5.983, v79 5.187, change -13.3%, identical ring sums 110944, bar sums 33887 and 43093.
+
+Kết quả từ Tests/music79.sh với cây mã 78 để đối chiếu
+
+v78 zero paths inserted during active resize 24000/24000, initial and expired states correctly initialized.
+v78 85 ms moves retaining effect state 0/8000, 170 ms moves clearing state 4000/4000. PASS 12003 clocks created, 12003 invalidated, 3 reader starts, 3 stops, power and close.
+No IPC reply, simulated native measurements: 360 windows, 357 local, 357 ring+columns, 357 level changes, 274 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v78 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v78 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v78 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17949 level changes, 13752 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+Single-band tests with empty columns 124/272, split-frame mismatches 2000/2000.
+v78 replay mixer 36000 ticks, 239 resizes: test window 35850, varying ring 0, alternate live data 0, ring/column gaps 0, particle requests 17926, restored 60/60.
+v78 replay native FFT 3600 ticks, 23 resizes: test window 3450, varying ring 0, alternate live data 0, ring/column gaps 1710, particle requests 2300, restored 60/60.
+v78 recording, 36000 changing packets and 239 resizes, modeled data words at requested widths 504933.
+PASS custom 48-band RMS, steady tone and 120/121 ms edge, normal width restored.
+v78 1200 s PCM replay 33000 ticks, 15000 expanded, 6000 at 20 Hz, 31880 audible, 31880 changing ring, 0 empty ring or columns, 24642 particle requests, 1120 silent, first packet restored 41/41.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+v79 zero paths inserted during active resize 0/24000, initial and expired states correctly initialized.
+v79 85 ms moves retaining effect state 8000/8000, 170 ms moves clearing state 4000/4000. PASS 12003 clocks created, 12003 invalidated, 3 reader starts, 3 stops, power and close.
+No IPC reply, simulated native measurements: 360 windows, 357 local, 357 ring+columns, 357 level changes, 274 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v79 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v79 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v79 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17949 level changes, 13752 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+Single-band tests with empty columns 0/272, split-frame mismatches 0/2000.
+v79 replay mixer 36000 ticks, 239 resizes: test window 35850, varying ring 35850, alternate live data 35850, ring/column gaps 0, particle requests 27382, restored 60/60.
+v79 replay native FFT 3600 ticks, 23 resizes: test window 3450, varying ring 3450, alternate live data 3450, ring/column gaps 0, particle requests 2632, restored 60/60.
+v79 recording, 36000 changing packets and 239 resizes, modeled data words at requested widths 324000.
+PASS custom 48-band RMS, steady tone and 120/121 ms edge, normal width restored.
+v79 1200 s PCM replay 33000 ticks, 15000 expanded, 6000 at 20 Hz, 31880 audible, 31880 changing ring, 0 empty ring or columns, 24642 particle requests, 1120 silent, first packet restored 41/41.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+PASS actual repair methods, 10000 detached and 10000 hidden layer/mask cycles, 50 particles, both ink modes, zero transactions for intact or paused layers.
+v78 limit=1 expanded=0 badge overlaps 0, invisible births 231/915, empty ticks 1198/18000, longest gap 6.
+v78 limit=1 expanded=1 badge overlaps 1361, invisible births 14/628, empty ticks 2002/18000, longest gap 49.
+v78 limit=5 expanded=0 badge overlaps 0, invisible births 1256/4679, empty ticks 7/18000, longest gap 1.
+v78 limit=5 expanded=1 badge overlaps 6310, invisible births 43/3109, empty ticks 0/18000, longest gap 0.
+v78 limit=20 expanded=0 badge overlaps 0, invisible births 4826/17648, empty ticks 0/18000, longest gap 0.
+v78 limit=20 expanded=1 badge overlaps 24024, invisible births 199/12227, empty ticks 0/18000, longest gap 0.
+v78 limit=50 expanded=0 badge overlaps 0, invisible births 6159/22618, empty ticks 0/18000, longest gap 0.
+v78 limit=50 expanded=1 badge overlaps 44669, invisible births 416/22586, empty ticks 0/18000, longest gap 0.
+v79 limit=1 expanded=0 badge overlaps 0, invisible births 0/635, empty ticks 0/18000, longest gap 0.
+v79 limit=1 expanded=1 badge overlaps 0, invisible births 0/617, empty ticks 0/18000, longest gap 0.
+v79 limit=5 expanded=0 badge overlaps 0, invisible births 0/3545, empty ticks 0/18000, longest gap 0.
+v79 limit=5 expanded=1 badge overlaps 0, invisible births 0/3294, empty ticks 0/18000, longest gap 0.
+v79 limit=20 expanded=0 badge overlaps 0, invisible births 0/13743, empty ticks 0/18000, longest gap 0.
+v79 limit=20 expanded=1 badge overlaps 0, invisible births 0/12855, empty ticks 0/18000, longest gap 0.
+v79 limit=50 expanded=0 badge overlaps 0, invisible births 0/22617, empty ticks 0/18000, longest gap 0.
+v79 limit=50 expanded=1 badge overlaps 0, invisible births 0/22590, empty ticks 0/18000, longest gap 0.
+PASS 13056 isolated-band projections, 1..96 columns, silent input zero, no spill.
+PASS 6000 orbit frames front+rear, 3696000 identical segments and dots, line strokes excluding sparks 3060000 -> 1932000 (510 -> 322 per frame).
+PASS 1920 spectrum selections: 1..96 columns, mixed album bars, two sources, silence, wait and BPM-only
+Version: 1.2.6-79
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+Kiểm tra DEB và nâng cấp
+
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-79 com.saoqiang.controllcenter 200 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 50 synthetic theme and preferences files
+PASS iphoneos-arm64 1.2.6-78 to 1.2.6-79 and repeat extraction, 1 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 15 media selections, horizontal, vertical and shared Volume, 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+Identical paths and file modes for 18 files including control.
+Changed files
+DEBIAN/control
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/Info.plist
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/MusicPlus
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/ControllCenterPlusPrefs
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/Info.plist
+Unchanged CCPMRemote.dylib d949788bb8246c8ea15f0eaf2c47d277230b51af0703e0034d8b0d3937139717
+Unchanged CCPMMixer.dylib 38db6f86b8bbd8f110347c71cbc198ad18d70c9a577fc73b5b9204f15db7f58d
+Unchanged ControllCenterPlus.dylib cee58162947f4714d50f3615621c76b50acfdc9d220c56cc0db952332e7b26ae
+ControllCenterPlus-1.2.6-78-Rootless.deb 854384 bytes, SHA256 4f618596460856699ccd34dd747337eaa3f8fdc0437f700d45c8cecb82bb6c78
+ControllCenterPlus-1.2.6-78-Rootless-SRC.zip 1495323 bytes, SHA256 e3f13df66d382751012e57d607d0cc3783f0e2fa6e47b4a5471b393365c6222b
+ControllCenterPlus-1.2.6-79-Rootless.deb 857668 bytes, SHA256 4033b343a17ab4263dbd0f7c1350346f3edce661789da7cc9225571f0e7e1a05

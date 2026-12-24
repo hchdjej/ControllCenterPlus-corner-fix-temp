@@ -1,0 +1,20 @@
+ControllCenter Plus 1.2.6-83 · Rootless · Phạm vi kiểm tra
+SHA-256 của DEB phát hành
+094108b7720312c7c63cb67006461022f04275c84a040e851b6e6fa32dfb64ae
+
+Thời gian và lưu trữ GIF
+• Kiểm tra 600.000 lịch phát, tất cả 65.535 giá trị thời gian dương theo đơn vị 1/100 giây và mốc kết thúc vòng lặp.
+• Thử bố cục từ 2 đến 2.000 khung. Kiểm tra từng điểm ảnh của 7 ảnh ghép, kể cả phần viền. Giới hạn 4.198.412 byte áp dụng cho tệp đã xử lý của một GIF.
+• So sánh mốc phát tính bằng mã C của dự án với thời lượng đọc bằng Pillow trên 10 tệp GIF tổng hợp. Mẫu 100 hình/giây có 2.000 khung trong 20 giây. Mẫu có tốc độ trung bình 60 hình/giây có 480 khung trong 8 giây.
+• Mô phỏng đồng hồ 60 và 120 Hz khi bật, tắt quay màn hình. Lịch phát không thay đổi. Thử phương thức hiển thị Objective-C trong 40 tình huống với lớp đồ hoạ giả lập, cả hai kiểu lưu, tạm dừng và tiếp tục.
+• 640.000 lượt cập nhật khi nội dung ổn định không tạo thêm giao dịch lớp hoặc cài lại GIF. Kiểm tra thay ảnh, tháo lớp, vị trí và dọn cả 9 ô. Kiểm tra 9 GIF mẫu qua FFmpeg.
+
+Gói cài đặt và hồi quy
+• Gói iphoneos-arm64, 10 phần mã đã ký cho arm64 và arm64e, 214 mục cài đặt. Kiểm tra cài đè mô phỏng bằng giải nén từ bản 80, 81 và 82, kể cả lặp lại. Kiểm tra tệp media, tuỳ chọn, thư mục GIF và quyền tệp.
+• So với bản 82, cấu hình giao diện và các tệp nhị phân Music Plus, âm thanh giữ nguyên. Các bộ thử cho video nền, thao tác vuốt, bố cục, âm lượng, màu, chủ đề và Music Plus đã chạy thành công.
+
+Giới hạn
+Đây là kiểm tra trên Linux, không chạy SpringBoard hoặc bộ ghi màn hình thật. Các mốc thời gian chính xác trong mô hình không bảo đảm máy luôn hiển thị được mọi khung. Chưa đo điện năng, nhiệt độ, CPU/GPU, dung lượng RAM hay tần số quét thực trên iPhone. Không cần bật chế độ quay để giữ lịch phát gốc. Khi bật Giảm chuyển động hoặc máy quá nóng, GIF hiển thị hình tĩnh.
+
+Thử trên iPhone
+Sau khi cài và respring, nhập lại ảnh gốc nếu bản cũ từng bỏ khung hoặc thay thời lượng. Thử lần lượt một và chín ô khi mở, mở rộng, vuốt đóng, bật và tắt ghi hình. Đối chiếu thời gian mỗi vòng, kiểm tra thao tác trên các mô-đun, phát nhạc, video nền và các công tắc cũ. Kiểm tra khi tắt GIF để có mốc so sánh mức sử dụng tài nguyên.

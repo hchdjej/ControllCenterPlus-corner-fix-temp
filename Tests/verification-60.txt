@@ -1,0 +1,38 @@
+ControllCenter Plus 1.2.6-60 · MusicPlus · Rootless
+ControllCenterPlus-1.2.6-60-MusicPlus-Rootless.deb
+SHA-256  6394d1605fbe6115c5ee0e77e808a29e9c2ed7612733e4126904f59133f2a580
+
+Gói iphoneos-arm64 cho iOS 15 trở lên
+Clang 22, iPhoneOS 16.5 SDK, hai kiến trúc arm64 và arm64e.
+Mã gói com.saoqiang.controllcenter
+Ô nhạc com.saoqiang.controllcenter.musicplus
+
+Kết quả trên máy build
+
+PASS  754.032 bố cục thu gọn, 4 cỡ và 11 thông số chỉnh vị trí, kích thước
+PASS  174.581 khung mở rộng, 8.192 chuỗi chuyển trạng thái và khôi phục ô
+PASS  1.574.272 phép kiểm tra bộ đếm thời gian, thứ tự phản hồi, tua, tạm dừng
+PASS  Kiểm tra ASan và UBSan cho các chương trình C trong Tests/sanitize.sh
+PASS  1.200 lượt mô phỏng các nút nhạc, thay PNG, CA, bộ đệm và về biểu tượng mặc định
+PASS  1.000 lần cập nhật trạng thái thanh trượt và 100 vòng đổi chủ đề trong mô hình
+PASS  Gói có 132 mục cài đặt. Đã kiểm tra đường dẫn, kiến trúc và chữ ký 6 phần mã Mach-O
+PASS  Giải nén hai lần giữ nguyên 38 tệp chủ đề và tùy chọn mẫu
+PASS  So sánh khi giải nén nâng cấp từ 58 và 59, giữ 12 tệp FlexMusic độc lập
+
+Lệnh kiểm tra từ thư mục mã nguồn
+
+  bash Tools/build.sh
+  bash Tests/run.sh "$DEB"
+  bash Tests/sanitize.sh
+  bash Tests/theme36.sh
+  bash Tests/music_transport.sh
+  python3 -B Tests/music_upgrade.py "$DEB_58" "$DEB" "$FLEX_R6"
+  python3 -B Tests/music_upgrade.py "$DEB_59" "$DEB" "$FLEX_R6"
+
+DEB là đường dẫn gói 60. Các lệnh so sánh dùng thêm gói Rootless cũ và FlexMusic R6.
+Hai lệnh thử giao diện mô phỏng dùng clang với runtime Objective-C trên Linux.
+Khi dùng libobjc2 có thể đặt OBJC_INCLUDE tới thư mục chứa objc và OBJC_LIB tới libobjc.so.
+
+Các kiểm tra này không thay thế việc thử trên thiết bị. Cần xác nhận CCSupport,
+nhấn giữ và thu gọn khi xoay máy, hiệu ứng viền, chủ đề cá nhân, bìa, phát và tua,
+đầu ra AirPlay và âm lượng trên iPhone jailbreak. Xem README.md để thử từng bước.

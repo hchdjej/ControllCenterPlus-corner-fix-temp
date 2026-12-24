@@ -1,0 +1,12 @@
+normal v79 n=125078348 concurrent_options=40782977 unavailable=13785111 missing_or_false=0 expired=0 held_while_fresher=17455025 behind_64ms=12812565 source_switches=5923040
+normal v80 n=125078348 concurrent_options=40782977 unavailable=13785111 missing_or_false=0 expired=0 held_while_fresher=17455025 behind_64ms=12812565 source_switches=5923040
+recording_compact v79 n=468526636 concurrent_options=146358775 unavailable=52670930 missing_or_false=0 expired=0 held_while_fresher=44882627 behind_64ms=49739546 source_switches=32592102
+recording_compact v80 n=468526636 concurrent_options=146358775 unavailable=52670930 missing_or_false=0 expired=0 held_while_fresher=4028060 behind_64ms=0 source_switches=16892443
+recording_expanded_cool v79 n=1054736732 concurrent_options=330541130 unavailable=118394739 missing_or_false=0 expired=0 held_while_fresher=104073644 behind_64ms=116928153 source_switches=67668663
+recording_expanded_cool v80 n=1054736732 concurrent_options=330541130 unavailable=118394739 missing_or_false=0 expired=0 held_while_fresher=9791738 behind_64ms=0 source_switches=38489543
+recording_expanded_hot v79 n=351658284 concurrent_options=108549884 unavailable=39991413 missing_or_false=0 expired=0 held_while_fresher=30575197 behind_64ms=32271733 source_switches=30073635
+recording_expanded_hot v80 n=351658284 concurrent_options=108549884 unavailable=39991413 missing_or_false=0 expired=0 held_while_fresher=2299288 behind_64ms=0 source_switches=12161593
+recording_expanded_all v79 n=1406395016 concurrent_options=439091014 unavailable=158386152 missing_or_false=0 expired=0 held_while_fresher=134648841 behind_64ms=149199886 source_switches=97742298
+recording_expanded_all v80 n=1406395016 concurrent_options=439091014 unavailable=158386152 missing_or_false=0 expired=0 held_while_fresher=12091026 behind_64ms=0 source_switches=50651136
+all v79 n=2000000000 concurrent_options=626232766 unavailable=224842193 missing_or_false=0 expired=0 held_while_fresher=196986493 behind_64ms=211751997 source_switches=136257440
+all v80 n=2000000000 concurrent_options=626232766 unavailable=224842193 missing_or_false=0 expired=0 held_while_fresher=33574111 behind_64ms=12812565 source_switches=73466619

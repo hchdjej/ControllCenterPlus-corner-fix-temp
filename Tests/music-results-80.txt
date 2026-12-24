@@ -1,0 +1,280 @@
+MUSIC PLUS 1.2.6-80 · Nhật ký thử bổ sung trên Linux
+
+Các bài thử có nhãn 78 so sánh với nhánh cũ trước 79. Bài thử hạt 79 với 80 dùng riêng surface80.c và pairs80.c. Kết quả đo CPU trong lần chạy music80.sh bên dưới có thể bị ảnh hưởng bởi các tác vụ khác. Phần cuối ghi lần đo riêng sau bài thử dài.
+
+v79 zero paths inserted during active resize 0/24000, initial and expired states correctly initialized.
+v79 85 ms moves retaining effect state 8000/8000, 170 ms moves clearing state 4000/4000. PASS 12003 clocks created, 12003 invalidated, 3 reader starts, 3 stops, power and close.
+No IPC reply, simulated native measurements: 360 windows, 357 local, 357 ring+columns, 357 level changes, 274 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v79 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v79 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v79 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17949 level changes, 13752 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+Single-band tests with empty columns 0/272, split-frame mismatches 0/2000.
+v79 replay mixer 36000 ticks, 239 resizes: test window 35850, varying ring 35850, alternate live data 35850, ring/column gaps 0, particle requests 27382, restored 60/60.
+v79 replay native FFT 3600 ticks, 23 resizes: test window 3450, varying ring 3450, alternate live data 3450, ring/column gaps 0, particle requests 2632, restored 60/60.
+v79 recording, 36000 changing packets and 239 resizes, modeled data words at requested widths 324000.
+PASS custom 48-band RMS, steady tone and 120/121 ms edge, normal width restored.
+v79 1200 s PCM replay 33000 ticks, 15000 expanded, 6000 at 20 Hz, 31880 audible, 31880 changing ring, 0 empty ring or columns, 24642 particle requests, 1120 silent, first packet restored 41/41.
+v79 reordered, expired, foreign-session and future packets. 2000/4000 rollbacks, 2000 changes, 1000 gaps. All 4000 expired inputs released.
+v79 controller with jitter 28-38ms fresh=18000/36000 blank=1. 120 Hz offers in 100s accepted=2999.
+v79 20 Hz missing: 16800 interruption ticks, blank 120, duplicate ring 240, duplicate columns 240, local 16440, switches 240, recovery 120/120, expired 0, particle requests 25627.
+v79 20 Hz 5 Hz identical: 16800 interruption ticks, blank 120, duplicate ring 8400, duplicate columns 8400, local 4080, switches 8280, recovery 120/120, expired 0, particle requests 26416.
+v79 20 Hz 5 Hz varying: 16800 interruption ticks, blank 120, duplicate ring 8400, duplicate columns 8400, local 4080, switches 8280, recovery 120/120, expired 0, particle requests 26588.
+v79 20 Hz FFT outage with live analyzer: 6000 ticks, blank 0, held 300, current 5700.
+v79 20 Hz controller outage with live analyzer: 6000 ticks, blank 150, held 300, current 5550.
+v79 30 Hz missing: 25200 interruption ticks, blank 120, duplicate ring 360, duplicate columns 360, local 24720, switches 240, recovery 120/120, expired 0, particle requests 25829.
+v79 30 Hz 5 Hz identical: 25200 interruption ticks, blank 120, duplicate ring 12600, duplicate columns 12600, local 8280, switches 8400, recovery 120/120, expired 0, particle requests 27081.
+v79 30 Hz 5 Hz varying: 25200 interruption ticks, blank 120, duplicate ring 12600, duplicate columns 12600, local 8280, switches 8400, recovery 120/120, expired 0, particle requests 27097.
+v79 30 Hz FFT outage with live analyzer: 9000 ticks, blank 0, held 450, current 8550.
+v79 30 Hz controller outage with live analyzer: 9000 ticks, blank 150, held 450, current 8400.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+v80 zero paths inserted during active resize 0/24000, initial and expired states correctly initialized.
+v80 85 ms moves retaining effect state 8000/8000, 170 ms moves clearing state 4000/4000. PASS 12003 clocks created, 12003 invalidated, 3 reader starts, 3 stops, power and close.
+No IPC reply, simulated native measurements: 360 windows, 357 local, 357 ring+columns, 357 level changes, 274 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v80 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v80 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v80 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 742 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17949 level changes, 13752 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+Single-band tests with empty columns 0/272, split-frame mismatches 0/2000.
+v80 replay mixer 36000 ticks, 239 resizes: test window 35850, varying ring 35850, alternate live data 35850, ring/column gaps 0, particle requests 27382, restored 60/60.
+v80 replay native FFT 3600 ticks, 23 resizes: test window 3450, varying ring 3450, alternate live data 3450, ring/column gaps 0, particle requests 2632, restored 60/60.
+v80 recording, 36000 changing packets and 239 resizes, modeled data words at requested widths 324000.
+PASS custom 48-band RMS, steady tone and 120/121 ms edge, normal width restored.
+v80 1200 s PCM replay 33000 ticks, 15000 expanded, 6000 at 20 Hz, 31880 audible, 31880 changing ring, 0 empty ring or columns, 24642 particle requests, 1120 silent, first packet restored 41/41.
+v80 reordered, expired, foreign-session and future packets. 0/4000 rollbacks, 0 changes, 0 gaps. All 4000 expired inputs released.
+v80 controller with jitter 28-38ms fresh=35999/36000 blank=1. 120 Hz offers in 100s accepted=3000.
+v80 20 Hz missing: 16800 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 16560, switches 120, recovery 120/120, expired 0, particle requests 25849.
+v80 20 Hz 5 Hz identical: 16800 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 16440, switches 120, recovery 120/120, expired 0, particle requests 25761.
+v80 20 Hz 5 Hz varying: 16800 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 16440, switches 120, recovery 120/120, expired 0, particle requests 25816.
+v80 20 Hz FFT outage with live analyzer: 6000 ticks, blank 0, held 150, current 5850.
+v80 20 Hz controller outage with live analyzer: 6000 ticks, blank 0, held 300, current 5700.
+v80 30 Hz missing: 25200 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 24960, switches 120, recovery 120/120, expired 0, particle requests 26023.
+v80 30 Hz 5 Hz identical: 25200 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 24840, switches 120, recovery 120/120, expired 0, particle requests 25882.
+v80 30 Hz 5 Hz varying: 25200 interruption ticks, blank 0, duplicate ring 240, duplicate columns 240, local 24840, switches 120, recovery 120/120, expired 0, particle requests 25892.
+v80 30 Hz FFT outage with live analyzer: 9000 ticks, blank 0, held 150, current 8850.
+v80 30 Hz controller outage with live analyzer: 9000 ticks, blank 0, held 300, current 8700.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+PASS actual repair methods, 10000 detached and 10000 hidden layer/mask cycles, 50 particles, both ink modes, zero transactions for intact or paused layers.
+v78 limit=1 expanded=0 badge overlaps 0, invisible births 231/915, empty ticks 1198/18000, longest gap 6.
+v78 limit=1 expanded=1 badge overlaps 1361, invisible births 14/628, empty ticks 2002/18000, longest gap 49.
+v78 limit=5 expanded=0 badge overlaps 0, invisible births 1256/4679, empty ticks 7/18000, longest gap 1.
+v78 limit=5 expanded=1 badge overlaps 6310, invisible births 43/3109, empty ticks 0/18000, longest gap 0.
+v78 limit=20 expanded=0 badge overlaps 0, invisible births 4826/17648, empty ticks 0/18000, longest gap 0.
+v78 limit=20 expanded=1 badge overlaps 24024, invisible births 199/12227, empty ticks 0/18000, longest gap 0.
+v78 limit=50 expanded=0 badge overlaps 0, invisible births 6159/22618, empty ticks 0/18000, longest gap 0.
+v78 limit=50 expanded=1 badge overlaps 44669, invisible births 416/22586, empty ticks 0/18000, longest gap 0.
+v80 limit=1 expanded=0 badge overlaps 0, invisible births 0/635, empty ticks 0/18000, longest gap 0.
+v80 limit=1 expanded=1 badge overlaps 0, invisible births 0/617, empty ticks 0/18000, longest gap 0.
+v80 limit=5 expanded=0 badge overlaps 0, invisible births 0/3433, empty ticks 0/18000, longest gap 0.
+v80 limit=5 expanded=1 badge overlaps 0, invisible births 0/3228, empty ticks 0/18000, longest gap 0.
+v80 limit=20 expanded=0 badge overlaps 0, invisible births 0/13277, empty ticks 0/18000, longest gap 0.
+v80 limit=20 expanded=1 badge overlaps 0, invisible births 0/12679, empty ticks 0/18000, longest gap 0.
+v80 limit=50 expanded=0 badge overlaps 0, invisible births 0/22614, empty ticks 0/18000, longest gap 0.
+v80 limit=50 expanded=1 badge overlaps 0, invisible births 0/22588, empty ticks 0/18000, longest gap 0.
+PASS 13056 isolated-band projections, 1..96 columns, silent input zero, no spill.
+PASS 6000 orbit frames front+rear, 3696000 identical segments and dots, line strokes excluding sparks 3060000 -> 1932000 (510 -> 322 per frame).
+PASS 1920 spectrum selections: 1..96 columns, mixed album bars, two sources, silence, wait and BPM-only
+Version: 1.2.6-80
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+v79 local FFT jitter accepted 18001/36000. Duplicate and stopped callbacks rejected.
+v79 remote FFT jitter accepted 18001/36000. Duplicate and stopped callbacks rejected.
+v79 mixer jitter. Accepted 18001/36000. Independent publisher delivered 18000/35999 polls.
+v80 local FFT jitter accepted 36000/36000. Duplicate and stopped callbacks rejected.
+v80 remote FFT jitter accepted 36000/36000. Duplicate and stopped callbacks rejected.
+v80 mixer jitter. Accepted 36000/36000. Independent publisher delivered 35999/35999 polls.
+44100  128 n=242760 fresh=236454->236518 accepted=255654->255660 maxAge=31->31ms
+44100  256 n=242760 fresh=225361->228698 accepted=234346->244875 maxAge=34->34ms
+44100  480 n=242760 fresh=234915->234915 accepted=249956->249956 maxAge=32->32ms
+44100  512 n=242760 fresh=225357->226810 accepted=234335->244854 maxAge=34->34ms
+44100  960 n=242760 fresh=185892->203271 accepted=187464->244788 maxAge=43->43ms
+44100 1024 n=242760 fresh=174262->201056 accepted=175742->244285 maxAge=46->46ms
+44100 2048 n=242760 fresh=174276->174276 accepted=175711->175711 maxAge=46->46ms
+48000  128 n=242760 fresh=236324->236324 accepted=255074->255082 maxAge=31->31ms
+48000  256 n=242760 fresh=236326->236326 accepted=255070->255070 maxAge=31->31ms
+48000  480 n=242760 fresh=201883->225664 accepted=204058->244862 maxAge=39->39ms
+48000  512 n=242760 fresh=236328->236328 accepted=255057->255057 maxAge=31->31ms
+48000  960 n=242760 fresh=201883->211411 accepted=204038->244838 maxAge=39->39ms
+48000 1024 n=242760 fresh=189669->205218 accepted=191285->244836 maxAge=42->42ms
+48000 2048 n=242760 fresh=189680->189680 accepted=191252->191252 maxAge=42->42ms
+20 Hz over 1200s. v79 accepted 24000, v80 accepted 24000, max gap 50 ms.
+24 Hz over 1200s. v79 accepted 28800, v80 accepted 28800, max gap 42 ms.
+25 Hz over 1200s. v79 accepted 30000, v80 accepted 30000, max gap 40 ms.
+30 Hz over 1200s. v79 accepted 36000, v80 accepted 36000, max gap 34 ms.
+48 Hz over 1200s. v79 accepted 28800, v80 accepted 36000, max gap 42 ms.
+50 Hz over 1200s. v79 accepted 30000, v80 accepted 36000, max gap 40 ms.
+60 Hz over 1200s. v79 accepted 36000, v80 accepted 36000, max gap 34 ms.
+90 Hz over 1200s. v79 accepted 36000, v80 accepted 36000, max gap 34 ms.
+100 Hz over 1200s. v79 accepted 30000, v80 accepted 36000, max gap 40 ms.
+120 Hz over 1200s. v79 accepted 36000, v80 accepted 36001, max gap 41 ms.
+240 Hz over 1200s. v79 accepted 36000, v80 accepted 36001, max gap 34 ms.
+1000 Hz over 1200s. v79 accepted 38710, v80 accepted 36001, max gap 34 ms.
+30 Hz jitter over 1200s. v79 accepted 18001, v80 accepted 36000, max gap 38 ms.
+PASS 36000 ticks at 30 Hz with 5 Hz samples reported 5 Hz. Source switch, silence and layout reset OK.
+PASS 200000 mixed clipping tests. 100000 visible path changes and 100000 invisible raw changes skipped.
+218x225 v79 clipped 0, v80 clipped 0 / 16384.
+240x244 v79 clipped 196, v80 clipped 0 / 16384.
+260x266 v79 clipped 14, v80 clipped 0 / 16384.
+280x295 v79 clipped 0, v80 clipped 0 / 16384.
+320x292 v79 clipped 28, v80 clipped 0 / 16384.
+335x345 v79 clipped 0, v80 clipped 0 / 16384.
+350x345 v79 clipped 0, v80 clipped 0 / 16384.
+350x272 v79 clipped 158, v80 clipped 0 / 16384.
+310x320 v79 clipped 0, v80 clipped 0 / 16384.
+360x341 v79 clipped 0, v80 clipped 0 / 16384.
+390x380 v79 clipped 0, v80 clipped 0 / 16384.
+430x450 v79 clipped 0, v80 clipped 0 / 16384.
+110x110 v79 clipped 720, v80 clipped 0 / 16384.
+120x130 v79 clipped 434, v80 clipped 0 / 16384.
+140x144 v79 clipped 292, v80 clipped 0 / 16384.
+158x150 v79 clipped 252, v80 clipped 0 / 16384.
+180x120 v79 clipped 648, v80 clipped 0 / 16384.
+200x148 v79 clipped 264, v80 clipped 0 / 16384.
+255x175 v79 clipped 9, v80 clipped 0 / 16384.
+325x192 v79 clipped 9, v80 clipped 0 / 16384.
+155x260 v79 clipped 12, v80 clipped 0 / 16384.
+161x168 v79 clipped 0, v80 clipped 0 / 16384.
+PASS 360448 pairs. v79 clipped 3036 faint 3053. v80 clipped 0 faint 0.
+PASS 100000 updates, 1..4 substeps, bitwise identical envelopes, 72 tips, energy, zoom, particles-only energy.
+Linux CPU 30 Hz median ns/update, 7 x 24000: v79 1344.06, v80 855.55 (-36.3%), v80 particles only 295.21.
+Linux CPU 20 Hz median ns/update, 7 x 24000: v79 1676.61, v80 1244.13 (-25.8%), v80 particles only 545.02.
+
+
+Kiểm tra bộ nhớ và phép tính của 1 triệu cặp riêng
+sessions=20 x 50000 ticks, threads=2 full_stride=1 seed=17192080
+sessions 20 pairs 1000000 wall 24.49 s running checksums 47ab4a833195998a bf010b0b8e30905c
+pairs=1000000 active=1000000 full_geometry=1000000 recording=935186 recording_expanded=703942 hot_recording_expanded=171612
+interruption_window=656320 no_usable_source=114658 concurrent_options=317094 layout_changes=5241 same_source=837371 identical_sampled_tip_and_state=540270
+v79 unavailable=114658 missing_or_false=0 expired=0 held_while_fresher=98699 behind_64ms=108956 source_switches=67941
+v79 birth_attempts=364014 clipped_at_birth=480 empty_when_audible=16 refills=1 false_births=0 spline_passes=2201084 checksum=47ab4a833195998a
+v80 unavailable=114658 missing_or_false=0 expired=0 held_while_fresher=17601 behind_64ms=7179 source_switches=36423
+v80 birth_attempts=365590 clipped_at_birth=0 empty_when_audible=0 refills=11 false_births=0 spline_passes=1000000 checksum=bf010b0b8e30905c
+
+
+Đo CPU riêng cho vòng nhịp
+PASS 100000 updates, 1..4 substeps, bitwise identical envelopes, 72 tips, energy, zoom, particles-only energy.
+Linux CPU 30 Hz median ns/update, 7 x 24000: v79 984.02, v80 677.55 (-31.1%), v80 particles only 256.23.
+Linux CPU 20 Hz median ns/update, 7 x 24000: v79 1475.61, v80 1002.41 (-32.1%), v80 particles only 418.14.
+
+
+Đo CPU riêng cho vòng, độ nảy, phổ và hạt cùng lúc
+Đo cùng lúc với các bài thử khác
+20 Hz compact  cap= 1 v79=2058.9 v80=1549.4 ns/update -24.7% checksum=50f18d78cbb0f6ba 50f18d78cbb0f6ba
+20 Hz expanded cap= 1 v79=2677.4 v80=1819.0 ns/update -32.1% checksum=1ab6d5514c8a89f5 1ab6d5514c8a89f5
+30 Hz compact  cap= 1 v79=1519.0 v80=1046.3 ns/update -31.1% checksum=02249ec97ff6e27f 02249ec97ff6e27f
+30 Hz expanded cap= 1 v79=2535.9 v80=1860.2 ns/update -26.6% checksum=2e40b493ca39eb84 2e40b493ca39eb84
+20 Hz compact  cap=20 v79=2542.1 v80=1934.6 ns/update -23.9% checksum=5015af770305208d 963e80fbd21a71da
+20 Hz expanded cap=20 v79=3257.1 v80=2762.5 ns/update -15.2% checksum=b104d7c70679c76a 222140be803511f7
+30 Hz compact  cap=20 v79=1753.9 v80=1478.3 ns/update -15.7% checksum=601568f00b2d9fb5 eeffcb3ebb2e62ef
+30 Hz expanded cap=20 v79=2145.6 v80=2031.8 ns/update -5.3% checksum=0830d478fcfb4518 84e35a49ef1a6fd9
+20 Hz compact  cap=50 v79=2892.4 v80=2176.1 ns/update -24.8% checksum=a585d5836aa9b25e 5fa5c59c5d23cdff
+20 Hz expanded cap=50 v79=3558.5 v80=2604.0 ns/update -26.8% checksum=97363f9f5e9e3cd2 b2e1d89ddfb0bd72
+30 Hz compact  cap=50 v79=2159.9 v80=2373.4 ns/update +9.9% checksum=0b28bff02bafccf9 b43697d1ee11dc8b
+30 Hz expanded cap=50 v79=2491.7 v80=2564.4 ns/update +2.9% checksum=f611149b581c7416 04f2651d09d15e16
+
+Ba lượt chạy riêng trên cùng một lõi
+20 Hz compact  cap= 1 v79=1736.5 v80=1088.3 ns/update -37.3% checksum=50f18d78cbb0f6ba 50f18d78cbb0f6ba
+20 Hz expanded cap= 1 v79=2019.7 v80=1403.2 ns/update -30.5% checksum=1ab6d5514c8a89f5 1ab6d5514c8a89f5
+30 Hz compact  cap= 1 v79=1152.2 v80=866.2 ns/update -24.8% checksum=02249ec97ff6e27f 02249ec97ff6e27f
+30 Hz expanded cap= 1 v79=1443.7 v80=1143.4 ns/update -20.8% checksum=2e40b493ca39eb84 2e40b493ca39eb84
+20 Hz compact  cap=20 v79=1972.1 v80=1367.0 ns/update -30.7% checksum=5015af770305208d 963e80fbd21a71da
+20 Hz expanded cap=20 v79=2440.0 v80=1853.2 ns/update -24.1% checksum=b104d7c70679c76a 222140be803511f7
+30 Hz compact  cap=20 v79=1456.8 v80=1180.0 ns/update -19.0% checksum=601568f00b2d9fb5 eeffcb3ebb2e62ef
+30 Hz expanded cap=20 v79=1915.8 v80=1612.7 ns/update -15.8% checksum=0830d478fcfb4518 84e35a49ef1a6fd9
+20 Hz compact  cap=50 v79=2334.1 v80=1721.5 ns/update -26.2% checksum=a585d5836aa9b25e 5fa5c59c5d23cdff
+20 Hz expanded cap=50 v79=2711.8 v80=2119.8 ns/update -21.8% checksum=97363f9f5e9e3cd2 b2e1d89ddfb0bd72
+30 Hz compact  cap=50 v79=1676.0 v80=1399.5 ns/update -16.5% checksum=0b28bff02bafccf9 b43697d1ee11dc8b
+30 Hz expanded cap=50 v79=2079.5 v80=1773.0 ns/update -14.7% checksum=f611149b581c7416 04f2651d09d15e16
+20 Hz compact  cap= 1 v79=1807.2 v80=1158.7 ns/update -35.9% checksum=50f18d78cbb0f6ba 50f18d78cbb0f6ba
+20 Hz expanded cap= 1 v79=2156.2 v80=1525.3 ns/update -29.3% checksum=1ab6d5514c8a89f5 1ab6d5514c8a89f5
+30 Hz compact  cap= 1 v79=1168.2 v80=877.7 ns/update -24.9% checksum=02249ec97ff6e27f 02249ec97ff6e27f
+30 Hz expanded cap= 1 v79=1489.9 v80=1159.2 ns/update -22.2% checksum=2e40b493ca39eb84 2e40b493ca39eb84
+20 Hz compact  cap=20 v79=2004.7 v80=1410.3 ns/update -29.7% checksum=5015af770305208d 963e80fbd21a71da
+20 Hz expanded cap=20 v79=2453.6 v80=1906.1 ns/update -22.3% checksum=b104d7c70679c76a 222140be803511f7
+30 Hz compact  cap=20 v79=1590.7 v80=1238.3 ns/update -22.2% checksum=601568f00b2d9fb5 eeffcb3ebb2e62ef
+30 Hz expanded cap=20 v79=1856.8 v80=1601.2 ns/update -13.8% checksum=0830d478fcfb4518 84e35a49ef1a6fd9
+20 Hz compact  cap=50 v79=2267.7 v80=1690.1 ns/update -25.5% checksum=a585d5836aa9b25e 5fa5c59c5d23cdff
+20 Hz expanded cap=50 v79=2663.7 v80=2098.8 ns/update -21.2% checksum=97363f9f5e9e3cd2 b2e1d89ddfb0bd72
+30 Hz compact  cap=50 v79=1700.4 v80=1405.8 ns/update -17.3% checksum=0b28bff02bafccf9 b43697d1ee11dc8b
+30 Hz expanded cap=50 v79=2072.9 v80=1786.4 ns/update -13.8% checksum=f611149b581c7416 04f2651d09d15e16
+20 Hz compact  cap= 1 v79=1703.3 v80=1095.1 ns/update -35.7% checksum=50f18d78cbb0f6ba 50f18d78cbb0f6ba
+20 Hz expanded cap= 1 v79=2089.6 v80=1465.6 ns/update -29.9% checksum=1ab6d5514c8a89f5 1ab6d5514c8a89f5
+30 Hz compact  cap= 1 v79=1180.3 v80=860.5 ns/update -27.1% checksum=02249ec97ff6e27f 02249ec97ff6e27f
+30 Hz expanded cap= 1 v79=1452.0 v80=1144.3 ns/update -21.2% checksum=2e40b493ca39eb84 2e40b493ca39eb84
+20 Hz compact  cap=20 v79=2018.8 v80=1404.3 ns/update -30.4% checksum=5015af770305208d 963e80fbd21a71da
+20 Hz expanded cap=20 v79=2411.8 v80=1852.5 ns/update -23.2% checksum=b104d7c70679c76a 222140be803511f7
+30 Hz compact  cap=20 v79=1460.8 v80=1184.7 ns/update -18.9% checksum=601568f00b2d9fb5 eeffcb3ebb2e62ef
+30 Hz expanded cap=20 v79=1804.5 v80=1536.0 ns/update -14.9% checksum=0830d478fcfb4518 84e35a49ef1a6fd9
+20 Hz compact  cap=50 v79=2290.0 v80=1707.4 ns/update -25.4% checksum=a585d5836aa9b25e 5fa5c59c5d23cdff
+20 Hz expanded cap=50 v79=2764.8 v80=2171.4 ns/update -21.5% checksum=97363f9f5e9e3cd2 b2e1d89ddfb0bd72
+30 Hz compact  cap=50 v79=1718.7 v80=1416.8 ns/update -17.6% checksum=0b28bff02bafccf9 b43697d1ee11dc8b
+30 Hz expanded cap=50 v79=2137.7 v80=1853.4 ns/update -13.3% checksum=f611149b581c7416 04f2651d09d15e16
+
+Trung vị của 3 lượt
+20 Hz compact  cap= 1 v79=1736.5 v80=1095.1 ns/update -36.9%
+20 Hz expanded cap= 1 v79=2089.6 v80=1465.6 ns/update -29.9%
+30 Hz compact  cap= 1 v79=1168.2 v80=866.2 ns/update -25.9%
+30 Hz expanded cap= 1 v79=1452.0 v80=1144.3 ns/update -21.2%
+20 Hz compact  cap=20 v79=2004.7 v80=1404.3 ns/update -29.9%
+20 Hz expanded cap=20 v79=2440.0 v80=1853.2 ns/update -24.0%
+30 Hz compact  cap=20 v79=1460.8 v80=1184.7 ns/update -18.9%
+30 Hz expanded cap=20 v79=1856.8 v80=1601.2 ns/update -13.8%
+20 Hz compact  cap=50 v79=2290.0 v80=1707.4 ns/update -25.4%
+20 Hz expanded cap=50 v79=2711.8 v80=2119.8 ns/update -21.8%
+30 Hz compact  cap=50 v79=1700.4 v80=1405.8 ns/update -17.3%
+30 Hz expanded cap=50 v79=2079.5 v80=1786.4 ns/update -14.1%
+
+
+Kiểm tra gói và thử giải nén nâng cấp
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-80 com.saoqiang.controllcenter 200 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 50 synthetic theme and preferences files
+PASS iphoneos-arm64 1.2.6-79 to 1.2.6-80 and repeat extraction, 1 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+Identical paths and modes for 18 files including control.
+Changed DEBIAN/control
+Changed var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/Info.plist
+Changed var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/MusicPlus
+Changed var/jb/Library/MobileSubstrate/DynamicLibraries/CCPMMixer.dylib
+Changed var/jb/Library/MobileSubstrate/DynamicLibraries/CCPMRemote.dylib
+Changed var/jb/Library/MobileSubstrate/DynamicLibraries/ControllCenterPlus.dylib
+Changed var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/ControllCenterPlusPrefs
+Changed var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/Info.plist
+ControllCenterPlus-1.2.6-79-Rootless.deb 857668 bytes, SHA256 4033b343a17ab4263dbd0f7c1350346f3edce661789da7cc9225571f0e7e1a05
+ControllCenterPlus-1.2.6-79-Rootless-SRC.zip 1519017 bytes, SHA256 0141498e59f6ef0ea96a670222866979cc105678fde36d0653667d20148a8d91
+com.saoqiang.controllcenter_1.2.6-80_iphoneos-arm64.deb 861408 bytes, SHA256 8c35affc6336d0785ac149600185966f522c704a30bdfa203a5240719b3cf648
+
+
+Đối chiếu 50 triệu cặp đầu ở số luồng khác
+sessions=1000 x 50000 ticks, threads=7 full_stride=1 seed=17192080
+sessions 100 pairs 5000000 wall 2.58 s running checksums de226e33e289ab4d 13bcc31d0db5a316
+sessions 200 pairs 10000000 wall 5.03 s running checksums bd9edd449f09689d 4c561c8aba1ba7de
+sessions 300 pairs 15000000 wall 7.54 s running checksums fd6d1095d852f5ee 76a34aec57b69e22
+sessions 400 pairs 20000000 wall 10.16 s running checksums 0eb6396782214ad2 638d7617a3b3abc8
+sessions 500 pairs 25000000 wall 12.66 s running checksums 6e706ddf9fc4ca3a 94d38ad57b16d153
+sessions 600 pairs 30000000 wall 15.41 s running checksums fe718bd2aacc60ab bffa9e30da4ba384
+sessions 700 pairs 35000000 wall 18.02 s running checksums 839fc2f2a779db7f 283e7a4d7567d3df
+sessions 800 pairs 40000000 wall 20.65 s running checksums 0e58eddba6f30be6 74145e67db7d85e2
+sessions 900 pairs 45000000 wall 23.39 s running checksums a002ca7dfd7387f2 95015449c2dcbddc
+sessions 1000 pairs 50000000 wall 26.02 s running checksums 1230bf7c0f4a9716 a8d161a0f5aaa65f
+pairs=50000000 active=50000000 full_geometry=50000000 recording=46845218 recording_expanded=35174334 hot_recording_expanded=8808284
+interruption_window=32816000 no_usable_source=5606091 concurrent_options=15648844 layout_changes=263014 same_source=41951379 identical_sampled_tip_and_state=27166553
+v79 unavailable=5606091 missing_or_false=0 expired=0 held_while_fresher=4933730 behind_64ms=5308048 source_switches=3411436
+v79 birth_attempts=15846439 clipped_at_birth=23248 empty_when_audible=1150 refills=199 false_births=0 spline_passes=110321774 checksum=1230bf7c0f4a9716
+v80 unavailable=5606091 missing_or_false=0 expired=0 held_while_fresher=839617 behind_64ms=325444 source_switches=1828476
+v80 birth_attempts=15841702 clipped_at_birth=0 empty_when_audible=0 refills=680 false_births=0 spline_passes=50000000 checksum=a8d161a0f5aaa65f

@@ -1,0 +1,5226 @@
+{
+  "Root": [
+    {
+      "title": "Bật Hoặc Tắt Tinh Chỉnh",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Trung Tâm Điều Khiển",
+          "key": "ccbMasterEnabled",
+          "default": false,
+          "note": "Bật Để Các Chức Năng Hoạt Động"
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Chức Năng",
+      "rows": [
+        {
+          "kind": "page",
+          "key": "MusicPlus",
+          "title": "Trung Tâm Điều Khiển Music Plus",
+          "note": "Tuỳ Chỉnh Phát Nhạc Trong Trung Tâm Điều Khiển"
+        },
+        {
+          "kind": "page",
+          "title": "Trung Tâm Điều Khiển 2x1",
+          "key": "Layout",
+          "note": "Tuỳ Chỉnh Kích Thước Các Module"
+        },
+        {
+          "kind": "page",
+          "title": "Trung Tâm Điều Khiển 2x3",
+          "key": "Stack",
+          "note": "Tuỳ Chỉnh 2x3"
+        },
+        {
+          "kind": "page",
+          "title": "Video Trung Tâm Điều Khiển",
+          "key": "Video",
+          "note": "Tuỳ Chỉnh Video Nền"
+        },
+        {
+          "kind": "page",
+          "title": "Điều Chỉnh Bố Cục Connectivity",
+          "key": "Connectivity",
+          "note": "Tuỳ Chỉnh Connectivity"
+        },
+        {
+          "kind": "page",
+          "title": "Âm Lượng Và Độ Sáng",
+          "key": "Slider",
+          "note": "1×1, 1×2 và 2×1"
+        },
+        {
+          "kind": "page",
+          "title": "Trung Tâm Điều Khiển Không Cần Mount",
+          "key": "Theme",
+          "note": "Lựa Chọn Làm Đẹp"
+        },
+        {
+          "kind": "page",
+          "title": "Viền Sáng Chuyển Động",
+          "key": "Glow",
+          "note": "Tuỳ Chỉnh"
+        },
+        {
+          "kind": "page",
+          "key": "ModuleGIF",
+          "title": "GIF GIF GIF",
+          "note": "Thêm GIF Vào Trung Tâm Điều Khiển"
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Layout": [
+    {
+      "title": "Mô-đun hệ thống",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Khóa hướng màn hình",
+          "key": "ccb2x1_OrientationLockModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Thông báo bằng giọng nói",
+          "key": "ccb2x1_SpokenNotificationsModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Chế độ im lặng",
+          "key": "ccb2x1_MuteModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Phản chiếu màn hình",
+          "key": "ccb2x1_airplaymirroring",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Chế độ nguồn điện thấp",
+          "key": "ccb2x1_LowPowerModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Ghi màn hình",
+          "key": "ccb2x1_ReplayKitModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Nhận dạng nhạc",
+          "key": "ccb2x1_ShazamModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Đèn pin",
+          "key": "ccb2x1_FlashlightModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Camera",
+          "key": "ccb2x1_CameraModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Hẹn giờ",
+          "key": "ccb2x1_TimerModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Báo thức",
+          "key": "ccb2x1_AlarmModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Bấm giờ",
+          "key": "ccb2x1_StopwatchModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Máy tính",
+          "key": "ccb2x1_CalculatorModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Ghi chú",
+          "key": "ccb2x1_NotesModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Ghi âm",
+          "key": "ccb2x1_VoiceMemosModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Ví",
+          "key": "ccb2x1_WalletModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Nhà",
+          "key": "ccb2x1_HomeModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Kính lúp",
+          "key": "ccb2x1_MagnifierModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Phím tắt trợ năng",
+          "key": "ccb2x1_AccessibilityShorcutsModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Cỡ chữ",
+          "key": "ccb2x1_TextSizeModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Truy cập được hướng dẫn (bản cũ)",
+          "key": "ccb2x1_GuidedAccessModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Điều khiển Apple TV",
+          "key": "ccb2x1_TVRemoteModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Night Shift",
+          "key": "ccb2x1_NightShiftModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Chế độ tối",
+          "key": "ccb2x1_AppearanceModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Thính giác",
+          "key": "ccb2x1_AudioModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Truy cập được hướng dẫn",
+          "key": "ccb2x1_AccessibilityGuidedAccessControlCenterModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Dịch thuật",
+          "key": "ccb2x1_TranslateModule",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "title": "Safari",
+          "key": "ccb2x1_SafariModule",
+          "default": false
+        }
+      ],
+      "footer": "Bật để mở rộng từng mô-đun thành 2 × 1. Bố cục cập nhật tự động."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "action",
+          "title": "Đặt lại kích thước",
+          "key": "reset",
+          "note": "Khôi phục kích thước mặc định của các mô-đun"
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Radius": [
+    {
+      "title": "Hình dáng",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Bo góc mô-đun",
+          "key": "ccbRadiusEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "number",
+              "title": "Độ bo góc",
+              "key": "ccbRadiusValue",
+              "default": 19,
+              "min": 0,
+              "max": 38
+            }
+          ]
+        }
+      ],
+      "footer": "Bán kính càng lớn, góc càng tròn. Giá trị ban đầu là 19 pt."
+    }
+  ],
+  "Focus": [
+    {
+      "title": "Tên hiển thị",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Đổi tiêu đề",
+          "key": "ccbFocusTitleEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "text",
+              "title": "Tiêu đề",
+              "key": "ccbFocusTitle",
+              "default": "Tập trung",
+              "hint": "Nhập tên mới"
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Biểu tượng",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Ẩn vòng tròn",
+          "key": "ccbHideFocusMaskEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "choice",
+              "title": "Khi nút đang bật",
+              "key": "ccbHideFocusMaskMode",
+              "values": [
+                "Ẩn luôn",
+                "Giữ lại"
+              ],
+              "default": 0
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Connectivity": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Tách mô-đun",
+          "key": "ccbConnectivitySplitEnabled",
+          "default": false
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Sắp xếp",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Đổi bố cục",
+          "key": "ccbConnectivityLayoutEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "choice",
+              "title": "Kích thước",
+              "key": "ccbConnectivityLayoutMode",
+              "values": [
+                "2 × 3",
+                "4 × 1",
+                "1 × 3",
+                "3 × 1",
+                "3 × 2",
+                "3 × 3"
+              ],
+              "default": 1
+            }
+          ]
+        }
+      ],
+      "footer": "Cột × hàng. 1 × 3 xếp dọc, 3 × 1 xếp ngang. Hai bố cục này hiển thị ba nút đầu tiên. Nhấn giữ để xem thêm.",
+      "split": false
+    },
+    {
+      "title": "",
+      "split": true,
+      "rows": [
+        {
+          "kind": "grid",
+          "key": "ccbConnectivitySplitOrder",
+          "title": "Vị trí mô-đun",
+          "default": "pcbwah"
+        }
+      ],
+      "footer": "Nhấn giữ rồi kéo một ô để đổi chỗ."
+    },
+    {
+      "title": "Kích thước",
+      "split": true,
+      "rows": [
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeAirplane",
+          "title": "Chế độ máy bay",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        },
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeCellular",
+          "title": "Dữ liệu di động",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        },
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeBluetooth",
+          "title": "Bluetooth",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        },
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeWiFi",
+          "title": "Wi-Fi",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        },
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeAirDrop",
+          "title": "AirDrop",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        },
+        {
+          "kind": "size",
+          "key": "ccbConnectivitySizeHotspot",
+          "title": "Điểm truy cập cá nhân",
+          "default": 1,
+          "values": [
+            "Tắt",
+            "1 × 1",
+            "2 × 1"
+          ]
+        }
+      ],
+      "footer": "Tắt chỉ ẩn ô khi thu gọn. Kết nối vẫn giữ nguyên. Chọn lại kích thước để hiện ô."
+    },
+    {
+      "title": "Nút kết nối",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Ẩn vòng tròn",
+          "key": "ccbConnectivityHideMaskEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "choice",
+              "title": "Khi nút đang bật",
+              "key": "ccbConnectivityHideMaskMode",
+              "values": [
+                "Ẩn luôn",
+                "Giữ lại"
+              ],
+              "default": 0
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Màu khi bật",
+          "key": "ccbConnColorEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "color",
+              "title": "Chế độ máy bay",
+              "key": "ccbConnColorAirplaneHex",
+              "default": "#FF9500/100"
+            },
+            {
+              "kind": "color",
+              "title": "Dữ liệu di động",
+              "key": "ccbConnColorCellularHex",
+              "default": "#34C759/100"
+            },
+            {
+              "kind": "color",
+              "title": "Bluetooth",
+              "key": "ccbConnColorBluetoothHex",
+              "default": "#007AFF/100"
+            },
+            {
+              "kind": "color",
+              "title": "Wi-Fi",
+              "key": "ccbConnColorWiFiHex",
+              "default": "#007AFF/100"
+            },
+            {
+              "kind": "color",
+              "title": "AirDrop",
+              "key": "ccbConnColorAirDropHex",
+              "default": "#007AFF/100"
+            },
+            {
+              "kind": "color",
+              "title": "Điểm truy cập cá nhân",
+              "key": "ccbConnColorHotspotHex",
+              "default": "#34C759/100"
+            }
+          ]
+        }
+      ],
+      "footer": "Để thấy màu đã chọn, hãy giữ vòng tròn khi nút đang bật."
+    },
+    {
+      "title": "",
+      "split": true,
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Connectivity",
+          "key": "ccbVideoSplitEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "video",
+              "title": "Chế độ máy bay",
+              "slot": 51,
+              "key": "ccbVideo51Asset",
+              "default": "",
+              "part112": 0
+            },
+            {
+              "kind": "video",
+              "title": "Dữ liệu di động",
+              "slot": 52,
+              "key": "ccbVideo52Asset",
+              "default": "",
+              "part112": 1
+            },
+            {
+              "kind": "video",
+              "title": "Bluetooth",
+              "slot": 53,
+              "key": "ccbVideo53Asset",
+              "default": "",
+              "part112": 2
+            },
+            {
+              "kind": "video",
+              "title": "Wi-Fi",
+              "slot": 54,
+              "key": "ccbVideo54Asset",
+              "default": "",
+              "part112": 3
+            },
+            {
+              "kind": "video",
+              "title": "AirDrop",
+              "slot": 55,
+              "key": "ccbVideo55Asset",
+              "default": "",
+              "part112": 4
+            },
+            {
+              "kind": "video",
+              "title": "Điểm truy cập cá nhân",
+              "slot": 56,
+              "key": "ccbVideo56Asset",
+              "default": "",
+              "part112": 5
+            }
+          ]
+        }
+      ],
+      "footer": "Chọn nền riêng cho từng nút. Vuốt sang trái để bỏ nền mà vẫn giữ video trong thư viện."
+    }
+  ],
+  "Slider": [
+    {
+      "title": "Bố cục",
+      "rows": [
+        {
+          "kind": "choice",
+          "title": "Khi thu gọn",
+          "key": "ccbSliderLandscapeEnabled",
+          "default": 0,
+          "values": [
+            "Dọc 1 × 2",
+            "Ngang 2 × 1"
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Âm Lượng Độ Sáng 1x1",
+          "key": "ccbSliderSquareEnabled",
+          "default": false
+        },
+        {
+          "kind": "choice",
+          "title": "Khi nhấn giữ",
+          "key": "ccbSliderLandscapeMode",
+          "values": [
+            "Mở dọc",
+            "Mở ngang"
+          ],
+          "default": 0
+        }
+      ],
+      "footer": "Vuốt sang phải để tăng, sang trái để giảm. Thanh dọc giữ thao tác lên và xuống của iOS."
+    },
+    {
+      "title": "Thông tin",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Hiện phần trăm",
+          "key": "ccbSliderPercentEnabled",
+          "default": true,
+          "children": [
+            {
+              "kind": "number",
+              "title": "Vị trí chữ",
+              "key": "ccbSliderPercentOffset",
+              "default": 0,
+              "min": -200,
+              "max": 200
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Hiện chú thích",
+          "key": "ccbSliderCustomIDEnabled",
+          "default": true,
+          "children": [
+            {
+              "kind": "text",
+              "title": "Chú thích",
+              "key": "ccbSliderCustomID",
+              "default": "saoqiang",
+              "hint": "Nhập chú thích"
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Cỡ chữ",
+          "key": "ccbSliderTextScaleEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "number",
+              "title": "Kích thước chữ",
+              "key": "ccbSliderTextScale",
+              "default": 13,
+              "min": 4,
+              "max": 80
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Màu chữ",
+          "key": "ccbSliderTextColorEnabled",
+          "default": false
+        }
+      ],
+      "footer": "Bật Màu chữ để bảy màu chuyển chậm trên phần trăm và chú thích. Khi tắt, chữ tự đổi sáng tối theo mức thanh."
+    },
+    {
+      "title": "Tùy chỉnh khác",
+      "rows": [
+        {
+          "kind": "page",
+          "title": "Tập trung",
+          "key": "Focus",
+          "note": "Tiêu đề và biểu tượng"
+        },
+        {
+          "kind": "page",
+          "title": "Bo góc",
+          "key": "Radius",
+          "note": "Theo hệ thống"
+        },
+        {
+          "kind": "toggle",
+          "title": "Ẩn Nền Trung Tâm Điều Khiển",
+          "key": "ccbHideModuleBackground",
+          "default": false,
+          "note": "Ẩn nền đen của các mô-đun, giữ lại biểu tượng và nội dung."
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Theme": [
+    {
+      "title": "Tài nguyên",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Hiệu ứng chủ đề",
+          "key": "ccbMountlessEnabled",
+          "default": false,
+          "note": "Dùng hiệu ứng động có sẵn trong chủ đề"
+        },
+        {
+          "kind": "toggle",
+          "title": "Biểu tượng chủ đề",
+          "key": "ccbDIYIconEnabled",
+          "default": false,
+          "note": "Tự cập nhật biểu tượng khi đổi chủ đề hoặc thay ảnh DIY"
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Thư viện",
+      "rows": [],
+      "footer": "Chọn chủ đề hoặc chọn Hệ thống để dùng biểu tượng do iOS và các tiện ích khác cung cấp. Chủ đề tự cập nhật khi bạn thay tệp. Nhấn nút làm mới nếu vẫn thấy ảnh cũ."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "action",
+          "title": "Mở thư mục chủ đề",
+          "key": "folder",
+          "note": "ControllCenter Plus · Mở bằng Filza"
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Stack": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Bật bố cục 2x3",
+          "key": "ccbStackEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "stackSlot",
+              "title": "Hàng 1",
+              "key": "ccbStackRow1",
+              "default": "LowPowerModule"
+            },
+            {
+              "kind": "stackSlot",
+              "title": "Hàng 2",
+              "key": "ccbStackRow2",
+              "default": "OrientationLockModule"
+            },
+            {
+              "kind": "stackSlot",
+              "title": "Hàng 3",
+              "key": "ccbStackRow3",
+              "default": "AppearanceModule"
+            }
+          ]
+        }
+      ],
+      "footer": "Chọn mô-đun cho từng hàng. Nếu mô-đun đã có trong nhóm, hai hàng sẽ đổi chỗ."
+    }
+  ],
+  "Video": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Công Tắc Tổng",
+          "key": "ccbVideoMasterEnabled",
+          "default": false
+        }
+      ],
+      "footer": "Bật để dùng các mục bên dưới. Khi tắt, ảnh và video nền ngừng hiển thị. Các lựa chọn của bạn vẫn được lưu."
+    },
+    {
+      "title": "Nền và điều khiển chính",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Trung Tâm Điều Khiển",
+          "key": "ccbVideo00Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo00Asset",
+          "default": "",
+          "slot": 0
+        }
+      ],
+      "footer": "Nền phát không tiếng khi mở bảng. Nhấn ⓘ cạnh nút Nhập để kiểm tra lần phát gần nhất."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Connectivity",
+          "key": "ccbVideo01Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo01Asset",
+          "default": "",
+          "slot": 1
+        }
+      ],
+      "footer": "Nền chung cho nhóm Kết nối. Để chọn nền từng nút, vào Điều Chỉnh Bố Cục Connectivity và bật Tách mô-đun."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Brightness",
+          "key": "ccbVideo02Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo02Asset",
+          "default": "",
+          "slot": 2
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Volume",
+          "key": "ccbVideo03Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo03Asset",
+          "default": "",
+          "slot": 3
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Điều khiển nhanh",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Focus",
+          "key": "ccbVideo04Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo04Asset",
+          "default": "",
+          "slot": 4
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Orientation Lock",
+          "key": "ccbVideo05Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo05Asset",
+          "default": "",
+          "slot": 5
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Dark Mode",
+          "key": "ccbVideo06Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo06Asset",
+          "default": "",
+          "slot": 6
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Silent Mode",
+          "key": "ccbVideo07Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo07Asset",
+          "default": "",
+          "slot": 7
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Chế độ nguồn điện thấp",
+          "key": "ccbVideo08Enabled",
+          "default": false,
+          "note": "Nguồn điện thấp"
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo08Asset",
+          "default": "",
+          "slot": 8
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Screen Recording",
+          "key": "ccbVideo09Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo09Asset",
+          "default": "",
+          "slot": 9
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Shazam",
+          "key": "ccbVideo10Enabled",
+          "default": false,
+          "note": "Nhận Dạng Nhạc"
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo10Asset",
+          "default": "",
+          "slot": 10
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Đèn Pin",
+          "key": "ccbVideo11Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo11Asset",
+          "default": "",
+          "slot": 11
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video QR",
+          "key": "ccbVideo12Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo12Asset",
+          "default": "",
+          "slot": 12
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Hẹn Giờ",
+          "key": "ccbVideo13Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo13Asset",
+          "default": "",
+          "slot": 13
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Screen Mirroring",
+          "key": "ccbVideo14Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo14Asset",
+          "default": "",
+          "slot": 14
+        }
+      ],
+      "footer": "Vòng xoay ở góc trên cho biết máy đang tạo bản video nhẹ cho các ô nhỏ. Quá trình này tạm dừng khi rời Cài đặt, quay màn hình hoặc bật chế độ nguồn điện thấp. Các ô phụ có thể tạm hiện ảnh khi chưa có bản nhẹ. Khi máy quá nóng hoặc bật Giảm chuyển động, video chuyển sang ảnh tĩnh. Nhấn ⓘ trong Tuỳ Chỉnh Video để kiểm tra từng ô."
+    },
+    {
+      "title": "Trình phát",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Đang phát",
+          "key": "ccbVideo15Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo15Asset",
+          "default": "",
+          "slot": 15
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Music Plus",
+          "key": "ccbVideo16Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo16Asset",
+          "default": "",
+          "slot": 16
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Tiện ích",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Feedback Assistant",
+          "key": "ccbVideo17Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo17Asset",
+          "default": "",
+          "slot": 17
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Báo thức",
+          "key": "ccbVideo18Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo18Asset",
+          "default": "",
+          "slot": 18
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Bấm giờ",
+          "key": "ccbVideo19Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo19Asset",
+          "default": "",
+          "slot": 19
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Máy tính",
+          "key": "ccbVideo20Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo20Asset",
+          "default": "",
+          "slot": 20
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Camera",
+          "key": "ccbVideo21Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo21Asset",
+          "default": "",
+          "slot": 21
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Ghi âm",
+          "key": "ccbVideo22Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo22Asset",
+          "default": "",
+          "slot": 22
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Ghi chú",
+          "key": "ccbVideo23Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo23Asset",
+          "default": "",
+          "slot": 23
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Ghi chú nhanh",
+          "key": "ccbVideo24Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo24Asset",
+          "default": "",
+          "slot": 24
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Ví",
+          "key": "ccbVideo25Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo25Asset",
+          "default": "",
+          "slot": 25
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Nhà",
+          "key": "ccbVideo26Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo26Asset",
+          "default": "",
+          "slot": 26
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Điều khiển Apple TV",
+          "key": "ccbVideo27Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo27Asset",
+          "default": "",
+          "slot": 27
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Đọc thông báo",
+          "key": "ccbVideo28Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo28Asset",
+          "default": "",
+          "slot": 28
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Trợ năng",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Cỡ chữ",
+          "key": "ccbVideo29Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo29Asset",
+          "default": "",
+          "slot": 29
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Phím tắt trợ năng",
+          "key": "ccbVideo30Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo30Asset",
+          "default": "",
+          "slot": 30
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Thính giác",
+          "key": "ccbVideo31Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo31Asset",
+          "default": "",
+          "slot": 31
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Kính lúp",
+          "key": "ccbVideo32Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo32Asset",
+          "default": "",
+          "slot": 32
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Truy cập được hướng dẫn",
+          "key": "ccbVideo33Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo33Asset",
+          "default": "",
+          "slot": 33
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Nhận biết âm thanh",
+          "key": "ccbVideo34Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo34Asset",
+          "default": "",
+          "slot": 34
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Âm thanh trong nền",
+          "key": "ccbVideo35Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo35Asset",
+          "default": "",
+          "slot": 35
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Điều khiển bằng giọng nói",
+          "key": "ccbVideo36Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo36Asset",
+          "default": "",
+          "slot": 36
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Điều khiển khác",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Đầu đọc thẻ NFC",
+          "key": "ccbVideo37Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo37Asset",
+          "default": "",
+          "slot": 37
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Night Shift",
+          "key": "ccbVideo38Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo38Asset",
+          "default": "",
+          "slot": 38
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Lái xe",
+          "key": "ccbVideo39Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo39Asset",
+          "default": "",
+          "slot": 39
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Độ sáng bàn phím",
+          "key": "ccbVideo40Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo40Asset",
+          "default": "",
+          "slot": 40
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Quản lý màn hình",
+          "key": "ccbVideo41Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo41Asset",
+          "default": "",
+          "slot": 41
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Chế độ micrô",
+          "key": "ccbVideo42Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo42Asset",
+          "default": "",
+          "slot": 42
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Hiệu ứng video",
+          "key": "ccbVideo43Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo43Asset",
+          "default": "",
+          "slot": 43
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Phản chiếu Apple Watch",
+          "key": "ccbVideo44Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo44Asset",
+          "default": "",
+          "slot": 44
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Phụ đề trực tiếp",
+          "key": "ccbVideo45Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo45Asset",
+          "default": "",
+          "slot": 45
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Dịch thuật",
+          "key": "ccbVideo46Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo46Asset",
+          "default": "",
+          "slot": 46
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Safari",
+          "key": "ccbVideo47Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo47Asset",
+          "default": "",
+          "slot": 47
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Mô-đun bổ sung",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video CCVPN",
+          "key": "ccbVideo48Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo48Asset",
+          "default": "",
+          "slot": 48
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Theo dõi hiệu năng",
+          "key": "ccbVideo49Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo49Asset",
+          "default": "",
+          "slot": 49
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Video Nhà thu gọn",
+          "key": "ccbVideo50Enabled",
+          "default": false
+        },
+        {
+          "kind": "video",
+          "title": "Tuỳ Chỉnh Video",
+          "key": "ccbVideo50Asset",
+          "default": "",
+          "slot": 50
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "Glow": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Viền Sáng Module",
+          "key": "ccbGlowEnabled",
+          "default": false
+        },
+        {
+          "kind": "stepper",
+          "title": "Độ Dày Viền Sáng",
+          "key": "ccbGlowThickness",
+          "default": 2,
+          "min": 1,
+          "max": 5
+        },
+        {
+          "kind": "page",
+          "title": "Kiểu Viền Sáng",
+          "key": "GlowStyles",
+          "note": "3 Trắng Nối Đuôi"
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "GlowStyles": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "glowChoices",
+          "title": "Kiểu Viền Sáng",
+          "key": "ccbGlowStyle",
+          "default": 0,
+          "values": [
+            "3 Trắng Nối Đuôi",
+            "Audi 7 Màu",
+            "Cực Quang",
+            "Song Tinh",
+            "Mưa Sao Băng",
+            "Sóng Biển",
+            "Hoa Anh Đào"
+          ]
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "MusicPlus": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "page",
+          "key": "MusicLayout",
+          "title": "Bố Cục Trình Phát",
+          "note": "Chỉnh Vị Trí Và Kích Thước Các Thành Phần"
+        },
+        {
+          "kind": "page",
+          "key": "MusicAlbum",
+          "title": "Hiệu Ứng Bìa Album",
+          "note": "Chỉnh Vòng Nhịp, Hiệu Ứng Hạt Và Mặt Nạ"
+        },
+        {
+          "kind": "page",
+          "title": "Phổ Âm Và Thanh Tua",
+          "note": "Chỉnh Cột Phổ, Thanh Tua Và Nút Kéo",
+          "key": "MusicSpectrum"
+        },
+        {
+          "kind": "page",
+          "key": "MusicInfo",
+          "title": "Thông Tin Và Lời Bài Hát",
+          "note": "Chỉnh Màu Chữ, Cuộn Chữ Và Vị Trí Lời"
+        },
+        {
+          "kind": "page",
+          "key": "MusicBackground",
+          "title": "Video Nền Music Plus",
+          "note": "Chọn Ảnh Hoặc Video"
+        },
+        {
+          "kind": "page",
+          "key": "MusicCoverSize",
+          "title": "Kích thước bìa album",
+          "note": "Chỉnh riêng khi thu gọn và khi mở rộng"
+        }
+      ]
+    }
+  ],
+  "MusicCoverSize": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "musicRange",
+          "title": "Khi mở rộng",
+          "key": "ccbMusicExpandedArtworkScale",
+          "default": 1,
+          "min": 0.5,
+          "max": 1.25,
+          "step": 0.01,
+          "decimals": 2,
+          "unit": "×",
+          "percentOfDefault": true
+        }
+      ],
+      "footer": "100% là kích thước mặc định. Kéo thanh trượt hoặc chạm − và + để chỉnh từng 1%. Khi thiếu chỗ, bìa sẽ dừng ở mức vừa khung."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "action",
+          "key": "resetCoverSizes",
+          "title": "Đặt lại kích thước bìa",
+          "note": "Đưa cả hai về 100% và giữ nguyên hiệu ứng."
+        }
+      ]
+    }
+  ],
+  "MusicLayout": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicLayoutEnabled",
+          "title": "Đổi Bố Cục Music Plus",
+          "default": false,
+          "children": [
+            {
+              "kind": "choice",
+              "key": "ccbMusicLayoutMode",
+              "title": "Kích Thước Bố Cục",
+              "default": 2,
+              "values": [
+                "2×3",
+                "4×2",
+                "3×2",
+                "2×2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bố Cục Bên Trong",
+      "rows": [
+        {
+          "kind": "page",
+          "key": "MusicPositions",
+          "title": "Vị Trí Các Thành Phần"
+        },
+        {
+          "kind": "page",
+          "key": "MusicMisc",
+          "title": "Tùy chọn khác",
+          "note": "Trạng thái chờ và ảnh cho nút phát"
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicCornerGIFEnabled",
+          "title": "GIF Trung Tâm Điều Khiển",
+          "default": false,
+          "children": [
+            {
+              "kind": "cornerGIF",
+              "key": "ccbMusicCornerGIFAsset",
+              "title": "Thêm GIF",
+              "default": ""
+            },
+            {
+              "kind": "musicRange",
+              "title": "Kích thước",
+              "key": "ccbMusicCornerGIFSize",
+              "default": 50,
+              "min": 1,
+              "max": 300,
+              "step": 1,
+              "decimals": 0,
+              "unit": " pt"
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicCornerGIFManual98",
+          "title": "Đặt vị trí thủ công",
+          "note": "Tắt để GIF bám góc trên bên phải của ô Music Plus.",
+          "default": false,
+          "requires": "ccbMusicCornerGIFEnabled",
+          "children": [
+            {
+              "kind": "musicRange",
+              "title": "Vị trí ngang",
+              "key": "ccbMusicCornerGIFPosition95X",
+              "default": 150,
+              "min": 0,
+              "max": 150,
+              "step": 1,
+              "decimals": 0,
+              "unit": ""
+            },
+            {
+              "kind": "musicRange",
+              "title": "Vị trí dọc",
+              "key": "ccbMusicCornerGIFPosition95Y",
+              "default": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "decimals": 0,
+              "unit": "%"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "MusicPositions": [
+    {
+      "title": "Bìa album",
+      "rows": [
+        {
+          "kind": "musicRange",
+          "title": "Kích thước bìa",
+          "key": "ccbMusicArtworkScale",
+          "default": 0.8,
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.008,
+          "decimals": 3,
+          "unit": "×",
+          "percentOfDefault": true
+        },
+        {
+          "kind": "musicRange",
+          "title": "Dịch ngang bìa",
+          "key": "ccbMusicArtworkOffsetX",
+          "default": 0,
+          "min": -90,
+          "max": 90,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Dịch dọc bìa",
+          "key": "ccbMusicArtworkOffsetY",
+          "default": 0,
+          "min": -90,
+          "max": 90,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        }
+      ]
+    },
+    {
+      "title": "Thông tin bài hát",
+      "rows": [
+        {
+          "kind": "musicRange",
+          "title": "Dịch ngang chữ",
+          "key": "ccbMusicSongInfoOffsetX",
+          "default": 0,
+          "min": -120,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Dịch dọc chữ",
+          "key": "ccbMusicSongInfoOffsetY",
+          "default": 0,
+          "min": -120,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Cỡ chữ",
+          "key": "ccbMusicSongInfoFontSize",
+          "default": 13,
+          "min": 10,
+          "max": 30,
+          "step": 0.5,
+          "decimals": 1,
+          "unit": " pt"
+        }
+      ]
+    },
+    {
+      "title": "Thời gian và thanh tua",
+      "rows": [
+        {
+          "kind": "musicRange",
+          "title": "Dịch ngang thanh tua",
+          "key": "ccbMusicProgressOffsetX",
+          "default": 0,
+          "min": -120,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Dịch dọc thời gian",
+          "key": "ccbMusicTimeOffsetY",
+          "default": 0,
+          "min": -120,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Độ dài thanh tua",
+          "key": "ccbMusicProgressTrackLength",
+          "default": 1,
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.05,
+          "decimals": 2,
+          "unit": "×"
+        }
+      ]
+    },
+    {
+      "title": "Các nút phát nhạc",
+      "rows": [
+        {
+          "kind": "musicRange",
+          "title": "Dịch dọc các nút",
+          "key": "ccbMusicControlsOffsetY",
+          "default": 0,
+          "min": -120,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        },
+        {
+          "kind": "musicRange",
+          "title": "Khoảng cách nút",
+          "key": "ccbMusicControlsSpacing",
+          "default": 44,
+          "min": 12,
+          "max": 90,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt"
+        }
+      ]
+    }
+  ],
+  "MusicMisc": [
+    {
+      "title": "Khi chưa có nhạc",
+      "rows": [
+        {
+          "kind": "text",
+          "key": "ccbMusicIdleName",
+          "title": "Tên hiển thị",
+          "default": "saoqiang",
+          "hint": "Nhập tên dưới biểu tượng nhạc. Để trống để dùng saoqiang."
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicHideIdle",
+          "title": "Ẩn biểu tượng khi chờ",
+          "default": false,
+          "children": [
+            {
+              "kind": "choice",
+              "key": "ccbMusicIdleMode",
+              "title": "Nội dung cần ẩn",
+              "values": [
+                "Ẩn hết",
+                "Giữ nút"
+              ],
+              "default": 0
+            }
+          ]
+        }
+      ],
+      "footer": "Chạm hai lần vào vùng trống để hiện lại điều khiển ở chế độ Ẩn hết. Giữ nút chỉ ẩn biểu tượng và tên."
+    },
+    {
+      "title": "Nút điều khiển",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicCustomButtons",
+          "title": "Tùy chỉnh ảnh nút phát",
+          "default": false,
+          "children": [
+            {
+              "kind": "musicButtons",
+              "key": "MusicButtons",
+              "title": "Ảnh cho từng nút",
+              "note": "Chọn ảnh hoặc GIF từ album"
+            }
+          ]
+        }
+      ],
+      "footer": "Ảnh đã chọn được ưu tiên cho từng nút. Tắt tùy chỉnh để dùng lại chủ đề hiện tại và giữ ảnh cho lần bật sau."
+    }
+  ],
+  "MusicAlbum": [
+    {
+      "title": "Vòng Tròn Tiến Độ",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicArtworkProgressRingEnabled",
+          "title": "Vòng Tiến Độ Trên Bìa",
+          "default": false
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicArtworkRingColor",
+          "title": "Màu Vòng Tiến Độ",
+          "default": "#BFCDBA",
+          "requires": "ccbMusicArtworkProgressRingEnabled"
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicArtworkRingWidth",
+          "title": "Độ Dày Vòng",
+          "default": 3,
+          "requires": "ccbMusicArtworkProgressRingEnabled",
+          "min": 0.05,
+          "max": 10,
+          "step": 0.05,
+          "decimals": 2,
+          "unit": " pt"
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Ảnh Bìa Theo Nhịp Nhạc",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicRhythmRingEnabled",
+          "title": "Vòng Nhịp Quanh Bìa Album",
+          "default": false
+        },
+        {
+          "kind": "choice",
+          "key": "ccbMusicRhythmRingMode",
+          "title": "Kiểu Vòng Nhịp",
+          "default": 0,
+          "requires": "ccbMusicRhythmRingEnabled",
+          "values": [
+            "Theo Bìa",
+            "Dải Màu"
+          ]
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicRhythmRingGradientStartColor",
+          "title": "Màu Đầu",
+          "default": "#FFFFFF",
+          "requires": "ccbMusicRhythmRingEnabled",
+          "when": "ccbMusicRhythmRingMode"
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicRhythmRingGradientEndColor",
+          "title": "Màu Cuối",
+          "default": "#BFCDBA",
+          "requires": "ccbMusicRhythmRingEnabled",
+          "when": "ccbMusicRhythmRingMode"
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicRhythmRingStrength",
+          "title": "Cường Độ Nhịp",
+          "default": 1,
+          "requires": "ccbMusicRhythmRingEnabled",
+          "min": 0.3,
+          "max": 2.5,
+          "step": 0.05,
+          "decimals": 2,
+          "unit": "×"
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicRhythmRingFollowAlpha",
+          "title": "Độ Đục Của Nhịp",
+          "default": 0.88,
+          "requires": "ccbMusicRhythmRingEnabled",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "decimals": 2,
+          "unit": ""
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicAlbumBeatScaleEnabled",
+          "title": "Phóng To Theo Bìa Nhịp",
+          "default": false
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicAlbumBeatScaleStrength",
+          "title": "Mức Phóng To",
+          "default": 1,
+          "requires": "ccbMusicAlbumBeatScaleEnabled",
+          "min": 0.3,
+          "max": 2.5,
+          "step": 0.05,
+          "decimals": 2,
+          "unit": "×"
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Hạt Theo Nhịp",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicRhythmParticlesEnabled",
+          "title": "Hạt Theo Nhịp",
+          "default": false
+        },
+        {
+          "kind": "musicBarStyle",
+          "key": "ccbMusicRhythmBarStyle",
+          "title": "Kiểu Thanh Nhạc",
+          "default": 0,
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "values": [
+            "Chỉ hiện hạt",
+            "Hạt nhạc",
+            "Quỹ đạo 360°",
+            "Pháp trận trăng",
+            "Sen pha lê",
+            "Song ngư",
+            "Tinh vân xoắn",
+            "Cực quang",
+            "Cánh tinh tú",
+            "Quỹ đạo kép 360°",
+            "Quỹ đạo huyền ảo"
+          ]
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicMysticGain101",
+          "title": "Độ nảy theo nhạc",
+          "default": 125,
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "decimals": 0,
+          "unit": "%",
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "conditions": [
+            {
+              "key": "ccbMusicRhythmBarStyle",
+              "default": 0,
+              "equals": 13
+            }
+          ]
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicOrbitSeconds",
+          "title": "Thời gian một vòng",
+          "default": 30,
+          "min": 10,
+          "max": 120,
+          "step": 1,
+          "decimals": 0,
+          "unit": " s",
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "orbit94": true
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicOrbitReverse",
+          "title": "Đảo chiều quỹ đạo",
+          "default": false,
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "orbit94": true
+        },
+        {
+          "kind": "choice",
+          "key": "ccbMusicRhythmParticleMode",
+          "title": "Kiểu Màu Hạt",
+          "default": 0,
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "values": [
+            "Theo Bìa",
+            "Dải Màu"
+          ]
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicRhythmParticleGradientStartColor",
+          "title": "Màu Đầu",
+          "default": "#FFFFFF",
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "when": "ccbMusicRhythmParticleMode"
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicRhythmParticleGradientEndColor",
+          "title": "Màu Cuối",
+          "default": "#BFCDBA",
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "when": "ccbMusicRhythmParticleMode"
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicRhythmParticleCount",
+          "title": "Số Hạt",
+          "default": 20,
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "decimals": 0,
+          "unit": ""
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicRhythmParticleAlpha",
+          "title": "Độ Đục Của Hạt",
+          "default": 0.82,
+          "requires": "ccbMusicRhythmParticlesEnabled",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "decimals": 2,
+          "unit": ""
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Mặt Nạ Ảnh Bìa",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicArtworkMaskEnabled",
+          "title": "Mặt Nạ Bìa",
+          "default": false
+        },
+        {
+          "kind": "choice",
+          "key": "ccbMusicArtworkMaskMode",
+          "title": "Loại Mặt Nạ",
+          "default": 0,
+          "requires": "ccbMusicArtworkMaskEnabled",
+          "values": [
+            "Có Sẵn",
+            "Tuỳ Chỉnh"
+          ]
+        },
+        {
+          "kind": "cover94",
+          "key": "ccbMusicCover94",
+          "title": "Thay bìa bằng ảnh hoặc GIF",
+          "default": "",
+          "requires": "ccbMusicArtworkMaskEnabled",
+          "when": "ccbMusicArtworkMaskMode"
+        },
+        {
+          "kind": "albumMask",
+          "key": "ccbMusicArtworkMaskMaterial",
+          "title": "Mặt nạ cắt bìa gốc",
+          "default": "",
+          "requires": "ccbMusicArtworkMaskEnabled",
+          "when": "ccbMusicArtworkMaskMode"
+        }
+      ],
+      "footer": "Ảnh hoặc GIF thay thế sẽ ẩn hoàn toàn bìa gốc. Xoá ảnh thay thế để dùng lại mặt nạ cắt bìa."
+    },
+    {
+      "title": "Kiểu Hiển Thị Bìa Album",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicRotateArtwork",
+          "title": "Xoay Ảnh Bìa",
+          "default": false
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicRotationSpeed",
+          "title": "Tốc Độ Xoay",
+          "default": 1,
+          "requires": "ccbMusicRotateArtwork",
+          "min": 0.2,
+          "max": 5,
+          "step": 0.05,
+          "decimals": 2,
+          "unit": "×"
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicArtworkCornerEnabled",
+          "title": "Bo Góc",
+          "default": true
+        },
+        {
+          "kind": "musicRange",
+          "key": "ccbMusicArtworkCornerRadius",
+          "title": "Bán Kính Góc",
+          "default": 14,
+          "requires": "ccbMusicArtworkCornerEnabled",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "decimals": 0,
+          "unit": " pt",
+          "requiresDefault": true
+        }
+      ],
+      "footer": "Khi xoay hoặc bật vòng nhịp, bìa chuyển sang hình tròn. Tắt cả hai để dùng bán kính đã chọn."
+    }
+  ],
+  "MusicSpectrum": [
+    {
+      "title": "Phổ Âm Thanh",
+      "rows": [
+        {
+          "title": "Phổ Âm Thanh",
+          "key": "ccbMusicSpectrumEnabled",
+          "kind": "toggle",
+          "default": false
+        },
+        {
+          "title": "Hiệu ứng phổ",
+          "key": "ccbMusicSpectrumEffect",
+          "kind": "choice",
+          "default": 0,
+          "values": [
+            "Mặc Định",
+            "Xung đối xứng",
+            "Sấm điện",
+            "Hệ mặt trời",
+            "Cánh bướm",
+            "Gương nhịp"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Dùng màu của hiệu ứng",
+          "key": "ccbMusicSpectrumPreset",
+          "kind": "toggle",
+          "default": true,
+          "requires": "ccbMusicSpectrumEffect",
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Kiểu Màu Cột Phổ",
+          "key": "ccbMusicSpectrumMode",
+          "kind": "choice",
+          "default": 1,
+          "values": [
+            "Tuỳ Chỉnh",
+            "Theo Bìa",
+            "Dải Màu"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Màu Cột Phổ",
+          "key": "ccbMusicSpectrumColor",
+          "kind": "color",
+          "default": "#EBEBEB/30",
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicSpectrumMode",
+              "equals": 0,
+              "default": 1
+            }
+          ]
+        },
+        {
+          "title": "Màu Đầu Cột Phổ",
+          "key": "ccbMusicSpectrumGradientStartColor",
+          "kind": "color",
+          "default": "#FFFFFF",
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicSpectrumMode",
+              "equals": 2,
+              "default": 1
+            }
+          ]
+        },
+        {
+          "title": "Màu Cuối Cột Phổ",
+          "key": "ccbMusicSpectrumGradientEndColor",
+          "kind": "color",
+          "default": "#BFCDBA",
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicSpectrumMode",
+              "equals": 2,
+              "default": 1
+            }
+          ]
+        },
+        {
+          "title": "Độ Đục Của Cột",
+          "key": "ccbMusicSpectrumAlpha",
+          "kind": "musicRange",
+          "default": 1.0,
+          "min": 0.05,
+          "max": 1.0,
+          "step": 0.01,
+          "decimals": 2,
+          "unit": "",
+          "conditions": [
+            {
+              "key": "ccbMusicSpectrumEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicSpectrumMode",
+              "equals": 1,
+              "default": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Màu Thanh Tua",
+      "rows": [
+        {
+          "title": "Đổi Màu Thanh Tua",
+          "key": "ccbMusicProgressColorEnabled",
+          "kind": "toggle",
+          "default": false
+        },
+        {
+          "title": "Màu Thanh Tua",
+          "key": "ccbMusicProgressColorMode",
+          "kind": "choice",
+          "default": 0,
+          "values": [
+            "Chuyển Màu",
+            "Theo Bìa"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicProgressColorEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Màu Đầu Thanh Tua",
+          "key": "ccbMusicProgressGradientStartColor",
+          "kind": "color",
+          "default": "#FFFFFF",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressColorEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressColorMode",
+              "equals": 0,
+              "default": 0
+            }
+          ]
+        },
+        {
+          "title": "Màu Cuối Thanh Tua",
+          "key": "ccbMusicProgressGradientEndColor",
+          "kind": "color",
+          "default": "#BFCDBA",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressColorEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressColorMode",
+              "equals": 0,
+              "default": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nút Kéo Trên Thanh Tua",
+      "rows": [
+        {
+          "title": "Hiện Nút Kéo",
+          "key": "ccbMusicProgressThumbEnabled",
+          "kind": "toggle",
+          "default": false
+        },
+        {
+          "title": "Kiểu Màu Nút Kéo",
+          "key": "ccbMusicProgressThumbMode",
+          "kind": "choice",
+          "default": 0,
+          "values": [
+            "Tuỳ Chỉnh",
+            "Theo Bìa"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Màu Nút Kéo",
+          "key": "ccbMusicProgressThumbColor",
+          "kind": "color",
+          "default": "#FFFFFF",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbMode",
+              "equals": 0,
+              "default": 0
+            }
+          ]
+        },
+        {
+          "title": "Cỡ Nút Kéo",
+          "key": "ccbMusicProgressThumbSize",
+          "kind": "musicRange",
+          "default": 12.0,
+          "min": 5,
+          "max": 25,
+          "step": 0.5,
+          "decimals": 1,
+          "unit": " pt",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Hạt Ở Nút Kéo",
+          "key": "ccbMusicProgressThumbParticlesEnabled",
+          "kind": "toggle",
+          "default": false,
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Kiểu Màu Hạt",
+          "key": "ccbMusicProgressThumbParticleMode",
+          "kind": "choice",
+          "default": 1,
+          "values": [
+            "Chuyển Màu",
+            "Tuỳ Chỉnh",
+            "Theo Bìa"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticlesEnabled",
+              "equals": 1,
+              "default": false
+            }
+          ]
+        },
+        {
+          "title": "Màu Đầu Của Hạt",
+          "key": "ccbMusicProgressThumbParticleGradientStartColor",
+          "kind": "color",
+          "default": "#FFFFFF",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticlesEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticleMode",
+              "equals": 0,
+              "default": 1
+            }
+          ]
+        },
+        {
+          "title": "Màu Cuối Của Hạt",
+          "key": "ccbMusicProgressThumbParticleGradientEndColor",
+          "kind": "color",
+          "default": "#BFCDBA",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticlesEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticleMode",
+              "equals": 0,
+              "default": 1
+            }
+          ]
+        },
+        {
+          "title": "Màu Hạt",
+          "key": "ccbMusicProgressThumbParticleColor",
+          "kind": "color",
+          "default": "#FFFFFF",
+          "conditions": [
+            {
+              "key": "ccbMusicProgressThumbEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticlesEnabled",
+              "equals": 1,
+              "default": false
+            },
+            {
+              "key": "ccbMusicProgressThumbParticleMode",
+              "equals": 1,
+              "default": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "MusicInfo": [
+    {
+      "title": "Hiển Thị",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicShowLyrics",
+          "title": "Hiện Lời Bài Hát",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicSongInfoMarqueeEnabled",
+          "title": "Cuộn Chữ Khi Quá Dài",
+          "default": false
+        },
+        {
+          "kind": "toggle",
+          "key": "ccbMusicSongLyricsSwapEnabled",
+          "title": "Đổi Chỗ Tên Bài Và Lời",
+          "default": false
+        }
+      ],
+      "footer": "Khi không có lời, MusicPlus hiển thị tên nghệ sĩ hoặc album."
+    },
+    {
+      "title": "Màu Thông Tin Bài Hát",
+      "rows": [
+        {
+          "kind": "toggle",
+          "key": "ccbMusicLyricsTextColorEnabled",
+          "title": "Đổi Màu Chữ",
+          "default": false
+        },
+        {
+          "kind": "choice",
+          "key": "ccbMusicLyricsTextColorMode",
+          "title": "Màu Chữ",
+          "default": 0,
+          "values": [
+            "Chuyển Màu",
+            "Theo Bìa"
+          ],
+          "conditions": [
+            {
+              "key": "ccbMusicLyricsTextColorEnabled",
+              "default": 0,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicLyricsGradientStartColor",
+          "title": "Màu Chữ Đầu Dải",
+          "default": "#FFFFDA",
+          "conditions": [
+            {
+              "key": "ccbMusicLyricsTextColorEnabled",
+              "default": 0,
+              "equals": 1
+            },
+            {
+              "key": "ccbMusicLyricsTextColorMode",
+              "default": 0,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "kind": "color",
+          "key": "ccbMusicLyricsGradientEndColor",
+          "title": "Màu Chữ Cuối Dải",
+          "default": "#C6A9DC",
+          "conditions": [
+            {
+              "key": "ccbMusicLyricsTextColorEnabled",
+              "default": 0,
+              "equals": 1
+            },
+            {
+              "key": "ccbMusicLyricsTextColorMode",
+              "default": 0,
+              "equals": 0
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    }
+  ],
+  "MusicBackground": [
+    {
+      "title": "Video Nền",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "Tuỳ Chỉnh Nền",
+          "key": "ccbMusicCustomBackgroundEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "musicBackground",
+              "title": "Chọn Hình Nền",
+              "key": "ccbMusicBackgroundMaterial",
+              "default": "",
+              "note": "Chọn Ảnh Hoặc Video"
+            }
+          ]
+        },
+        {
+          "kind": "toggle",
+          "title": "Ẩn Nền Khi Có Bài Hát",
+          "key": "ccbMusicCustomBackgroundHideWhenPlaying",
+          "default": false
+        }
+      ],
+      "footer": "Khi bật ẩn nền, nền chỉ hiện lúc ô nhạc trống. Bài hát đang tạm dừng vẫn được tính là có bài hát."
+    }
+  ],
+  "ModuleGIF": [
+    {
+      "title": "Kết nối",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Chế Độ Máy Bay",
+          "key": "ccbModuleGIFAirplaneEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 0,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF0Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 0,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF0OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 0,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF0OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": "Nếu chưa chọn GIF cho một trạng thái, ô sẽ dùng GIF mặc định hoặc biểu tượng gốc."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Dữ Liệu Di Động",
+          "key": "ccbModuleGIFCellularEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 1,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF1Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 1,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF1OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 1,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF1OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Bluetooth",
+          "key": "ccbModuleGIFBluetoothEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 2,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF2Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 2,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF2OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 2,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF2OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Wi-Fi",
+          "key": "ccbModuleGIFWiFiEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF3Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 3,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF3OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 3,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF3OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF AirDrop",
+          "key": "ccbModuleGIFAirDropEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 4,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF4Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 4,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF4OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 4,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF4OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Điểm Truy Cập Cá Nhân",
+          "key": "ccbModuleGIFHotspotEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 5,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF5Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 5,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF5OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 5,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF5OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": "Mỗi công tắc chỉ thay biểu tượng của một ô. Muốn thấy nền bên dưới, hãy dùng GIF trong suốt."
+    },
+    {
+      "title": "Thanh điều chỉnh",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Volume",
+          "key": "ccbModuleGIFVolumeEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 6,
+              "title": "Âm Lượng",
+              "key": "ccbModuleGIF6Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Brightness",
+          "key": "ccbModuleGIFBrightnessEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 7,
+              "title": "Độ Sáng",
+              "key": "ccbModuleGIF7Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Điều khiển nhanh",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Đèn Pin",
+          "key": "ccbModuleGIFFlashlightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF8Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF8OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF8OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Đèn Pin",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF8RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF8RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF8RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 8,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF8RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF QR",
+          "key": "ccbModuleGIFQREnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 9,
+              "title": "Quét mã QR",
+              "key": "ccbModuleGIF9Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Khóa xoay",
+          "key": "ccbModuleGIFRotationEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF10Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF10OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF10OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Khóa xoay",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF10RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF10RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF10RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 10,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF10RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Phản chiếu màn hình",
+          "key": "ccbModuleGIFMirrorEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF11Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF11OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF11OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Phản chiếu màn hình",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF11RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF11RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF11RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 11,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF11RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Tập trung",
+          "key": "ccbModuleGIFFocusEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 12,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF12Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 12,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF12OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 12,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF12OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Chế độ tối",
+          "key": "ccbModuleGIFDarkEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF13Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF13OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF13OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Chế độ tối",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF13RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF13RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF13RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 13,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF13RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Chế độ im lặng",
+          "key": "ccbModuleGIFMuteEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF14Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF14OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF14OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Chế độ im lặng",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF14RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF14RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF14RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 14,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF14RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Nguồn điện thấp",
+          "key": "ccbModuleGIFLowPowerEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF15Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF15OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF15OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Nguồn điện thấp",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF15RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF15RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF15RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 15,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF15RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Ghi màn hình",
+          "key": "ccbModuleGIFRecordEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF16Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF16OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF16OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Ghi màn hình",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF16RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF16RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF16RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 16,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF16RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Nhận dạng nhạc",
+          "key": "ccbModuleGIFShazamEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF17Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF17OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF17OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Nhận dạng nhạc",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF17RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF17RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF17RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 17,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF17RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Trình phát",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Đang phát",
+          "key": "ccbModuleGIFNowPlayingEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 18,
+              "title": "Đang phát",
+              "key": "ccbModuleGIF18Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Music Plus",
+          "key": "ccbModuleGIFMusicPlusEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 19,
+              "title": "Music Plus",
+              "key": "ccbModuleGIF19Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": "Ở ô phát nhạc, GIF nằm ở góc để giữ nguyên bìa album và các nút điều khiển."
+    },
+    {
+      "title": "Tiện ích",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Hẹn giờ",
+          "key": "ccbModuleGIFTimerEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF20Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF20OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF20OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Hẹn giờ",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF20RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF20RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF20RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 20,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF20RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Báo thức",
+          "key": "ccbModuleGIFAlarmEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 21,
+              "title": "Báo thức",
+              "key": "ccbModuleGIF21Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Báo thức",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF21RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 21,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF21RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Bấm giờ",
+          "key": "ccbModuleGIFStopwatchEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF22Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF22OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF22OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Bấm giờ",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF22RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF22RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF22RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 22,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF22RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Máy tính",
+          "key": "ccbModuleGIFCalculatorEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 23,
+              "title": "Máy tính",
+              "key": "ccbModuleGIF23Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Máy tính",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF23RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 23,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF23RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Camera",
+          "key": "ccbModuleGIFCameraEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 24,
+              "title": "Camera",
+              "key": "ccbModuleGIF24Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Camera",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF24RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 24,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF24RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Ghi âm",
+          "key": "ccbModuleGIFVoiceMemosEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 25,
+              "title": "Ghi âm",
+              "key": "ccbModuleGIF25Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Ghi âm",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF25RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 25,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF25RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Ghi chú",
+          "key": "ccbModuleGIFNotesEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 26,
+              "title": "Ghi chú",
+              "key": "ccbModuleGIF26Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Ghi chú",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF26RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 26,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF26RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Ghi chú nhanh",
+          "key": "ccbModuleGIFQuickNoteEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 27,
+              "title": "Ghi chú nhanh",
+              "key": "ccbModuleGIF27Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Ghi chú nhanh",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF27RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 27,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF27RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Ví",
+          "key": "ccbModuleGIFWalletEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 28,
+              "title": "Ví",
+              "key": "ccbModuleGIF28Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Ví",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF28RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 28,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF28RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Nhà",
+          "key": "ccbModuleGIFHomeEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 29,
+              "title": "Nhà",
+              "key": "ccbModuleGIF29Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Nhà",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF29RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 29,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF29RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Điều khiển Apple TV",
+          "key": "ccbModuleGIFRemoteEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 30,
+              "title": "Điều khiển Apple TV",
+              "key": "ccbModuleGIF30Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Điều khiển Apple TV",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF30RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 30,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF30RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Đọc thông báo",
+          "key": "ccbModuleGIFAnnounceEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF31Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF31OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF31OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Đọc thông báo",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF31RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF31RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF31RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 31,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF31RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Trợ năng",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Cỡ chữ",
+          "key": "ccbModuleGIFTextSizeEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 32,
+              "title": "Cỡ chữ",
+              "key": "ccbModuleGIF32Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Cỡ chữ",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF32RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 32,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF32RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Phím tắt trợ năng",
+          "key": "ccbModuleGIFAccessibilityEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 33,
+              "title": "Phím tắt trợ năng",
+              "key": "ccbModuleGIF33Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Phím tắt trợ năng",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF33RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 33,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF33RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Thính giác",
+          "key": "ccbModuleGIFHearingEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 34,
+              "title": "Thính giác",
+              "key": "ccbModuleGIF34Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Thính giác",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF34RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 34,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF34RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Kính lúp",
+          "key": "ccbModuleGIFMagnifierEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 35,
+              "title": "Kính lúp",
+              "key": "ccbModuleGIF35Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Kính lúp",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF35RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 35,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF35RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Truy cập được hướng dẫn",
+          "key": "ccbModuleGIFGuidedAccessEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF36Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF36OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF36OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Truy cập được hướng dẫn",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF36RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF36RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF36RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 36,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF36RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Nhận biết âm thanh",
+          "key": "ccbModuleGIFSoundRecognitionEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 37,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF37Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 37,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF37OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 37,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF37OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Âm thanh trong nền",
+          "key": "ccbModuleGIFBackgroundSoundsEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 38,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF38Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 38,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF38OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 38,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF38OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Điều khiển bằng giọng nói",
+          "key": "ccbModuleGIFVoiceControlEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 39,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF39Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 39,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF39OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 39,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF39OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "Điều khiển khác",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Đầu đọc thẻ NFC",
+          "key": "ccbModuleGIFNFCEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 40,
+              "title": "Đầu đọc thẻ NFC",
+              "key": "ccbModuleGIF40Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": "Một số nút chỉ có trên thiết bị hỗ trợ. Bật GIF không thêm nút mới vào Trung tâm điều khiển."
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Night Shift",
+          "key": "ccbModuleGIFNightShiftEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF41Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF41OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF41OffAsset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Night Shift",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF41RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF41RightAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "mode": 4,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF41RightOnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 41,
+              "mode": 5,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF41RightOffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Lái xe",
+          "key": "ccbModuleGIFDrivingEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 42,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF42Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 42,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF42OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 42,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF42OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Độ sáng bàn phím",
+          "key": "ccbModuleGIFKeyboardEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 43,
+              "title": "Độ sáng bàn phím",
+              "key": "ccbModuleGIF43Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Quản lý màn hình",
+          "key": "ccbModuleGIFStageManagerEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 44,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF44Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 44,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF44OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 44,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF44OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Chế độ micrô",
+          "key": "ccbModuleGIFMicModeEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 45,
+              "title": "Chế độ micrô",
+              "key": "ccbModuleGIF45Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Hiệu ứng video",
+          "key": "ccbModuleGIFVideoEffectsEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 46,
+              "title": "Hiệu ứng video",
+              "key": "ccbModuleGIF46Asset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Phản chiếu Apple Watch",
+          "key": "ccbModuleGIFWatchEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 47,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF47Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 47,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF47OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 47,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF47OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Phụ đề trực tiếp",
+          "key": "ccbModuleGIFLiveCaptionsEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 48,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF48Asset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 48,
+              "mode": 1,
+              "title": "GIF khi bật",
+              "key": "ccbModuleGIF48OnAsset",
+              "default": ""
+            },
+            {
+              "kind": "moduleGIF",
+              "slot": 48,
+              "mode": 2,
+              "title": "GIF khi tắt",
+              "key": "ccbModuleGIF48OffAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Dịch thuật",
+          "key": "ccbModuleGIFTranslateEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 49,
+              "title": "Dịch thuật",
+              "key": "ccbModuleGIF49Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Dịch thuật",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF49RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 49,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF49RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "title": "",
+      "rows": [
+        {
+          "kind": "toggle",
+          "title": "GIF Safari",
+          "key": "ccbModuleGIFSafariEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 50,
+              "title": "Safari",
+              "key": "ccbModuleGIF50Asset",
+              "default": ""
+            }
+          ],
+          "note": "Biểu tượng bên trái trên ô 2×1"
+        },
+        {
+          "kind": "toggle",
+          "title": "GIF bên phải · Safari",
+          "note": "Hình nhỏ bên phải trên ô 2×1",
+          "key": "ccbModuleGIF50RightEnabled",
+          "default": false,
+          "children": [
+            {
+              "kind": "moduleGIF",
+              "slot": 50,
+              "mode": 3,
+              "title": "GIF mặc định",
+              "key": "ccbModuleGIF50RightAsset",
+              "default": ""
+            }
+          ]
+        }
+      ],
+      "footer": ""
+    }
+  ]
+}

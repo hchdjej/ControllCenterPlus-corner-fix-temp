@@ -1,0 +1,45 @@
+ControllCenter Plus 1.2.6-62 · MusicPlus · Rootless
+ControllCenterPlus-1.2.6-62-MusicPlus-Rootless.deb
+SHA-256  906e341ea7a49ed2db733509c7b101110d9ec1f2a24f06f3b6fd400d82922e04
+
+Gói iphoneos-arm64 cho iOS 15 trở lên
+Clang 22, iPhoneOS 16.5 SDK, hai kiến trúc arm64 và arm64e.
+Mã gói com.saoqiang.controllcenter
+Ô nhạc com.saoqiang.controllcenter.musicplus
+
+Kết quả trên máy build
+
+PASS  Kiểm tra saoqiang, kích thước, nhịp chữ và giới hạn phía trên hàng nút với ba độ rộng chữ
+PASS  Kiểm tra mã lớp hoạt ảnh và chuỗi saoqiang trong từng kiến trúc. Không còn opticaldisc.fill
+PASS  Phân tích tĩnh hai tệp CCPMIdleView.m và MusicPlus.m. Không có cảnh báo
+PASS  12.800 lượt kiểm tra trạng thái chờ, phục hồi, chạm hai lần và tạm dừng
+PASS  2.000 độ dài chuỗi khung hình cùng giới hạn kích thước, thời lượng, tiêu đề dữ liệu
+PASS  754.032 bố cục thu gọn, 4 cỡ và 11 thông số chỉnh vị trí, kích thước
+PASS  174.581 khung mở rộng, 8.192 chuỗi chuyển trạng thái và khôi phục ô
+PASS  1.574.272 phép kiểm tra bộ đếm thời gian, thứ tự phản hồi, tua, tạm dừng
+PASS  Kiểm tra ASan và UBSan cho các chương trình C trong Tests/sanitize.sh
+PASS  1.200 lượt mô phỏng các nút nhạc, ưu tiên ảnh cá nhân, dừng hoạt ảnh, thay PNG, CA, bộ đệm và về biểu tượng mặc định
+PASS  1.000 lần cập nhật trạng thái thanh trượt và 100 vòng đổi chủ đề trong mô hình
+PASS  Gói có 137 mục cài đặt. Đã kiểm tra đường dẫn, kiến trúc và chữ ký 6 phần mã Mach-O
+PASS  Giải nén hai lần giữ nguyên 42 tệp mẫu gồm ảnh nút, chủ đề và tùy chọn
+PASS  So sánh khi giải nén nâng cấp từ 58, 59, 60 và 61, giữ 12 tệp FlexMusic độc lập
+
+Lệnh kiểm tra từ thư mục mã nguồn
+
+  bash Tools/build.sh
+  bash Tests/run.sh "$DEB"
+  bash Tests/sanitize.sh
+  bash Tests/theme36.sh
+  bash Tests/music_transport.sh
+  python3 -B Tests/music_upgrade.py "$DEB_58" "$DEB" "$FLEX_R6"
+  python3 -B Tests/music_upgrade.py "$DEB_60" "$DEB" "$FLEX_R6"
+  python3 -B Tests/music_upgrade.py "$DEB_61" "$DEB" "$FLEX_R6"
+  python3 -B Tests/music_upgrade.py "$DEB_59" "$DEB" "$FLEX_R6"
+
+DEB là đường dẫn gói 62. Các lệnh so sánh dùng thêm gói Rootless cũ và FlexMusic R6.
+Hai lệnh thử giao diện mô phỏng dùng clang với runtime Objective-C trên Linux.
+Khi dùng libobjc2 có thể đặt OBJC_INCLUDE tới thư mục chứa objc và OBJC_LIB tới libobjc.so.
+
+Các kiểm tra này không thay thế việc thử trên thiết bị. Cần xác nhận nhịp vòng sáng và nốt nhạc, chữ saoqiang, việc chọn ảnh trong PhotosUI, giải mã trên iOS, hoạt ảnh GIF, chạm hai lần, CCSupport,
+nhấn giữ và thu gọn khi xoay máy, hiệu ứng viền, chủ đề cá nhân, bìa, phát và tua,
+đầu ra AirPlay và âm lượng trên iPhone jailbreak. Xem README.md để thử từng bước.

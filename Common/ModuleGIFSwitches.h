@@ -1,0 +1,62 @@
+#pragma once
+#import <Foundation/Foundation.h>
+#import "ModuleGIFPolicy.h"
+// Stable gate names. Existing assets and transform keys stay at slots 0...9.
+static inline NSString *CCGIFGate(int slot) {
+    static NSString *const gates[]={
+        @"ccbModuleGIFAirplaneEnabled",
+        @"ccbModuleGIFCellularEnabled",
+        @"ccbModuleGIFBluetoothEnabled",
+        @"ccbModuleGIFWiFiEnabled",
+        @"ccbModuleGIFAirDropEnabled",
+        @"ccbModuleGIFHotspotEnabled",
+        @"ccbModuleGIFVolumeEnabled",
+        @"ccbModuleGIFBrightnessEnabled",
+        @"ccbModuleGIFFlashlightEnabled",
+        @"ccbModuleGIFQREnabled",
+        @"ccbModuleGIFRotationEnabled",
+        @"ccbModuleGIFMirrorEnabled",
+        @"ccbModuleGIFFocusEnabled",
+        @"ccbModuleGIFDarkEnabled",
+        @"ccbModuleGIFMuteEnabled",
+        @"ccbModuleGIFLowPowerEnabled",
+        @"ccbModuleGIFRecordEnabled",
+        @"ccbModuleGIFShazamEnabled",
+        @"ccbModuleGIFNowPlayingEnabled",
+        @"ccbModuleGIFMusicPlusEnabled",
+        @"ccbModuleGIFTimerEnabled",
+        @"ccbModuleGIFAlarmEnabled",
+        @"ccbModuleGIFStopwatchEnabled",
+        @"ccbModuleGIFCalculatorEnabled",
+        @"ccbModuleGIFCameraEnabled",
+        @"ccbModuleGIFVoiceMemosEnabled",
+        @"ccbModuleGIFNotesEnabled",
+        @"ccbModuleGIFQuickNoteEnabled",
+        @"ccbModuleGIFWalletEnabled",
+        @"ccbModuleGIFHomeEnabled",
+        @"ccbModuleGIFRemoteEnabled",
+        @"ccbModuleGIFAnnounceEnabled",
+        @"ccbModuleGIFTextSizeEnabled",
+        @"ccbModuleGIFAccessibilityEnabled",
+        @"ccbModuleGIFHearingEnabled",
+        @"ccbModuleGIFMagnifierEnabled",
+        @"ccbModuleGIFGuidedAccessEnabled",
+        @"ccbModuleGIFSoundRecognitionEnabled",
+        @"ccbModuleGIFBackgroundSoundsEnabled",
+        @"ccbModuleGIFVoiceControlEnabled",
+        @"ccbModuleGIFNFCEnabled",
+        @"ccbModuleGIFNightShiftEnabled",
+        @"ccbModuleGIFDrivingEnabled",
+        @"ccbModuleGIFKeyboardEnabled",
+        @"ccbModuleGIFStageManagerEnabled",
+        @"ccbModuleGIFMicModeEnabled",
+        @"ccbModuleGIFVideoEffectsEnabled",
+        @"ccbModuleGIFWatchEnabled",
+        @"ccbModuleGIFLiveCaptionsEnabled",
+        @"ccbModuleGIFTranslateEnabled",
+        @"ccbModuleGIFSafariEnabled",
+    };
+    _Static_assert(sizeof(gates)/sizeof(*gates)==CCGIFKnown,"Missing GIF switch");
+    if ((unsigned)slot>=CCGIFCount) return nil;
+    return slot<CCGIFKnown?gates[slot]:[NSString stringWithFormat:@"ccbModuleGIF%dEnabled",slot];
+}

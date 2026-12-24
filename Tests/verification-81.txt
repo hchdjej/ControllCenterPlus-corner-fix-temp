@@ -1,0 +1,23 @@
+ControllCenter Plus 1.2.6-81 · Rootless · iOS 15.0+
+SHA-256 của DEB phát hành
+1ab0dd5eb3e13deeb445b02a71342f475c3be5a30231575da675f6caa6b95058
+
+Kiểm tra trên máy biên dịch Linux
+
+• Biên dịch arm64 và arm64e bằng SDK iPhoneOS 16.5. Kiểm tra 214 dòng cấu hình và 10 phần mã đã ký trong 5 tệp thực thi. Clang không báo lỗi phân tích tĩnh ở 10 tệp Objective-C đã kiểm tra.
+• Tests/run.sh đã hoàn tất. Kiểm tra 4.558.554 trường hợp vị trí, tỷ lệ, cắt ảnh và 2.002 trường hợp giới hạn số khung.
+• Tests/gif_lifecycle81.py dùng phần chọn ảnh và chặn kết quả cũ từ mã nguồn, mô phỏng I/O và hàng đợi. Qua 400.000 lượt cập nhật, loại 75.145 phản hồi cũ và thử 3.883 lỗi tải giả lập.
+• Thử giải nén gói 80 rồi 81 hai lần. Các thiết lập mẫu, 9 thư mục GIF, 12 tệp media trong bài thử nâng cấp media và dữ liệu giao diện mẫu được giữ nguyên. Hai thư viện cấp dữ liệu âm thanh giống bản 80 từng byte.
+• Kiểm tra logic bộ trượt, 512 chu kỳ và 51.712 thay đổi mức trong mô hình. Các bài thử square53, face37 và music80 đã hoàn tất.
+• Chín GIF mẫu đều có 40 khung, kích thước 120×120, trong suốt và lặp trong 2 giây. Phép thử giải mã trên máy tính không mô phỏng PhotosUI hay ImageIO của iOS.
+
+Cần xác nhận trên iPhone thật
+
+1. Trước và sau nâng cấp, so sánh Music Plus, video nền, hiệu ứng viền, bố cục, các mức âm lượng, độ sáng và giao diện cũ khi bốn công tắc mới tắt.
+2. Thử huỷ nhập, chọn cả ảnh tĩnh lẫn GIF, nhập từ iCloud và từ máy, rồi chọn nhanh nhiều GIF khác nhau. Kiểm tra đúng ảnh sau khi đóng và mở lại Cài đặt.
+3. Với cả sáu nút kết nối, thử trạng thái thường, mở rộng, tách ô, xoay màn hình, chạm và nhấn giữ. Xác nhận chức năng gốc và nhãn trạng thái.
+4. Thử kéo âm lượng và độ sáng ở các bố cục có sẵn, đổi đầu ra âm thanh, nhấn giữ đèn pin để đổi cường độ. Kiểm tra biểu tượng khi chuyển giữa nền video, giao diện tuỳ chỉnh và mặc định.
+5. Gán cùng GIF cho hai ô, đổi tên, gỡ ở một ô, huỷ xoá, rồi xoá bản sao. Xác nhận ảnh gốc vẫn còn, các ô khác vẫn hoạt động. Thử tắt rồi bật công tắc nhóm và công tắc chính.
+6. Kiểm tra Giảm chuyển động, quay màn hình, đóng và mở liên tục, respring và theo dõi tài nguyên của SpringBoard trong lúc chạy lâu.
+
+Chưa có số đo trên iPhone thật về FPS, pin hoặc độ ổn định. Các bài thử host không thể xác nhận cây giao diện riêng của từng phiên bản iOS hoặc xung đột với các tweak bên thứ ba.

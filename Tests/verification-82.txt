@@ -1,0 +1,69 @@
+ControllCenter Plus 1.2.6-82 · Rootless · com.saoqiang.controllcenter
+Phạm vi kiểm thử và cách đọc số liệu
+
+Bản 82 đặt GIF GIF GIF cuối nhóm Chức Năng, dưới Viền Sáng Chuyển Động.
+Các kiểm tra được thực hiện trên Linux với SDK iPhoneOS 16.5, Clang, các
+mô hình C và các đối tượng Objective-C giả lập. Không có thiết bị iOS
+để chạy UIKit, SpringBoard hoặc bộ mã hoá màn hình thật.
+
+Kiểm tra mã
+
+• Tests/gif_playback82.c kiểm tra 600.000 lịch phát, từ GIF cực ngắn đến
+  GIF có khung dừng dài. Thử cả lỗi số khung và thời gian khung không hợp lệ.
+• Bốn lượt mô phỏng theo đồng hồ, mỗi lượt tương đương 1.200 giây. Có 2 lượt
+  ở 60 Hz và 2 ở 120 Hz. Mỗi tần số có một lượt bình thường xen kẽ bắt đầu
+  và kết thúc quay, một lượt quay liên tục. Thử 9 ô, đóng mở bảng, nguồn
+  điện thấp, nhiệt độ cao và Giảm chuyển động. Kiểm tra tiến độ trong vòng
+  lặp ở 3.534.840 điểm đang phát. Đây là số điểm lấy mẫu trong mô hình,
+  không phải số khung máy đã vẽ.
+• Với GIF 100 khung trong 2 giây (50 hình/giây), lịch phát chọn 60 khung
+  ở chế độ thường, 40 khi quay và 30 ở chế độ nguồn điện thấp. Vẫn giữ
+  vòng 2 giây trong cả ba trường hợp. GIF mẫu 40 khung trong 2 giây giữ
+  đủ 40 khung ở chế độ thường và khi quay, còn 30 ở chế độ nguồn điện thấp.
+• Tests/gif_binding82.py sử dụng hàm mount của từng bản 81 và 82 với lớp
+  giả lập. Với 100.000 lần bố trí một ô có biểu tượng gốc và 540.000 lần
+  bố trí ô không cần dò biểu tượng, bản 81 mở 640.000 giao dịch lớp đồ hoạ
+  và bản 82 mở 0 giao dịch bổ sung sau lần gắn đầu. Cả hai bản đều không
+  cài lại hoạt ảnh ở các lần bố trí ổn định đó. Số đếm không quy đổi sang
+  phần trăm CPU, mức tiêu thụ pin hoặc số lần vẽ của thiết bị.
+• Thử thay lớp biểu tượng gốc, thay độ mờ, thay đổi vị trí, phóng 400%,
+  gỡ lớp, tháo ô và giải phóng cả chín liên kết. Kiểm tra 4.558.554 tổ hợp
+  vị trí, kích thước, góc bo và 2.002 trường hợp giới hạn số khung. Với
+  236.945 tổ hợp được bỏ cắt viền, cả bốn góc hình cộng lề 1 pt đều nằm
+  trong ô. Tỷ lệ này chỉ phản ánh tập thử có nhiều trường hợp cực trị.
+• Tests/gif_lifecycle81.py trích vòng chọn ảnh từ mã hiện tại, mô phỏng
+  400.000 lượt cập nhật gồm 75.145 phản hồi cũ và 3.883 lỗi tải giả lập.
+  Thử cả 9 vị trí và tiến trình chỉ xử lý âm lượng.
+• Chạy lại bộ thử thanh trượt square53 và face37, gồm 512 chu kỳ và 51.712
+  thay đổi mức. Thử thêm chuyển sang GIF rồi về giao diện cũ tại cùng mức
+  50% để phát hiện lỗi hiển thị cũ khi âm lượng hoặc độ sáng không đổi.
+• Kiểm tra cả 9 tệp GIF mẫu bằng FFmpeg. Kiểm tra logic thời lượng, nền
+  trong suốt và kích thước 120 × 120. Không giả lập dịch vụ iCloud.
+• Chạy AddressSanitizer và UndefinedBehaviorSanitizer trên các bài thử C
+  trong gif82.sh. Kiểm tra rò rỉ LeakSanitizer không chạy trong môi trường
+  này. Kiểm tra tĩnh bằng Clang cho 7 tệp Objective-C sửa ở bản 82.
+
+Kiểm tra gói
+
+Tests/verify_gif82.py đối chiếu cài đặt, đường dẫn, quyền tệp, định danh và
+phụ thuộc. So với 81, Settings.json chỉ chuyển vị trí một dòng trang chính.
+Đối chiếu nguyên tệp thực thi MusicPlus và hai thành phần âm thanh với 81.
+So gói 80 theo mã băm đã biết trước khi thêm các khoá GIF ở bản 81. Thử
+giải nén chồng hai lần với 9 thư mục GIF mẫu. Bài kiểm tra media và theme
+dùng bản sao giả lập riêng. Không chạy trình cài đặt trên iPhone.
+
+Các bước cần đo trên thiết bị thật
+
+1. Cài đè và respring. Đối chiếu bố cục, giao diện, Music Plus, video nền,
+   viền sáng khi cả bốn công tắc GIF tắt. Tiếp theo thử từng nhóm riêng.
+2. Bật đủ 9 ô. Thử Wi-Fi, Bluetooth, AirDrop và điểm phát ở cụm thường,
+   khi nhấn giữ và khi tách ô. Đổi bố cục trong lúc ảnh đang tải.
+3. Thử kéo tay liên tục, nhấn giữ thanh sáng, âm lượng và đèn pin. Thử
+   chuyển đầu ra âm thanh, bật tắt video nền, đổi bài và thao tác nhanh.
+4. Đo CPU, bộ nhớ, khung hình chậm và năng lượng với cùng thiết bị, độ
+   sáng, nền, bài nhạc và nhiệt độ ban đầu. So sánh 81 và 82, GIF tắt và
+   bật, khi dùng thường và khi quay. Thử bật quay trước và sau khi mở bảng.
+5. Kiểm tra đóng/mở, đổi tên, xoá ảnh dùng chung, huỷ nhập và chọn nhanh
+   ảnh khác. Khi gỡ một lựa chọn, kiểm tra biểu tượng cũ và ảnh trong album.
+
+Kết quả mô phỏng không đảm bảo iPhone cụ thể không giật, nóng hoặc hao pin.

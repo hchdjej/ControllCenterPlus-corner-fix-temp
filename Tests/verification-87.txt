@@ -1,0 +1,66 @@
+ControllCenter Plus 1.2.6-87 · Rootless
+SHA-256 DEB  f51f0db3b5e886b4ffe7423ed78bcf0bfe2c8c9b8c6e51e18cf140e6d8aeae42
+
+Mục tiêu
+Thay biểu tượng lớn bên trái của ô 2×1 có chủ đề và giữ nguyên tên, dòng trạng thái,
+hình nhỏ bên phải, nền, video và viền sáng. Giữ hai lựa chọn GIF khi bật và khi tắt.
+
+Phương pháp
+Biên dịch với SDK iPhoneOS 16.5 trên máy Linux x86_64 cho arm64 và arm64e.
+Các lệnh kiểm tra đã chạy sau khi thiết lập trình biên dịch và thư viện Objective-C
+
+bash Tools/build.sh
+bash Tests/check87.sh
+bash Tests/run.sh --host-only
+python3 Tests/verify_package.py <87.deb>
+python3 Tests/verify_overlay.py <87.deb>
+python3 Tests/verify_upgrade87.py <83.deb, 84.deb, 85.deb hoặc 86.deb> <87.deb>
+
+Kết quả kiểm tra gói và giải nén trên dữ liệu mẫu
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-87 com.saoqiang.controllcenter 357 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 53 synthetic theme and preferences files
+PASS 1.2.6-84 to 87, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v87 extractions preserve ten synthetic private GIF folders and per-target settings.
+PASS 1.2.6-85 to 87, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 51 switches and 105 default/on/off settings match v86.
+PASS 1.2.6-86 to 87, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 1.2.6-83 to 87, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+
+Kết quả kiểm tra hiển thị và đổi trạng thái
+Tests/left87.c kiểm tra hình học của bốn ô mẫu. Số điểm ảnh dùng để đối chiếu
+là diện tích các hình chữ nhật mô phỏng vùng icon và vùng cần giữ. Đây là
+phép thử tọa độ, chưa đo điểm ảnh do SpringBoard hiển thị.
+Tests/gif_binding85.py dùng mã gắn GIF và mặt nạ của bản 87 với lớp giao diện
+mô phỏng. Có thử hình ghép, hai nhóm con trong cùng lớp hoạt ảnh, icon tách riêng,
+thay lớp khi đổi trạng thái, mặt nạ bên ngoài và tắt GIF để trả lại biểu tượng.
+PASS 4 wide controls, 26193 icon pixels inside the cutouts, 297229 protected column and edge pixels outside.
+PASS 2164032 combinations of size, scale, offset and 2x/3x screens. No GIF entered the protected right column.
+PASS 512 combinations of default and state GIFs, 3998 atlas budgets. Preserved timing and guard pixels.
+PASS 10000 Dark Mode changes with duplicate notifications, all GIF fallbacks, selected traits, module signals, Focus and power state.
+PASS 51 named GIF switches, 27 dual-state controls, 105 independent GIF choices, 13 device-specific slots.
+PASS 1000 selected/normal changes with replaced selectedGlyphView inside the round button background.
+PASS 20 settings pages, 344 unique labels and notes, 648 translations. Format specifiers preserved.
+PASS 960 display caps, 100000 paired ring updates at 60 vs 120 Hz.
+PASS 400000 simulated updates, 372266 stale replies ignored, 1684 load failures handled, 27303 deliveries, 64 slots and volume-only process.
+PASS 1000 animated opacity changes under individual Cellular and AirDrop masks, system mask ownership and teardown.
+PASS mixed artwork, shifted CA package, PNG, separate icon, protected decorations, 1000 swaps, 40000 stable layouts and mask ownership.
+PASS actual mount and teardown with mock layers: 3940000 stable calls, zero additional transactions or GIF installs, replacement, detach, offset and 64-slot cleanup.
+PASS 80 display scenarios with the production method on 60/120 Hz mock screens, both storage formats, pause and resume.
+
+Kiểm tra lùi
+PASS 600000 exact schedules, 65535 positive centisecond delays, all original boundaries including final 1.0.
+PASS 1200 simulated seconds at 60 Hz, regular + capture toggles, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, regular + capture toggles, 1309200 samples with unmodified timeline.
+PASS 1200 simulated seconds at 60 Hz, capture, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, capture, 1309200 samples with unmodified timeline.
+PASS 1x1, saved layout, expansion direction, grouping, split and theme policies
+PASS reversible glow visibility, endpoint resets, invalid samples and 1400 simulated 60/120 Hz reversals
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+
+Giới hạn
+Chưa chạy trên iPhone hoặc với tệp chủ đề thực tế. Bố cục gộp dùng tâm icon
+ở khoảng 28% chiều ngang. GIF nằm trọn bên trái mốc 40%. Chủ đề có chữ hoặc
+hình ở vị trí khác có thể cho kết quả khác. Mặt nạ riêng có sẵn được giữ nguyên.
+Trên thiết bị nên thử Khóa xoay, Chế độ tối, Ghi màn hình và Nguồn điện thấp
+ở hai trạng thái, khi mở lại bảng, đổi chủ đề và khi tắt từng công tắc GIF.
+Không suy ra tốc độ khung hình, pin hoặc nhiệt độ thực từ phép thử trên máy tính.

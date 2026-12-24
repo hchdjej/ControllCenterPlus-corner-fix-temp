@@ -1,0 +1,73 @@
+ControllCenter Plus 1.2.6-86 · Rootless
+SHA-256 DEB  ee6d808ec41a712ed1cbd51d4a4871170497ef744cfbf70d5760a611840bd64d
+
+Kiểm tra trên Linux x86_64 bằng SDK iPhoneOS 16.5, đích arm64 và arm64e.
+Các lệnh đã chạy với trình biên dịch và thư viện Objective-C đã thiết lập
+
+bash Tools/build.sh
+bash Tests/check86.sh
+bash Tests/run.sh --host-only
+python3 Tests/verify_package.py <86.deb>
+python3 Tests/verify_overlay.py <86.deb>
+python3 Tests/verify_upgrade86.py <83.deb hoặc 84.deb hoặc 85.deb> <86.deb>
+
+Gói cài đặt và cài đè mô phỏng
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-86 com.saoqiang.controllcenter 357 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 53 synthetic theme and preferences files
+PASS 1.2.6-85 to 86, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v86 extractions preserve ten synthetic private GIF folders and per-target settings.
+PASS 1.2.6-84 to 86, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS 1.2.6-83 to 86, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+
+GIF, trạng thái nút và video
+Số điểm ảnh dưới đây là giới hạn mỗi chiều với GIF vuông có đủ độ phân giải.
+Trong bảng này, “compact” chỉ cấu hình bộ nhớ dưới 5 GiB của ảnh ghép chính.
+Bản gọn dành cho nhiều GIF đồng thời được giới hạn riêng ở 1152 px mỗi chiều cho cả ảnh ghép.
+So sánh SSIM dùng 40 khung hình video tổng hợp qua FFmpeg. Cột cuối dùng chính
+nguồn tham chiếu nên có giá trị 1.0. Chỉ số càng gần 1 thì càng giống nguồn.
+Đây là mô phỏng quá trình thu phóng và mã hóa, không đo chất lượng màn hình iPhone.
+
+PASS 512 combinations of default and state GIFs, 3998 atlas budgets. Preserved timing and guard pixels.
+PASS 10000 Dark Mode changes with duplicate notifications, all GIF fallbacks, selected traits, module signals, Focus and power state.
+PASS 51 named GIF switches, 27 dual-state controls, 105 independent GIF choices, 13 device-specific slots.
+2 GIF frames: v84 240, v85 large 320, v86 compact 384, v86 large 384 px
+30 GIF frames: v84 240, v85 large 318, v86 compact 275, v86 large 339 px
+60 GIF frames: v84 190, v85 large 238, v86 compact 206, v86 large 254 px
+120 GIF frames: v84 137, v85 large 172, v86 compact 149, v86 large 184 px
+240 GIF frames: v84 94, v85 large 118, v86 compact 102, v86 large 126 px
+512 GIF frames: v84 64, v85 large 81, v86 compact 70, v86 large 87 px
+2000 GIF frames: v84 32, v85 large 40, v86 compact 34, v86 large 43 px
+PASS 1999 frame counts, both memory budgets, seven padded atlases. Peak 16781324 bytes.
+PASS test edge contrast 90 to 100, no overshoot.
+PASS flat colours, transparent boundaries, 1.25 million randomized BGRA pixels.
+PASS QR and flashlight IDs, 685000+ video geometry checks, even dimensions, no enlargement.
+PASS 1000 selected/normal changes with replaced selectedGlyphView inside the round button background.
+SSIM against a direct scale of the saved clip, 40 synthetic frames at 20 fps, 448 / 640 / 768 / 960 / original 1280 px
+(228, 228) [0.997073, 0.999091, 0.99932, 0.999598, 1.0]
+(492, 228) [0.993118, 0.998513, 0.998951, 0.999399, 1.0]
+(228, 492) [0.990795, 0.996977, 0.998048, 0.999218, 1.0]
+(744, 952) [0.953907, 0.972528, 0.976002, 0.986609, 1.0]
+PASS 20 settings pages, 344 unique labels and notes, 646 translations. Format specifiers preserved.
+PASS 960 display caps, 100000 paired ring updates at 60 vs 120 Hz.
+PASS 400000 simulated updates, 372266 stale replies ignored, 1684 load failures handled, 27303 deliveries, 64 slots and volume-only process.
+PASS 1000 animated opacity changes under individual Cellular and AirDrop masks, system mask ownership and teardown.
+PASS actual mount and teardown with mock layers: 3940000 stable calls, zero additional transactions or GIF installs, replacement, detach, offset and 64-slot cleanup.
+PASS 80 display scenarios with the production method on 60/120 Hz mock screens, both storage formats, pause and resume.
+
+Kiểm tra lùi cho hiệu ứng khi quay màn hình
+PASS 600000 exact schedules, 65535 positive centisecond delays, all original boundaries including final 1.0.
+PASS 1200 simulated seconds at 60 Hz, regular + capture toggles, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, regular + capture toggles, 1309200 samples with unmodified timeline.
+PASS 1200 simulated seconds at 60 Hz, capture, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, capture, 1309200 samples with unmodified timeline.
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+
+Giới hạn và kiểm tra trực tiếp cần thực hiện trên thiết bị
+- Các bài thử giả lập lớp giao diện, thời điểm tải và giá trị do iOS cung cấp.
+  Chưa chạy SpringBoard trên máy thật. Danh sách mô-đun phụ thuộc vào iOS và thiết bị.
+- Dùng GIF trong suốt. Mở và thu bảng Kết nối, nhấn giữ và đổi trạng thái
+  Dữ liệu di động, AirDrop. Kiểm tra cả biểu tượng, nền, video và nhãn.
+- Thử Chế độ tối khi có đủ hai ảnh, khi bỏ một ảnh, khi bỏ ảnh mặc định,
+  sau đó tắt công tắc GIF riêng. Kiểm tra nút iOS vẫn nhận chạm và nhấn giữ.
+- Mở lại Trung tâm điều khiển và đổi trạng thái từ Cài đặt. Thử cùng tiết kiệm pin,
+  quay màn hình và nhạc. Cần đo độ trễ, CPU, RAM, nhiệt và pin trên từng thiết bị.

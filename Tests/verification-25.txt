@@ -1,0 +1,133 @@
+ControllCenter Plus 1.2.6-25 | iOS 16.5 SDK | minimum iOS 15
+v25 panel dismissal, local and remote volume, expanded Focus rows and Shazam header
+v24 ImageIO fix rechecked against v23 crash signature
+The checks below use a Linux host, Mach-O analysis, C models and temporary package extraction.
+No device execution, live SpringBoard, UIKit, ImageIO decode, energy or frame-rate measurements.
+Earlier reports are historical. Scenario counts below refer to host models only.
+PASS 48 clang static analysis passes without diagnostics
+arm64 arm64e 
+arm64 arm64e 
+dpkg-deb: building package 'com.saoqiang.controllcenter' in 'packages/com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64.deb'.
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-25 com.saoqiang.controllcenter 109 rows, 4 signed slices
+arm64 arm64e 
+arm64 arm64e 
+dpkg-deb: building package 'com.saoqiang.controllcenter' in 'packages/com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64e.deb'.
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-25 com.saoqiang.controllcenter 109 rows, 4 signed slices
+PASS poster helper and worker source checks
+PASS old RootHide arm64e UUID and offset 0x49978 = __prepare_block_invoke +224
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64.deb ControllCenterPlus.dylib arm64 82f43b69-d264-3d91-a16a-897a320f4486 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64.deb ControllCenterPlus.dylib arm64e 0d9903c2-9b99-398b-84a1-f194352acc42 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64.deb ControllCenterPlusPrefs arm64 13e7a2de-c2ea-3a7c-9f0d-ab66122c56f8 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64.deb ControllCenterPlusPrefs arm64e 80bfe552-d4b1-38d8-b7e5-a35923ab0eb7 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64e.deb ControllCenterPlus.dylib arm64 c69c228c-32aa-3271-afa7-486e1281f964 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64e.deb ControllCenterPlus.dylib arm64e 2e7a67d4-1a74-3a2a-aad5-7361cd0290e9 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64e.deb ControllCenterPlusPrefs arm64 fe98cbab-a32d-3e37-acb3-fd7b7a61229a ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-25_iphoneos-arm64e.deb ControllCenterPlusPrefs arm64e 28231e77-7619-300a-a3a4-94f8b9986286 ImageIO, no UIImage file-path selectors
+PASS Shazam CAML geometry, 7 layers including 3 text layers, 2291 header sizes, no device rendering
+PASS v24 file comparison, changes to existing files limited to README.md, control, Common/VideoTargets.h, Prefs/Resources/Info.plist, Runtime/Entry.m, Runtime/Sliders.m, Runtime/Styling.m, Runtime/Themes.m, Runtime/VideoBackdrop.h, Runtime/VideoBackdrop.m, Runtime/WideTrack.h, Runtime/WideTrack.m, Tests/run.sh, Tests/sanitize.sh, Tests/verify_package.py
+PASS unchanged v24 settings for 15 destinations, Settings icons and 2x3 membership
+PASS source checks for video-only track, shared frames, lifecycle, slider layers and masks
+PASS iphoneos-arm64e 1.2.6-19 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 1.2.6-23 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 1.2.6-22 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 1.2.6-21 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 1.2.6-24 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS RootHide repeated extraction preserved 15 sample selections, thumbnail, poster and movie
+PASS iphoneos-arm64 1.2.6-19 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-23 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-22 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-21 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-24 to 1.2.6-25 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS Rootless repeated extraction preserved 15 sample selections, thumbnail, poster and movie
+bash Tests/run.sh
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=100000 normal=49988 capture=50012 hide=59940 poster=27285 shared=3718 play=9057
+PASS swipe sequences=100000 normal=50000 capture=50000 cancelledOpen=24656 reversedClose=25116 lock=12566 staleWakesRejected=20428 consumedWakes=90293 starts=184189 checksum=cf97eac30328e7f5
+PASS video cadence: 57312 sequences, 5622276 time samples, 196818 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS video fit cases=1000000 7 shapes, rotation, expansion, masks, timing, alpha checksum=5342608455
+PASS 115200 clip-sharing configurations, 15 targets, expansion priority, hidden rows and 32 power/capture states
+PASS 500 panel scenarios (250 normal + 250 capture), 1500 pulls, 250 cancellations, 24836 fade samples, 8028 Focus rows, 1000 artwork fits, 1113 remote video grants
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+PASS interior tint geometry: 207600 of 207600 positive gaps, 0 nonpositive boundaries untouched. Actual rendering and frame lag unmeasured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 100000 request/retry sequences
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+1560 layout cases passed
+54600 slider cases passed
+0 stayed in place
+46080 arrangements, 1382400 swaps, 1244160 geometries passed
+1446 transformed edges, 331776 calibrated frames, 1658886 icon placements passed
+PASS option B sizing, 1174464 grids, 7046784 tiles (5303040 with an odd grid dimension)
+6998400 visible tile drag operations passed
+524880 visibility/size/order combinations passed
+Material match and press handoff passed
+Tracks (capture 0): 62784 opacity pairs, 408 reversals, max step in 0.3143 / out 0.5524
+Tracks (capture 1): 62784 opacity pairs, 198 reversals, max step in 0.3143 / out 0.5524
+Diagonal crossings, compact cells and continuous panel edges passed
+Status mismatch, missing subtitle, press continuity and stale geometry passed
+Motion: 34992 paths, 1936224 frames, 699840 mid-flight reversals passed
+Playback: 4374 timing cases including 0..160 ms setup and 0..8 missed callbacks passed
+Repeated events and coalescing passed
+Interrupted transitions: 40608 displayed panel positions recovered with delayed frames
+Tracks: 12672 -> 5389 submitted values for 6 opens and 6 closes, 57.5% fewer. All visible knots matched.
+Interrupted transitions: 20304 displayed panel positions recovered with delayed frames
+Tracks: 6468 -> 3031 submitted values for 6 opens and 6 closes, 53.1% fewer. All visible knots matched.
+60 Hz or capture: 3031 vs 5389 values, 43.8% fewer than 1.2.6-12.
+IMG_2215: 9 fixtures x 6 origins x 2 directions, max horizontal error 97.50 -> 0.50 MOV pixels (model)
+Invalid layouts, reordered buttons, stale gestures, touch handoff and bounded return passed
+Idle preparation with capture changes: 55208 interruption and frame budget scenarios passed
+IMG_2217: 1187 timestamps, 28224 simulated transitions, 657768 samples. Maximum wait for next recorded frame 50.00 ms.
+PASS [0, 100000)  786be4dab67063ce
+PASS cases=100000 reversals=38430 missed_callbacks=91724 landscape=49899 recording=50003 normal=49997 checksum=786be4dab67063ce
+PASS [0, 100000)  d4a2f08981709e33
+PASS cases=100000 grouped=13394 off=56496 fallback=30110 sim_60hz=50000 sim_120hz=50000 checksum=d4a2f08981709e33
+PASS 15 video targets, row order, 15 independent switches and selections
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-25 com.saoqiang.controllcenter 109 rows, 4 signed slices
+PASS iphoneos-arm64 two extractions preserved 38 synthetic theme and preferences files
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-25 com.saoqiang.controllcenter 109 rows, 4 signed slices
+PASS iphoneos-arm64e two extractions preserved 38 synthetic theme and preferences files
+bash Tests/sanitize.sh
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=1234 normal=616 capture=618 hide=738 poster=341 shared=54 play=101
+PASS swipe sequences=1234 normal=617 capture=617 cancelledOpen=316 reversedClose=338 lock=142 staleWakesRejected=232 consumedWakes=1145 starts=2293 checksum=30b2cfb91d706897
+PASS video cadence: 57312 sequences, 5622276 time samples, 196818 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS video fit cases=1234 7 shapes, rotation, expansion, masks, timing, alpha checksum=6585914
+PASS 115200 clip-sharing configurations, 15 targets, expansion priority, hidden rows and 32 power/capture states
+PASS 500 panel scenarios (250 normal + 250 capture), 1500 pulls, 250 cancellations, 24836 fade samples, 8028 Focus rows, 1000 artwork fits, 1113 remote video grants
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+PASS interior tint geometry: 207600 of 207600 positive gaps, 0 nonpositive boundaries untouched. Actual rendering and frame lag unmeasured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 100000 request/retry sequences
+1234 2000000 264292 1124194 611514 1000000 3fb5135d0125341d
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+SHA-256
+48bff93ddc605c0f6c72412753c18d69a52c96d6f472d0010de60a725b7d6444  ControllCenterPlus-1.2.6-25-RootHide.deb
+b7d75dec73ed0319c73fb8bd37f39e97513895a14766b6b40a9664cf86c4c691  ControllCenterPlus-1.2.6-25-Rootless.deb
+dea3a12633e5237f5defd87eae79a5b2c691f088cf11e34790b05be23bd9de33  Common/VideoImage.h
+79507f30c8a3e52c74b469744351a8a8444efc8aaaab76930be81681c820905f  Common/VideoLayout.h
+7ef307d5f04cabb3608a65458e7a452f198465c2d95a5b72cc5da09da0563c43  Common/VideoTargets.h
+2e6bf95b8fa73461be587e3d7e8eff9cb32ff9bfb5cd752e62cb361c12f02862  Runtime/VideoBackdrop.m
+15feabd210b9abe43a37c7c922c232fea47dc5ddf85df11bd87bec19bcb12f8d  Runtime/Recognition.m
+f482dd89434dcca3619a5b3e72f2715a097045287d4b083cf6ea80fa53cb4714  Runtime/Themes.m
+1637bb1f8ee0e729130354ae8f554a4c0a1028f7715197f4d79bde185c28ddb2  Runtime/WideTrack.m
+67ec010f5b19ebe50429e36e4caf13cf5390aaccf6471ca063b87c32d5e99d32  Runtime/Sliders.m
+9e1a2619ef7a0d0e28e29a8c1b8826af19c4bdfe48f32c2f5af9778aef7ef1a1  Runtime/Styling.m
+7c3b709601621170910699771ddeec2c49a8289893763c048f43b8008227afd1  Runtime/Entry.m
+9397d250fbd546e444a00ff77ffa8342ae22443c228c4dff93d9412e1d9bc58d  Tests/video_controls.c
+015ff01ecf5b227f8a0adf44010feb627c96ee2538098f7bb8efd91743d67d25  Tests/verify_recognition.py
+0812c8a5980a4bcc7b94d9b6d5a642bd9148d97380c61394d5c98d3265df69ad  Prefs/VideoGallery.m
+4791fa4fd3c9b577214fcdaf2ce5d2a495b58c67c8c71aa9381b5cce2075d344  Prefs/VideoImport.m
+24da028138bd2e0050aabde16fa039f775dfc52cb83bfcc24c1d721572fe0c60  Tests/verify_posters.py
+cb5d0b174bc8eeec8654230aa86dca68e8b2f0665c2e3c40aac0b918d169a2a9  Tests/verify_package.py

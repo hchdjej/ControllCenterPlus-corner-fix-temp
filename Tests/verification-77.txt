@@ -1,0 +1,110 @@
+MUSIC PLUS · ROOTLESS 1.2.6-77
+Kết quả kiểm thử thành phần trên Linux. Không phải số đo từ thiết bị iOS.
+Phản hồi MediaRemoteUI có thể xuất hiện ngay cả khi các dải phổ đang lặp lại.
+Các bài thử chủ động tạo tình huống này. Ảnh cài đặt không đủ để xác nhận
+đây là nguyên nhân duy nhất trên máy thực.
+
+1. Đối chiếu trên cùng một tín hiệu
+Dùng mã tiêu thụ gói phổ và chọn nguồn của 76 và 77. Các đối tượng UIKit,
+MediaControls, nguồn gói và thời gian đều được thay thế trong bài kiểm thử.
+Hai lượt đầu dùng phổ phân tích từ âm thanh trong bản ghi, lặp lại đoạn ngắn.
+Lượt cuối dùng tín hiệu kiểm thử. Kịch bản MediaRemoteUI gồm 2400 bước, 30 Hz,
+đổi kích thước mỗi giây. Ở bước 500–1499, nguồn ngoài lặp dữ liệu và thay nhãn
+thời gian. Nguồn trực tiếp vẫn có âm. Đến bước 1500, nguồn ngoài hoạt động lại
+và nguồn trực tiếp ngừng phát mẫu mới. Thống kê 970 bước trong khoảng 530–1499.
+Số yêu cầu tạo hạt không phải số hạt hiển thị thực tế. Khi phổ cố định, hạt vẫn
+có thể được yêu cầu nhưng mức điều khiển hạt sẽ không biến đổi theo nhạc.
+
+PASS remote live, repeated, dropped, unavailable, pending, local. 300000 normal updates preserved the separate recording report. Expired at +300001 ms.
+No IPC reply, simulated native measurements: 351 windows, 348 local, 348 ring+columns, 348 level changes, 265 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v76 frozen controller + active analyzer with 59 resizes: 0/1800 local ring+columns.
+v76 MediaRemoteUI primary: live before 500/500, local 0/970, changing ring + nonzero spectrum 0/970, particles 649 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: -1. Spectrum changes at a fixed width: 0.
+v76 MediaRemoteUI secondary: live before 498/500, local 0/970, changing ring + nonzero spectrum 0/970, particles 649 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: -1. Spectrum changes at a fixed width: 0.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+No IPC reply, simulated native measurements: 351 windows, 348 local, 348 ring+columns, 348 level changes, 265 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v77 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v77 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v77 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+No IPC reply, simulated native measurements: 3000 windows, 2997 local, 2997 ring+columns, 2997 level changes, 2209 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v77 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v77 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 715 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v77 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 715 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+
+2. So sánh 970 bước sau khoảng nhận diện. Đường MediaRemoteUI phụ.
+76 Số lần đổi mức trung bình của vòng 0 / 969, số lần đổi mức điều khiển hạt 0 / 969.
+77 Số lần đổi mức trung bình của vòng 969 / 969, số lần đổi mức điều khiển hạt 969 / 969.
+Nguồn thay thế được chọn ở bước 507, sau 7 khoảng hiển thị. Quay lại MediaRemoteUI ở bước 1502.
+Bản thử 77 trước điều chỉnh có 1 bước trống khi chuyển về. Bản giao có 0 bước trống trong 1900 bước từ lúc lặp đến hết kịch bản.
+
+3. Bộ trộn, vòng đời, dữ liệu lặp, cài đặt, lớp vẽ và mã kiểm tra ASan/UBSan
+PASS two unchanged setter rows, 18000 deliveries. Accepted v76=18000, v77=2 initial snapshots, 18000/18000 changing rows. 3000 measured FFT frames retained.
+PASS 200000 transition cases, 60357 short leases, 50000 provisional layouts retained, 6250 parked states. Real close wins.
+PASS updated payload vs repeated timestamp in 36000 reads, 112000 display reports over four modes. No stale flags after resize.
+PASS 1920 spectrum selections: 1..96 columns, mixed album bars, two sources, silence, wait and BPM-only
+PASS 25 rows, 661 numeric steps, 1024 toggle/mode combinations
+PASS independent visibility oracle and fresh-install state
+PASS selector after Hạt Theo Nhịp, 6 exact labels, 12 selector/enable states
+PASS 19 settings, 23616 visibility / size combinations, missing modes and range defaults
+PASS 50 preset colours, removed sample tracks and player
+PASS 256 alpha levels, 256 luminance levels, empty mask rejection, 10000 modelled retry / A-B-A / removal sequences
+v76 mixer: 640/3600 sent, 640 audible, 359 other units initialized, first miss=640 (0 means none).
+v77 mixer: 3600/3600 sent, 3600 audible, 359 other units initialized, first miss=0 (0 means none).
+PASS actual repair methods, 10000 detached layer/mask cycles, 50 particles, both ink modes, zero transactions for intact or paused layers.
+ASan/UBSan, detect_leaks=0. Không thử rò rỉ bộ nhớ trên thiết bị.
+PASS two unchanged setter rows, 18000 deliveries. Accepted v76=18000, v77=2 initial snapshots, 18000/18000 changing rows. 3000 measured FFT frames retained.
+PASS 200000 transition cases, 60357 short leases, 50000 provisional layouts retained, 6250 parked states. Real close wins.
+PASS updated payload vs repeated timestamp in 36000 reads, 112000 display reports over four modes. No stale flags after resize.
+PASS silent FFT then live waveform at +1 ms, 30 Hz. Recognized live inputs v75=0 v76=18000 / 18000.
+PASS 8999 repeated reads do not renew a frozen sample. Silence, FFT priority, expiry and 1-96 columns.
+PASS 500000 album layouts, 458379 enlarged frame bounds, 107124 ring exclusions (62500 expanded), 4274131 column/badge checks.
+
+4. Kiểm tra liên tiến trình, giao diện và nền
+case=format-switch  polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+PASS 3 Linux processes, mock notify state, 24000 ticks, 27650 accepted frames, 100 rejected partial writes, 2000 closed ticks, 12100 primary, 9000 alternate, 900 no live frames
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+sender mixer core: full=1797 partial=0 missing=3
+sender mixer bars: full=1797 partial=3 missing=0
+sender remote core: full=1797 partial=0 missing=3
+PASS actual repair methods, 10000 detached layer/mask cycles, 50 particles, both ink modes, zero transactions for intact or paused layers.
+PASS 60000 transient window transfers, 60000 resumptions without reader restart.
+PASS 10000 mocked background sessions, 100000 reader starts. No concurrent readers, stale deliveries rejected, position preserved, capture, close, failure, stall and retry.
+PASS 5000 mocked corner lifecycles, 25000 loads. Stale delivery, reparent, capture, low power, heat, reduced motion, idle, reopen, cache expiry, failed load, memory warning.
+PASS 10000 mocked playback sessions. Direct priority, coalesced bridge events, missing data, skip, stale result, switch off and dismiss.
+PASS real button handlers with 30000 interrupted presses, 30000 taps, 30000 non-touch activations, duplicates, cancels and eight blocked states. No unexpected commands.
+PASS version=75 10000 busy periods of 100 ms at nominal 30 fps. Decode requests while blocked=0, recovered=10000.
+PASS 10000 detach/reattach cycles and cancelled callbacks. Long stall ends after 12 retries, two flushes and one failure callback.
+
+5. Phân tích tĩnh arm64 cho chín tệp. Số byte thông báo của Clang
+0 ../qa77/analyze/CCPMAlbum.m.log
+0 ../qa77/analyze/CCPMLocalWave.m.log
+0 ../qa77/analyze/CCPMMeter.m.log
+0 ../qa77/analyze/CCPMMixer.m.log
+0 ../qa77/analyze/CCPMPlayback.m.log
+0 ../qa77/analyze/CCPMRemote.m.log
+0 ../qa77/analyze/CCPMTrack.m.log
+0 ../qa77/analyze/MusicPlus.m.log
+0 ../qa77/analyze/Settings.m.log
+0 total
+
+6. Gói gốc đối chiếu
+ControllCenterPlus-1.2.6-76-MusicPlus-Rootless-SRC.zip 914807a6bdfb86d1cd649fedf345e5825f7dcba68fb599284e0820a7793b0aa3
+ControllCenterPlus-1.2.6-76-MusicPlus-Rootless.deb 1a67504d4387e5f5287f78a18bf5227fa8d046834531a317002e42d3dd622e33

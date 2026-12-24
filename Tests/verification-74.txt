@@ -1,0 +1,421 @@
+ControllCenter Plus 1.2.6-74 · Music Plus · Rootless
+Môi trường Linux, clang 22, SDK iPhoneOS 16.5, đích iOS 15.0 arm64 và arm64e.
+Bản 74 cập nhật cả CCPMMixer và CCPMRemote. Nên Reboot Userspace sau khi nâng cấp.
+Kiểm chứng trên máy dựng với C, Objective-C và dịch vụ mô phỏng.
+Chưa chạy trực tiếp SpringBoard, MediaRemoteUI, PhotosUI, AVFoundation hay mediaserverd.
+Chưa đo FPS, pin, nhiệt độ, độ trễ đầu cuối hoặc xác nhận hết ngắt nhạc trên iPhone.
+
+Đầu vào
+Bản ghi IMG_2368.MOV có 435 khung, 434 khoảng, 86 khoảng từ 50 ms, dài nhất 88,33 ms.
+Mốc thời gian tệp ghi hình không thể hiện trực tiếp thời gian dựng từng khung của ứng dụng.
+Âm thanh dùng để thử là đoạn 281.239 mẫu đơn kênh, 24 kHz, 16 bit, từ bản ghi người dùng.
+Mã nguồn chỉ kèm thời gian giữa các khung của bản ghi, không kèm video hoặc âm thanh này.
+SHA-256 của bản 73 và các tệp phát hành bản 74
+c6183f828f9aaf09e022416afdd0a16eaf71bc42867205309336a5175b2c0cfe  ControllCenterPlus-1.2.6-73-Video-Nen-MusicPlus-Rootless.deb
+b309087e08aa4ce5ef271409747ae49e17fcf613f3aa7534f824d0cd73a1d3f2  ControllCenterPlus-1.2.6-73-Video-Nen-MusicPlus-Rootless-SRC.zip
+175a069aa0ca609d969bae16890a0fdd84c38f0a0bfe3c2735c144f0d8bb066d  ControllCenterPlus-1.2.6-74-MusicPlus-Rootless.deb
+70d1f0e32c10d5dfc2c37fda0a357932860f2290254f84908abef405ff7ff3cf  MusicPlus-1.2.6-74-MoPhong-PhoAm.mp4
+
+Nội dung gói bản 74
+ea044fd338ccd5671308bf62373432af2f3630b34df2047549095972610fdd82  đổi  ControlCenter/Bundles/MusicPlus.bundle/Info.plist
+e649e3e5b5a261ad050b1e2b85c55f0123f85613ce78930e180059fff0fb111f  đổi  ControlCenter/Bundles/MusicPlus.bundle/MusicPlus
+113c61c51190d637a39ab6c802d6417dffa38ef99f7ae3fa24457df2d723129b  giữ  ControlCenter/Bundles/MusicPlus.bundle/SettingsIcon@2x.png
+77dd1482f6488bd0eac8879e8e91aa3aeca3b376b928f35b13f72597e69fd6c3  giữ  ControlCenter/Bundles/MusicPlus.bundle/SettingsIcon@3x.png
+a83512e3da4867038cf1a1e4ecba4bb0d29986bfda49cff880a167fd079822eb  đổi  MobileSubstrate/DynamicLibraries/CCPMMixer.dylib
+f297a22b0ee219ffa2dcac911c998842daa8000cc08e331024acc9a8748697b1  giữ  MobileSubstrate/DynamicLibraries/CCPMMixer.plist
+85cfd6da48df3e210bf9f6ed97995fcfdbbadb83c8a727926e2e6fd855c25212  đổi  MobileSubstrate/DynamicLibraries/CCPMRemote.dylib
+286eb0bd7813a64c7fd5f04f7aebb82bb42eda030cc88ed47e4b943e9021388f  giữ  MobileSubstrate/DynamicLibraries/CCPMRemote.plist
+49ea5512744851597eb19e109d463a7a8ead4c3dab9720fa375965d495356f05  giữ  MobileSubstrate/DynamicLibraries/ControllCenterPlus.dylib
+c16d31663efac31f76916bc377c6c250d96777dd7ce5cae37f7c1002df98809f  giữ  MobileSubstrate/DynamicLibraries/ControllCenterPlus.plist
+4bb55453df18ad4f2b99adc4568363ccdbbaa77fd5f916a2a50e775ab2b2e517  đổi  PreferenceBundles/ControllCenterPlusPrefs.bundle/ControllCenterPlusPrefs
+09b83ced3d3a18d2d59787ebc15b6f3007a08c93a8a85ba49b97f600663521b7  đổi  PreferenceBundles/ControllCenterPlusPrefs.bundle/Info.plist
+adbc2567c7e4341edc107b6d7d9651c1de5d9d7f2b6fb7f2860976e618a8072e  giữ  PreferenceBundles/ControllCenterPlusPrefs.bundle/Settings.json
+f304e1aa94d6a4f24af7fb8bf2ec567d2c5e87511ae1ed933f951d5904411139  giữ  PreferenceBundles/ControllCenterPlusPrefs.bundle/icon.png
+703fb3c1deabe22b90a5b4c53cd3907281aa3464542b3d2080b22ae103f17e88  giữ  PreferenceBundles/ControllCenterPlusPrefs.bundle/icon@2x.png
+f7ebdce7753b234c159cea0b47b40afd6421fec08a967bdee1501d217a99747f  giữ  PreferenceBundles/ControllCenterPlusPrefs.bundle/icon@3x.png
+97cc6a778419ebfd081ae99faf8dae26b4c13833ba38b6ff0053a002aa65b55c  giữ  PreferenceLoader/Preferences/ControllCenterPlusPrefs.plist
+
+Clang Static Analyzer không báo chẩn đoán với các tệp sau
+CCPMAlbum.m, CCPMBackgroundView.m, CCPMFramePump.m, CCPMMeter.m, CCPMMixer.m, CCPMOutputs.m, CCPMRemote.m, CCPMTrack.m, MusicPlus.m, VideoGallery.m
+
+DEB, cài đè bản 73 và đối chiếu FlexMusic R6
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-74 com.saoqiang.controllcenter 200 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 50 synthetic theme and preferences files
+PASS 1.2.6-73 to 1.2.6-74 17 payload files, 12 separate files unchanged, prior rows unchanged, spectrum page verified
+PASS 768 bridge states, 32 text states, 1098000 marquee cases, 1000000 seeks, 32768 tints, GIF resolution, v71 cache
+PASS against supplied FlexMusic R6 C predicates for bridge and overflowing text
+PASS seven keys, 32 settings states, icon/compact asset selection, motion and stale-result guards
+PASS R6 defaults, artwork math byte comparison, MediaRemote aliases, snapshot fields and notification
+PASS R6 package iphoneos-arm64 seven keys and lyric sources, SHA256 8842975f58de569e0eea47fa6857eb11ca24446b75957b70def91a3e649df035
+PASS 50000 R6 timestamp comparisons, 29763 accepted, 20237 rejected
+PASS iphoneos-arm64 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+PASS supplied R6 idle expression, visibility call and hide predicate
+PASS packaged fifth row, labels, defaults, gallery actions and independent hide switch
+PASS host media model: four inputs with audio, seven silent streams decoded, one photo, two package overlays, rename, rollback, delete, shared UUID isolation
+
+Vòng đời qua mô phỏng Objective-C trên Linux, thay thế UIKit, AV và bộ đọc bằng đối tượng thử
+PASS 10000 mocked background sessions, 100000 reader starts. No concurrent readers, stale deliveries rejected, position preserved, capture, close, failure, stall and retry.
+PASS 5000 mocked corner lifecycles, 25000 loads. Stale delivery, reparent, capture, low power, heat, reduced motion, idle, reopen, cache expiry, failed load, memory warning.
+PASS 10000 mocked playback sessions. Direct priority, coalesced bridge events, missing data, skip, stale result, switch off and dismiss.
+PASS 1200 MusicPlus transport cycles: provider absent, CA, PNG, personal overrides, animation stop, cached and restored SF symbols
+
+Âm thanh cùng đoạn trích qua mã bộ trộn, DSP và kênh truyền mô phỏng, ASan và UBSan
+Version: 1.2.6-73
+source_samples=281239 at 24000 Hz; 25 columns; 512 samples max per FFT
+hz=30 route=clean ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=30 route=offset ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=30 route=switch ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=60 route=clean ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+hz=60 route=offset ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+hz=60 route=switch ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+Version: 1.2.6-74
+source_samples=281239 at 24000 Hz; 25 columns; 512 samples max per FFT
+hz=30 route=clean ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=30 route=offset ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=30 route=switch ticks=351 received=351 nonzero=351 changed=351 raised=351 ring=351 max_height=26.46
+hz=60 route=clean ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+hz=60 route=offset ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+hz=60 route=switch ticks=703 received=703 nonzero=703 changed=703 raised=703 ring=703 max_height=26.89
+
+Trích số liệu cho phim minh hoạ, chiều rộng 24 và 51 cột, 72 dải vòng bìa
+PASS measured WAV replay: 351 windows, 351 commits, 351 moving, 351 raised, up to 51 columns. Mock AudioUnit, route format and IPC.
+
+Bài hai giờ, bản cũ. Tín hiệu thực được lặp, chèn khoảng không có dữ liệu. BPM 126 chỉ để thử hành vi khi mất tín hiệu.
+Version: 1.2.6-73
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310118 cadence_skips=112 outages=153 resumed=153 expired_rejected=12169 largest_used_age_ms=235
+skips_at_capture_start=112 packets_used_after_120ms=837 tempo_only_ticks_at_test_tag_126=8426
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+Cùng điều kiện, bản mới. Chỉ đánh giá mã phân tích và chọn nguồn, không đo độ trễ thực trên thiết bị.
+Version: 1.2.6-74
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+Hai đồng hồ độc lập, tín hiệu thử, 8 cỡ khối từ 64 đến 1.024 mẫu, 96 lệch pha ở mỗi tốc độ.
+first_fresh đếm lần đọc đầu sau đổi chế độ có gói mới. age tính từ thời điểm thu gói đến lúc đọc giả lập.
+no_new là lần đến nhịp đọc nhưng chưa có gói mới, có thể do nhịp nguồn chậm hơn. Không phải số khung UI rớt.
+Bản 73 và 74 có lần gửi đầu khác nhau nên số lượt đọc không bằng nhau. Tuổi trung bình gói mới xấp xỉ 10,95 và 11,13 ms.
+Version: 1.2.6-73
+rate=44100
+block=  64 commits=4208 no_new=15 first_fresh=96/96 first_mean_age_ms=8.62 avg_age_ms=10.38 max_age_ms=32 longest_delta_ms=64
+block= 128 commits=4127 no_new=96 first_fresh=96/96 first_mean_age_ms=10.08 avg_age_ms=12.06 max_age_ms=32 longest_delta_ms=64
+block= 240 commits=4223 no_new=0 first_fresh=96/96 first_mean_age_ms=9.01 avg_age_ms=8.76 max_age_ms=26 longest_delta_ms=49
+block= 256 commits=4038 no_new=185 first_fresh=96/96 first_mean_age_ms=9.96 avg_age_ms=11.81 max_age_ms=35 longest_delta_ms=53
+block= 480 commits=3552 no_new=671 first_fresh=96/96 first_mean_age_ms=10.78 avg_age_ms=10.92 max_age_ms=31 longest_delta_ms=55
+block= 512 commits=3371 no_new=852 first_fresh=96/96 first_mean_age_ms=12.78 avg_age_ms=10.75 max_age_ms=35 longest_delta_ms=58
+block= 960 commits=3240 no_new=983 first_fresh=83/96 first_mean_age_ms=17.33 avg_age_ms=10.99 max_age_ms=43 longest_delta_ms=66
+block=1024 commits=3062 no_new=1161 first_fresh=75/96 first_mean_age_ms=20.64 avg_age_ms=11.31 max_age_ms=46 longest_delta_ms=70
+rate=48000
+block=  64 commits=4223 no_new=0 first_fresh=96/96 first_mean_age_ms=9.84 avg_age_ms=10.41 max_age_ms=32 longest_delta_ms=64
+block= 128 commits=4223 no_new=0 first_fresh=96/96 first_mean_age_ms=9.07 avg_age_ms=10.51 max_age_ms=32 longest_delta_ms=64
+block= 240 commits=3658 no_new=565 first_fresh=96/96 first_mean_age_ms=10.84 avg_age_ms=11.94 max_age_ms=35 longest_delta_ms=55
+block= 256 commits=4223 no_new=0 first_fresh=96/96 first_mean_age_ms=9.06 avg_age_ms=10.97 max_age_ms=32 longest_delta_ms=64
+block= 480 commits=3523 no_new=700 first_fresh=96/96 first_mean_age_ms=18.26 avg_age_ms=11.01 max_age_ms=40 longest_delta_ms=60
+block= 512 commits=3636 no_new=587 first_fresh=96/96 first_mean_age_ms=12.28 avg_age_ms=11.96 max_age_ms=32 longest_delta_ms=64
+block= 960 commits=3513 no_new=710 first_fresh=87/96 first_mean_age_ms=15.53 avg_age_ms=10.80 max_age_ms=39 longest_delta_ms=60
+block=1024 commits=3323 no_new=900 first_fresh=82/96 first_mean_age_ms=17.46 avg_age_ms=11.05 max_age_ms=43 longest_delta_ms=64
+Version: 1.2.6-74
+rate=44100
+block=  64 commits=4260 no_new=15 first_fresh=96/96 first_mean_age_ms=14.99 avg_age_ms=10.63 max_age_ms=32 longest_delta_ms=64
+block= 128 commits=4179 no_new=96 first_fresh=96/96 first_mean_age_ms=15.31 avg_age_ms=12.47 max_age_ms=32 longest_delta_ms=64
+block= 240 commits=4275 no_new=0 first_fresh=96/96 first_mean_age_ms=15.99 avg_age_ms=11.15 max_age_ms=33 longest_delta_ms=66
+block= 256 commits=4101 no_new=174 first_fresh=96/96 first_mean_age_ms=15.47 avg_age_ms=10.52 max_age_ms=34 longest_delta_ms=35
+block= 480 commits=3604 no_new=671 first_fresh=96/96 first_mean_age_ms=12.29 avg_age_ms=11.64 max_age_ms=33 longest_delta_ms=65
+block= 512 commits=3428 no_new=847 first_fresh=96/96 first_mean_age_ms=13.95 avg_age_ms=10.60 max_age_ms=34 longest_delta_ms=47
+block= 960 commits=3291 no_new=984 first_fresh=96/96 first_mean_age_ms=13.26 avg_age_ms=10.82 max_age_ms=34 longest_delta_ms=44
+block=1024 commits=3079 no_new=1196 first_fresh=96/96 first_mean_age_ms=12.07 avg_age_ms=10.98 max_age_ms=34 longest_delta_ms=47
+rate=48000
+block=  64 commits=4277 no_new=0 first_fresh=96/96 first_mean_age_ms=15.76 avg_age_ms=10.69 max_age_ms=32 longest_delta_ms=64
+block= 128 commits=4277 no_new=0 first_fresh=96/96 first_mean_age_ms=15.74 avg_age_ms=11.22 max_age_ms=32 longest_delta_ms=64
+block= 240 commits=3706 no_new=571 first_fresh=96/96 first_mean_age_ms=12.86 avg_age_ms=11.02 max_age_ms=33 longest_delta_ms=40
+block= 256 commits=4277 no_new=0 first_fresh=96/96 first_mean_age_ms=15.73 avg_age_ms=11.69 max_age_ms=32 longest_delta_ms=64
+block= 480 commits=3579 no_new=698 first_fresh=96/96 first_mean_age_ms=13.51 avg_age_ms=10.74 max_age_ms=33 longest_delta_ms=40
+block= 512 commits=3690 no_new=587 first_fresh=96/96 first_mean_age_ms=13.59 avg_age_ms=12.17 max_age_ms=32 longest_delta_ms=64
+block= 960 commits=3573 no_new=704 first_fresh=96/96 first_mean_age_ms=13.34 avg_age_ms=10.72 max_age_ms=34 longest_delta_ms=40
+block=1024 commits=3360 no_new=917 first_fresh=96/96 first_mean_age_ms=14.10 avg_age_ms=10.88 max_age_ms=34 longest_delta_ms=43
+
+Ba chương trình C độc lập. Mỗi chương trình chạy một tỷ bước quyết định, không mô phỏng phần cứng.
+Các trường missing, waiting và silent gồm cả thời điểm cố ý không cấp âm thanh. Thử nghiệm dùng dữ liệu tổng hợp.
+worker 0 decisions 250000000 capture 124904875 video 29164687 light 17569989 switches 851274 frame_plans 34186877 missing 9014263 tight 61205784 checksum a1a7dab903d0ebfa
+worker 1 decisions 250000000 capture 124736960 video 29334247 light 17481558 switches 851429 frame_plans 34259372 missing 9011428 tight 61330847 checksum c6369306f98a445b
+worker 2 decisions 250000000 capture 125010339 video 29226774 light 17589517 switches 850783 frame_plans 34274184 missing 9008527 tight 61334784 checksum 828f1a48589730ca
+worker 3 decisions 250000000 capture 125065031 video 29284650 light 17497244 switches 850726 frame_plans 34232067 missing 9006573 tight 61312283 checksum dbfbbcf13a3ca774
+PASS 1000000000 modeled state transitions, 136952500 frame plans, 434 real timestamp intervals. Not iOS runs.
+sessions=1000000 checks=1000000000 errors=0 capture=500000000 normal=500000000
+direct=708476012 real_waveform_model=88745411 resting_or_gap=152778577 paused=50000000 silent_competitor=10500479 deferred_rear_only=123627829 checksum=c0515fc2cdeb45cf
+cases=1000000000 errors=0 waiting=560414679 primary=166967161 waveform=110343216 silence=162274944 track_bpm=0 spawn_budget=333664336 digest=328939e2168c5273
+recording=500000000 normal=500000000 stale_reopen=265134549 filter_steps=1906255787
+
+Kiểm thử hồi quy, các bài cũ có tên phiên bản trước. Bộ thử mock IPC trên Linux dùng các tiến trình tách biệt.
+PASS 2048 states including 15 full, 9 light, 168 poster.
+PASS 512 comparisons against R6 song/idle visibility including paused playback, empty and double tap.
+PASS 3608 compact and expanded bounds including all four grid modes.
+PASS 768 bridge states, 32 text states, 1098000 marquee cases, 1000000 seeks, 32768 tints, GIF resolution, v71 cache
+PASS corner GIF: 11994 delay plans, 191904 power/capture variants, 1224610 positions, one slider write
+PASS 5000 one-hour discovery models, late source replacement, sparse backoff, no searches during healthy playback
+PASS 20000 missing/silent/recovery/timeout boundaries, 600 waveform updates with FFT preference, display jitter and plane validation
+PASS 64 panel cases, clock and metadata fallback, 2 simulated hours at 30 Hz, 172800 paints and 43200 deferred decorations under forced lateness
+PASS 500000 layouts, 284141 fitted headers, 929748 guarded columns, 5 outer contours
+3x2 263x162, 12 pt knob, 1x, disc 33.43 -> 51.20 pt. Outer core tips at full level 45.70 -> 70.00 pt. Bars 24, height 19.46.
+PASS 7200 simulated seconds, 312220 active draws, 2990 idle ticks, 31480 silent/missing, 180 reopen events, 171 source returns, 124131 births
+PASS 7750736 compact/expanded layouts, offsets, 41 knob sizes, same frames when disabled
+PASS slider +/- and gesture commits, clamped seek, cancel, duplicate finish, elastic response
+PASS 4800 stereo FFT frames, widths 1..96, wave fallback and silence
+style 1  30/60 fps, 1512000 strokes, 166910 particle draws, bounds 309.78 / 311.00
+style 2  30/60 fps, 1382400 strokes, 188411 particle draws, bounds 464.08 / 465.00
+style 3  30/60 fps, 3110400 strokes, 174992 particle draws, bounds 370.69 / 372.00
+style 4  30/60 fps, 604800 strokes, 177163 particle draws, bounds 390.12 / 392.00
+style 5  30/60 fps, 5322240 strokes, 187631 particle draws, bounds 450.37 / 451.00
+PASS 351520 combinations of layouts, zoom, ring, progress, collapsed and expanded modes
+PASS 120000 selector resets with 0-50 particles, no carryover of old sparks
+PASS all 72 isolated frequency bands affect the ring and can emit a first particle
+PASS 4544 PCM windows (4 encodings, 1-8 channels, unaligned and truncated buffers)
+PASS 1425600 particle origins outside round, square and rounded covers including progress borders
+PASS 30/60 fps, ring alone, particles alone, both, 0-50 cap, 9175 ring changes, 2456 particles, 2970 paused frames, 1980 silent checks
+PASS 600 waveform frames, source recovery, no invented tempo, seek, silence and stale-session rejection
+PASS 936000 layouts and ring parameters, 97 speeds, 12000 beat frames, peak 1.2196, release 1.0000
+PASS 754032 MusicPlus layouts, 4 modes, master fallback, gesture commit
+PASS saoqiang caption, nominal icon and text layout, timing and invalid bounds
+PASS 12800 idle updates, all sizes, two-tap reveal, pause, hide, reset and 4 independent slots
+PASS 2000 frame counts, time boundaries, duration preservation, invalid headers, size limits
+PASS 174581 expanded frames, 8192 compact returns and transition sequences
+PASS 1574272 checks: remote reply ordering, playback, seek, pause, clock, timestamps and slider invariants
+PASS 50000 sequences, 600054 increasing samples, 600054 repeats, 200000 rejected post-close values, 1200000 close comparisons matching 57.
+PASS overlay 57: 50000 sequences, 1024237 random changes of direction, 927646 dark samples, 100001 curve points.
+PASS 59184 1x1 layouts, 32..168 pt, circular clipping, stable glyph and optional labels
+PASS 41511 native and video fill geometries, 0..100%, bottom anchored, 1x to 3x
+PASS 1x1, saved layout, expansion direction, grouping, split and theme policies
+PASS 21920 grid classifications, fractional button alignment, 70 shape and slice configurations
+PASS reversible glow visibility, endpoint resets, invalid samples and 1400 simulated 60/120 Hz reversals
+PASS 1200 synthetic alpha contours, 1440000 corner samples. Largest circular fit error 0.2174 px.
+PASS 17851045 samples across 60/120 Hz model clocks. Largest step 1.0000x nominal. Minimum core clearance 0.0600 pt.
+PASS 7 styles, 12 footprints, 39 radii, 5 widths, 2 scales: 32760 combinations, 6229080 interior samples
+PASS glow: 9360 tracks, 8084760 head positions, 763368 stack slice checks, worst chord loss 3.770%
+PASS split: 524880 layouts, 2099520 visible controls, hidden slots excluded
+PASS 1098 input timestamps, 562176 simulated steps, 2772 power changes (512 while held), 1386 stale OFF repairs, 3744 reversals, 24252 simulated hot steps without readers
+PASS 1023 input timestamps, 523776 simulated steps, 2620 power changes (512 while held), 1310 stale OFF repairs, 3592 reversals, 22996 simulated hot steps without readers
+25.000 fps, cap 12, 12.00 frames/s selected over 100 s
+29.970 fps, cap 12, 12.00 frames/s selected over 100 s
+PASS 360 cadence scenarios, 1079670 inputs, 606084 submissions, 339924 modeled worker deferrals avoided
+PASS 1280 volume transition cases, 50000 closes and 50000 cancellations with stale completions
+PASS slider theme policy, six states, transition out of clip, white meter: 103424 combinations of flags and levels
+PASS 34: 1966080 video/selection/expansion cases, 120012 slider samples, 1001 native alpha cases
+PASS range [0, 12500) hash=4090e51a494cd6a5
+PASS range [12500, 25000) hash=49a1ed10b4333cd8
+PASS range [25000, 37500) hash=e8c54e207844c1d8
+PASS range [37500, 50000) hash=ac7fa75619b40129
+PASS range [50000, 62500) hash=c247f61e7d36443f
+PASS range [62500, 75000) hash=bff60cf586d7c987
+PASS range [75000, 87500) hash=2eacee96b6323bab
+PASS range [87500, 100000) hash=2b517457555413e9
+PASS power cases=100000 initially_on=50000 initially_off=50000 stale_button=49782 stale_controller=24738 volume_held=37756 cancelled_close=18792 eligible_discard_batches=38866
+PASS isolated video plans=100000 normal=50000 capture=50000 remote=50306 power_saving=50000 shared=51596 no_proxies=25006 hot_or_reduce=3050 four_distinct_core=41436 four_core_while_capturing=20718 other_slots_retained=462104 dropped_on_volume_off=0 dropped_on_capture_flip=0 hash=fbb42da39f0d33d8
+PASS file stamps: in-place equal length edit, atomic replacement with same mtime, deletion
+PASS 32 theme scan cases and 32 image refresh policies
+PASS panel states, timing, teardown flag and status encoding
+PASS 200 panel sequences: 100 reversed, 200 abrupt end resets blocked, stale window notifications rejected
+PASS 200 simulated sequences: normal=40 capture=40 lowPower=40 hot=40 reduced=40. 80 interrupted then closed. 5646 motion samples. 4 alias regressions and 200 seam bridges passed.
+linear: mean time to 50% 266.56 ms, max opening step 0.125, late samples 350, mid-close opacity loss sum 890.8
+balanced: mean time to 50% 134.95 ms, max opening step 0.363, late samples 0, mid-close opacity loss sum 989.2
+fast: mean time to 50% 74.06 ms, max opening step 0.549, late samples 0, mid-close opacity loss sum 1193.0
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=100000 normal=49988 capture=50012 hide=59940 poster=25326 shared=4129 play=10605
+PASS swipe sequences=100000 normal=50000 capture=50000 cancelledOpen=24656 reversedClose=25116 lock=12566 staleWakesRejected=21866 consumedWakes=183176 starts=277072 checksum=66d40ffc94fb27c7
+PASS video cadence: 57312 sequences, 5622276 time samples, 268890 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS video fit cases=1000000 7 shapes, rotation, expansion, masks, timing, alpha checksum=5342608455
+PASS 115200 clip-sharing configurations, 15 targets, expansion priority, hidden rows and 32 power/capture states
+PASS 500 panel scenarios (250 normal + 250 capture), 1500 pulls, 250 cancellations, 24836 fade samples, 8028 Focus rows, 1000 artwork fits, 2450 remote video grants
+PASS Shazam 3x fixture, fitted CAML bounds 146.05 x 48.00 pt, space to title 6.00 pt (geometry only)
+PASS three simulated tails, reverse, clear, reopen; synthetic clock drift after 300 frames old=150.0 ms new=0.0 ms
+PASS motion cases=1000000 normal=500000 capture=500000 header=1000000 reverse=499154 close=500846 parked=81750 hash=075481118bdad7b6
+PASS video route models=100000 normal=50000 recording=50000 noTrack=36700 local=12722 service=25890 fallback=24688 shortFlicks=6916 fullHosts=3920 earlyAllowed=46710 newVolumeReaders=46104 hash=558f675db9cb0e96
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+PASS interior tint geometry: 207600 of 207600 positive gaps, 0 nonpositive boundaries untouched. Actual rendering and frame lag unmeasured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 100000 request/retry sequences
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+PASS Connectivity: 6 module sizes, 36 cached size transitions, 390 centered layouts with six supplied controls, 1-12 supplied controls
+2340 layout cases passed
+54600 slider cases passed
+0 stayed in place
+46080 arrangements, 1382400 swaps, 1244160 geometries passed
+1446 transformed edges, 331776 calibrated frames, 1658886 icon placements passed
+PASS option B sizing, 1174464 grids, 7046784 tiles (5303040 with an odd grid dimension)
+6998400 visible tile drag operations passed
+524880 visibility/size/order combinations passed
+Material match and press handoff passed
+Tracks (capture 0): 62784 opacity pairs, 408 reversals, max step in 0.3143 / out 0.5524
+Tracks (capture 1): 62784 opacity pairs, 198 reversals, max step in 0.3143 / out 0.5524
+Diagonal crossings, compact cells and continuous panel edges passed
+Status mismatch, missing subtitle, press continuity and stale geometry passed
+Motion: 34992 paths, 1936224 frames, 699840 mid-flight reversals passed
+Playback: 4374 timing cases including 0..160 ms setup and 0..8 missed callbacks passed
+Repeated events and coalescing passed
+Interrupted transitions: 40608 displayed panel positions recovered with delayed frames
+Tracks: 12672 -> 5389 submitted values for 6 opens and 6 closes, 57.5% fewer. All visible knots matched.
+Interrupted transitions: 20304 displayed panel positions recovered with delayed frames
+Tracks: 6468 -> 3031 submitted values for 6 opens and 6 closes, 53.1% fewer. All visible knots matched.
+60 Hz or capture: 3031 vs 5389 values, 43.8% fewer than 1.2.6-12.
+IMG_2215: 9 fixtures x 6 origins x 2 directions, max horizontal error 97.50 -> 0.50 MOV pixels (model)
+Invalid layouts, reordered buttons, stale gestures, touch handoff and bounded return passed
+Idle preparation with capture changes: 55208 interruption and frame budget scenarios passed
+IMG_2217: 1187 timestamps, 28224 simulated transitions, 657768 samples. Maximum wait for next recorded frame 50.00 ms.
+PASS [0, 100000)  786be4dab67063ce
+PASS cases=100000 reversals=38430 missed_callbacks=91724 landscape=49899 recording=50003 normal=49997 checksum=786be4dab67063ce
+PASS [0, 100000) 5416b1930ee44c0a
+PASS cases=100000 split=50000 grouped=50000 missing_open_completion=50188 reversals=50217 window_loss=50048 stale_deadlines=174863 checksum=5416b1930ee44c0a
+PASS [0, 100000) b9af21e13a686ee0
+Model targets. Before and after columns use identical synthetic input.
+normal 50000
+recorded 50000
+grouped 50000
+split 50000
+unconfirmed54 74922
+unconfirmed55 0
+early_fit55 3458
+rebuild54 100000
+rebuild55 74727
+cancelled 66931
+flick 33069
+flick_lit54 32039
+flick_lit55 0
+closing_lit54 73142
+closing_lit55 0
+recorded_closing_lit54 36554
+recorded_closing_lit55 0
+PASS pairs=100000 checksum=b9af21e13a686ee0
+PASS 32025 tide samples x 7 values and 9550336 aurora vertices unchanged
+PASS [0, 100000) 8509c1c5fc76e20b
+C input pairs, no UIKit or frame rate measurement.
+normal 50000
+recorded 50000
+centered 50101
+displaced 49899
+lost_leaf55 48355
+lost_leaf56 0
+false_accept56 0
+noise_rebuild55 49817
+noise_rebuild56 0
+true_resize56 49989
+lone_endpoints 50214
+early_lit55 50214
+early_lit56 0
+zoom 50108
+edge_zero 18960
+closing 100000
+PASS pairs=100000 checksum=8509c1c5fc76e20b
+PASS [0, 100000)  d4a2f08981709e33
+PASS cases=100000 grouped=13394 off=56496 fallback=30110 sim_60hz=50000 sim_120hz=50000 checksum=d4a2f08981709e33
+PASS video master OFF by default, 15 video targets, row order, 15 independent switches and selections
+PASS 1x1 disabled by default between compact and long press controls
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS Glow below Theme, stepper 1..5, switch OFF, 7 styles, no preview
+PASS style ID consistency, dynamic caption, selection and cache invalidation source checks
+PASS MusicPlus settings, four sizes and eleven independent controls
+PASS MusicPlus paths, labels, 11 runtime bounds and normalized slider intervals
+PASS MusicMisc placement, hidden children, image picker and individual storage keys
+PASS settings, picker, cancellation, replacement order, visibility and animation source checks
+PASS seven keys, 32 settings states, icon/compact asset selection, motion and stale-result guards
+PASS 50000 R6 timestamp comparisons, 29763 accepted, 20237 rejected
+PASS 25 rows, 661 numeric steps, 1024 toggle/mode combinations
+PASS independent visibility oracle and fresh-install state
+PASS selector after Hạt Theo Nhịp, 6 exact labels, 12 selector/enable states
+PASS 19 settings, 23616 visibility / size combinations, missing modes and range defaults
+PASS 50 preset colours, removed sample tracks and player
+PASS 1920 spectrum selections: 1..96 columns, mixed album bars, two sources, silence, wait and BPM-only
+PASS 256 alpha levels, 256 luminance levels, empty mask rejection, 10000 modelled retry / A-B-A / removal sequences
+Requested columns 24
+65 PCM stereo                 144/180 frames stage=17
+65 left plane missing         180/180 frames stage=17
+65 packet size missing        180/180 frames stage=17
+65 mcmx property unavailable  180/180 frames stage=17
+65 unpacked int, unknown alignment 0/180 frames stage=13
+65 unrelated unit             0/180 frames stage=12
+65 bar slot unavailable       180/180 frames stage=17
+65 ring slot unavailable      0/180 frames stage=16
+65 silence flag               0/180 frames stage=11
+65 oversized data             0/180 frames stage=13
+65 nonfinite sample           0/180 frames stage=13
+65 no callback                0/180 frames stage=10
+65 int16 right only           180/180 frames stage=17
+65 int32 antiphase            180/180 frames stage=17
+65 matrix float right only    180/180 frames stage=17
+65 spatial fixed 8.24         180/180 frames stage=17
+65 post-render only           180/180 frames stage=17
+65 truncated int16            0/180 frames stage=14
+65 big-endian                 0/180 frames stage=13
+65 post-render error          0/180 frames stage=10
+65 duplicate notification     180/180 frames stage=17
+65 pre-render only            0/180 frames stage=10
+PASS all stage, publication, timestamp, ack, suppression and stop assertions
+Requested columns 0
+65 PCM stereo                 144/180 frames stage=17
+65 left plane missing         180/180 frames stage=17
+65 packet size missing        180/180 frames stage=17
+65 mcmx property unavailable  180/180 frames stage=17
+65 unpacked int, unknown alignment 0/180 frames stage=13
+65 unrelated unit             0/180 frames stage=12
+65 bar slot unavailable       180/180 frames stage=17
+65 ring slot unavailable      0/180 frames stage=16
+65 silence flag               0/180 frames stage=11
+65 oversized data             0/180 frames stage=13
+65 nonfinite sample           0/180 frames stage=13
+65 no callback                0/180 frames stage=10
+65 int16 right only           180/180 frames stage=17
+65 int32 antiphase            180/180 frames stage=17
+65 matrix float right only    180/180 frames stage=17
+65 spatial fixed 8.24         180/180 frames stage=17
+65 post-render only           180/180 frames stage=17
+65 truncated int16            0/180 frames stage=14
+65 big-endian                 0/180 frames stage=13
+65 post-render error          0/180 frames stage=10
+65 duplicate notification     180/180 frames stage=17
+65 pre-render only            0/180 frames stage=10
+PASS all stage, publication, timestamp, ack, suppression and stop assertions
+Requested columns 48
+65 PCM stereo                 144/180 frames stage=17
+65 left plane missing         180/180 frames stage=17
+65 packet size missing        180/180 frames stage=17
+65 mcmx property unavailable  180/180 frames stage=17
+65 unpacked int, unknown alignment 0/180 frames stage=13
+65 unrelated unit             0/180 frames stage=12
+65 bar slot unavailable       180/180 frames stage=17
+65 ring slot unavailable      0/180 frames stage=16
+65 silence flag               0/180 frames stage=11
+65 oversized data             0/180 frames stage=13
+65 nonfinite sample           0/180 frames stage=13
+65 no callback                0/180 frames stage=10
+65 int16 right only           180/180 frames stage=17
+65 int32 antiphase            180/180 frames stage=17
+65 matrix float right only    180/180 frames stage=17
+65 spatial fixed 8.24         180/180 frames stage=17
+65 post-render only           180/180 frames stage=17
+65 truncated int16            0/180 frames stage=14
+65 big-endian                 0/180 frames stage=13
+65 post-render error          0/180 frames stage=10
+65 duplicate notification     180/180 frames stage=17
+65 pre-render only            0/180 frames stage=10
+PASS all stage, publication, timestamp, ack, suppression and stop assertions
+case=stereo-right   polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+case=offset-left    polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+case=noise-left     polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+case=packed-offset  polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+case=silent         polls=160 frames=40 nonzero=0 changes=0 stale_ticks=152
+case=DC-only        polls=160 frames=40 nonzero=0 changes=0 stale_ticks=152
+case=busy-route     polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+case=ordinary       polls=320 frames=320 nonzero=320 changes=320 stale_ticks=0
+case=format-switch  polls=160 frames=160 nonzero=160 changes=160 stale_ticks=0
+PASS 3 Linux processes, mock notify state, 24000 ticks, 27650 accepted frames, 100 rejected partial writes, 2000 closed ticks, 12100 primary, 9000 alternate, 900 no live frames
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+sender mixer core: full=1797 partial=0 missing=3
+sender mixer bars: full=1797 partial=3 missing=0
+sender remote core: full=1797 partial=0 missing=3

@@ -1,0 +1,66 @@
+ControllCenter Plus 1.2.6-84 · Rootless
+Kiểm tra trên Linux, Clang 22.1.8, iPhoneOS16.5.sdk, mục tiêu iOS 15.
+SHA-256 DEB bản 83 do người dùng cung cấp
+094108b7720312c7c63cb67006461022f04275c84a040e851b6e6fa32dfb64ae
+SHA-256 DEB bản 84
+208e5ff0af6a18d0a66f52f02c5d823686d74c70e848d2896802443b3dda260a
+
+1. GIF và tốc độ hiển thị
+
+Kích thước dưới đây là cạnh của vùng lưu mỗi khung với nguồn thử có cạnh dài 512 px. Các số liệu này phản ánh dữ liệu giữ lại khi nhập, không đo độ nét cảm nhận. Phần mềm không thể khôi phục chi tiết từ ảnh nguồn độ phân giải thấp.
+GIF 2 frames, v83 120 px, v84 240 px, 937044 bytes.
+GIF 30 frames, v83 120 px, v84 240 px, 8433348 bytes.
+GIF 60 frames, v83 109 px, v84 190 px, 9437436 bytes.
+GIF 120 frames, v83 77 px, v84 137 px, 9351856 bytes.
+GIF 121 frames, v83 91 px, v84 137 px, 9351860 bytes.
+GIF 240 frames, v83 62 px, v84 94 px, 9438156 bytes.
+GIF 512 frames, v83 42 px, v84 64 px, 9219356 bytes.
+GIF 2000 frames, v83 20 px, v84 32 px, 9371612 bytes.
+PASS 1999 old and new layouts, 8 complete HD atlases. Largest 9441292 bytes.
+PASS 960 display caps, 100000 paired ring updates at 60 vs 120 Hz.
+
+Bộ thử GNU Objective-C chạy phương thức hiển thị, gắn và tháo lớp của bản phát hành trên đối tượng giả lập. Kiểm tra cài lại khi thay ảnh, giữ nguyên độ mờ của lớp gốc, che nhiều lớp, đổi đối tượng chứa và khôi phục mặt nạ. Khả năng tương tác của UIKit thật vẫn cần kiểm tra trên iPhone.
+PASS 20 settings pages, 280 unique labels and notes, 572 translations. Format specifiers preserved.
+PASS 600000 exact schedules, 65535 positive centisecond delays, all original boundaries including final 1.0.
+PASS 1200 simulated seconds at 60 Hz, regular + capture toggles, 589140 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, regular + capture toggles, 1178280 samples with unmodified timeline.
+PASS 1200 simulated seconds at 60 Hz, capture, 589140 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, capture, 1178280 samples with unmodified timeline.
+PASS 400000 simulated updates, 75145 stale replies, 3883 failures injected, 13990 valid deliveries. All nine targets and the volume-only process.
+PASS actual mount and teardown with mock layers: 640000 stable calls, zero additional transactions or GIF installs, replacement, detach, offset and nine-slot cleanup.
+PASS 80 display scenarios with the production method on 60/120 Hz mock screens, both storage formats, pause and resume.
+
+2. Đối chiếu chọn nguồn âm thanh
+
+Cùng bộ thử Tests/interruption84.h gọi mã chọn nguồn và xuất phổ thực của hai bản. Thay thế đồng hồ, đối tượng iOS và việc giao mẫu. Mỗi nhịp thử 80 lượt, 4 giây một lượt, ngắt nguồn chính 900 ms trong khi nguồn cục bộ còn dữ liệu. Nhịp 120 Hz ở đây là tần suất gọi bộ đo trong mô phỏng. Ở bản 83, màn hình khi quay vốn chỉ yêu cầu 30 Hz. Chỉ số thời gian tính từ lúc ngắt đến lúc chọn được mẫu dự phòng đầu tiên, không phải độ trễ toàn bộ hệ thống.
+
+v83 30 Hz: 2160 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 2000 local, 1776 particle requests, mean time to first backup 79.60 ms.
+v83 60 Hz: 4320 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 3920 local, 1936 particle requests, mean time to first backup 89.60 ms.
+v83 80 Hz: 5760 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 5168 local, 1824 particle requests, mean time to first backup 97.00 ms.
+v83 120 Hz: 8640 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 7808 local, 2176 particle requests, mean time to first backup 89.60 ms.
+v84 30 Hz: 2160 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 2064 local, 1744 particle requests, mean time to first backup 53.00 ms.
+v84 60 Hz: 4320 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 4080 local, 1760 particle requests, mean time to first backup 56.40 ms.
+v84 80 Hz: 5760 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 5408 local, 1968 particle requests, mean time to first backup 60.00 ms.
+v84 120 Hz: 8640 ticks in outages, 0 blanks, 0 expired, 80/80 restored, 8128 local, 2122 particle requests, mean time to first backup 56.40 ms.
+
+Cả hai phiên bản đều không có mẫu trống trong kịch bản trên. Bản 84 chuyển nguồn sớm hơn. Không suy rộng thành cam kết iPhone sẽ không bị giật khi quay. Thử bổ sung bằng dữ liệu PCM phát lại với thời gian mô phỏng tăng tốc.
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+3. Cấu hình và cài đè
+
+Bộ kiểm tra Tests/run.sh bao gồm bố cục, kích thước mô-đun, điều khiển kết nối, thanh trượt, nền video, viền sáng, tương tác, Music Plus và mô phỏng IPC. Tests/check84.sh bổ sung kiểm tra GIF, bản dịch, nhịp hiệu ứng và chuyển nguồn âm thanh. Tests/verify_upgrade84.py đối chiếu gói 83 với gói 84. Gói giữ mã định danh, phụ thuộc, đường dẫn, schema JSON, hai dylib thu thập dữ liệu âm thanh và quyền tệp. Mã chọn nguồn và xử lý hiển thị nằm trong MusicPlus. Trình kiểm tra chữ ký xác minh cấu trúc Mach-O và hash từng trang, đây là chữ ký ad hoc.
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-84 com.saoqiang.controllcenter 214 rows, 10 signed slices
+PASS 1.2.6-83 to 84, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v84 extractions preserve nine synthetic private GIF folders and per-target settings.
+PASS iphoneos-arm64 two extractions preserved 53 synthetic theme and preferences files
+
+4. Việc cần kiểm chứng trên thiết bị thật
+
+• Cài đè, respring, đổi ngôn ngữ, đóng và mở lại Cài đặt. Thử liên kết Telegram.
+• Nhập GIF có nền trong suốt và so sánh với bản cũ ở cùng tỷ lệ. Thử một ô, chín ô, thay ảnh khi đang bật, kéo thanh, nhấn giữ, thu gọn, sau đó tắt GIF.
+• Phát nhạc trên loa và Bluetooth. Bật/tắt ghi màn hình khi bảng đang mở, kéo mở và thu gọn khi đang ghi, chuyển bài, tạm dừng, phát lại, thử các nguồn nhạc khác nhau.
+• Kiểm tra khi tín hiệu thật bị mất. Không dùng dữ liệu quá hạn để tạo nhịp. Một số ứng dụng có thể không cho phép lấy tín hiệu trong lúc ghi.
+• Đối chiếu cùng thiết bị, bài hát, mức sáng, pin, nhiệt độ và cấu hình bằng Instruments. Linux không đo được FPS hiển thị, dòng điện, nhiệt độ, CPU/GPU và RAM thực tế của iPhone. 120 Hz là yêu cầu hiển thị có điều kiện, còn tần số tệp ghi do hệ thống quyết định.

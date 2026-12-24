@@ -1,0 +1,90 @@
+ControllCenter Plus 1.2.6-19 | 2026-12-16 | Linux x86_64 | iPhoneOS 16.5 SDK
+No physical phone, UIKit execution, live recording, power or thermal measurements.
+The following results exercise host C models, source invariants and signed package contents.
+PASS v18 theme loader, artwork mapping, preferences, settings schema, filter and three Settings icons unchanged
+PASS grouping sources contain no replacement image loading, custom button insertion, repeating timers, preference writes or manual module instantiation
+PASS preference notification, live regrouping, reusable-frame validation, highlight and system catalog paths present
+PASS local tints, guarded pivot restore, ordinary presentation fast path and version 18 selection styling. No collection backing layer.
+PASS iphoneos-arm64e 1.2.6-18 to 1.2.6-19 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-18 to 1.2.6-19 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS arm64e Clang static analysis without diagnostics on 11 Objective-C files
+ASan and UBSan host checks, leak detection disabled
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 100000 request/retry sequences
+1234 2000000 264292 1124194 611514 1000000 3fb5135d0125341d
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+Tests/run.sh
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 100000 request/retry sequences
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+1560 layout cases passed
+54600 slider cases passed
+0 stayed in place
+46080 arrangements, 1382400 swaps, 1244160 geometries passed
+1446 transformed edges, 331776 calibrated frames, 1658886 icon placements passed
+PASS option B sizing, 1174464 grids, 7046784 tiles (5303040 with an odd grid dimension)
+6998400 visible tile drag operations passed
+524880 visibility/size/order combinations passed
+Material match and press handoff passed
+Tracks (capture 0): 62784 opacity pairs, 408 reversals, max step in 0.3143 / out 0.5524
+Tracks (capture 1): 62784 opacity pairs, 198 reversals, max step in 0.3143 / out 0.5524
+Diagonal crossings, compact cells and continuous panel edges passed
+Status mismatch, missing subtitle, press continuity and stale geometry passed
+Motion: 34992 paths, 1936224 frames, 699840 mid-flight reversals passed
+Playback: 4374 timing cases including 0..160 ms setup and 0..8 missed callbacks passed
+Repeated events and coalescing passed
+Interrupted transitions: 40608 displayed panel positions recovered with delayed frames
+Tracks: 12672 -> 5389 submitted values for 6 opens and 6 closes, 57.5% fewer. All visible knots matched.
+Interrupted transitions: 20304 displayed panel positions recovered with delayed frames
+Tracks: 6468 -> 3031 submitted values for 6 opens and 6 closes, 53.1% fewer. All visible knots matched.
+60 Hz or capture: 3031 vs 5389 values, 43.8% fewer than 1.2.6-12.
+IMG_2215: 9 fixtures x 6 origins x 2 directions, max horizontal error 97.50 -> 0.50 MOV pixels (model)
+Invalid layouts, reordered buttons, stale gestures, touch handoff and bounded return passed
+Idle preparation with capture changes: 55208 interruption and frame budget scenarios passed
+IMG_2217: 1187 timestamps, 28224 simulated transitions, 657768 samples. Maximum wait for next recorded frame 50.00 ms.
+PASS [0, 100000)  786be4dab67063ce
+PASS cases=100000 reversals=38430 missed_callbacks=91724 landscape=49899 recording=50003 normal=49997 checksum=786be4dab67063ce
+PASS [0, 100000)  d4a2f08981709e33
+PASS cases=100000 grouped=13394 off=56496 fallback=30110 sim_60hz=50000 sim_120hz=50000 checksum=d4a2f08981709e33
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-19 com.saoqiang.controllcenter 78 rows, 4 signed slices
+PASS iphoneos-arm64 two extractions preserved 38 synthetic theme and preferences files
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-19 com.saoqiang.controllcenter 78 rows, 4 signed slices
+PASS iphoneos-arm64e two extractions preserved 38 synthetic theme and preferences files
+Stack model and connectivity simulation totals
+PASS cases=1000000000 grouped=131870260 off=562525000 fallback=305604740 sim_60hz=500000000 sim_120hz=500000000 checksum=4975e87ac46dfa83
+PASS cases=1000000000 reversals=387501943 missed_callbacks=916669529 landscape=499978310 recording=500010508 normal=499989492 checksum=75a8c51ecdeabef0
+Common/StackIdentity.h: OK
+Common/StackMotion.h: OK
+Common/StackSurface.h: OK
+Common/StackModel.h: OK
+Common/ModuleIDs.h: OK
+Common/StackHealth.h: OK
+Common/StackPlacement.h: OK
+Common/StackSync.h: OK
+Common/Geometry.h: OK
+Tests/stack_stress.c: OK
+Tests/stack_stress.sh: OK
+Tests/stress.c: OK
+Tests/stress.sh: OK
+Common/ConnectionInteraction.h: OK
+Common/ConnectionPlayback.h: OK
+Common/ConnectionMotion.h: OK
+Common/ConnectionGrid.h: OK
+Common/Geometry.h: OK
+SHA256 for builds supplied together with this source archive
+be2f7996413ccad517e4b070c1de55e079010e7366215ba7add7c53ffdfb19ef  packages/com.saoqiang.controllcenter_1.2.6-19_iphoneos-arm64.deb
+8f2fc1c3d93d5c642ddc3c161116cd8bcb9713299e5ad706af1eb176eb41a159  packages/com.saoqiang.controllcenter_1.2.6-19_iphoneos-arm64e.deb

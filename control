@@ -1,0 +1,9 @@
+Package: com.saoqiang.controllcenter
+Name: 控制中心合集
+Version: 1.2.6-129
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: saoqiang
+Author: saoqiang
+Description: 控制中心合集 播放器 免挂载 布局
+Depends: mobilesubstrate, firmware (>= 15.0), com.opa334.ccsupport, preferenceloader

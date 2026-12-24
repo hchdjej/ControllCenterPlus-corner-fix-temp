@@ -1,0 +1,103 @@
+CONTROLLCENTER PLUS 1.2.6-76 · MUSIC PLUS ROOTLESS
+Các bài thử trên Linux, mã Objective-C và C của dự án, SDK iPhoneOS 16.5.
+Chưa kiểm tra trên thiết bị. Các phép thử mô hình không đo được mức tiêu thụ
+pin, nhiệt độ, FPS của iPhone hay quyền truy cập dạng sóng trên mỗi bản iOS.
+
+1. Mất cả hai kênh ngoài
+Tests/live76.sh dùng phương thức lấy mẫu và chọn nguồn thực trong mã sản phẩm.
+Đối tượng MediaControls, đồng hồ và các nguồn liên tiến trình được mô phỏng.
+Lượt đầu đưa dãy biên độ tính từ âm thanh trong bản ghi qua đối tượng giả lập.
+Lượt tiếp theo dùng tín hiệu kiểm thử. Dữ liệu gốc không nằm trong ZIP.
+Khi mở lúc đang quay, chờ nguồn chính 64 ms và xác nhận dãy biên độ thay đổi.
+Số yêu cầu phát hạt khác với tổng số hạt còn hiện trên từng khung hình.
+No IPC reply, simulated native measurements: 351 windows, 348 local, 348 ring+columns, 348 level changes, 265 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+No IPC reply, simulated native measurements: 3000 windows, 2997 local, 2997 ring+columns, 2997 level changes, 2209 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+
+2. Dữ liệu mô phỏng hình và kiểm tra video
+Model, 351 frames, ring changed 348, columns changed 348, visible particles on 348 frames, 4879 particle positions.
+PASS 24-51-24 columns, startup silence, portrait H.264 + AAC decode
+stream|codec_name=h264|width=780|height=1500|duration=11.700000|nb_frames=351
+stream|codec_name=aac|duration=11.700000|nb_frames=276
+
+3. FFT im lặng, mẫu cũ và giới hạn bố cục. Tests/capture76.c.
+host 
+PASS silent FFT then live waveform at +1 ms, 30 Hz. Recognized live inputs v75=0 v76=18000 / 18000.
+PASS 8999 repeated reads do not renew a frozen sample. Silence, FFT priority, expiry and 1-96 columns.
+PASS 500000 album layouts, 458379 enlarged frame bounds, 107124 ring exclusions (62500 expanded), 4274131 column/badge checks.
+san 
+PASS silent FFT then live waveform at +1 ms, 30 Hz. Recognized live inputs v75=0 v76=18000 / 18000.
+PASS 8999 repeated reads do not renew a frozen sample. Silence, FFT priority, expiry and 1-96 columns.
+PASS 500000 album layouts, 458379 enlarged frame bounds, 107124 ring exclusions (62500 expanded), 4274131 column/badge checks.
+
+4. Bộ trộn đổi kiểu xếp kênh. Tests/route76.py ../v75, ASan và UBSan.
+PASS v75 accepted 0/3000 exact Float32 packing changes, invalid 0/600. No property read in post-render.
+PASS v76 accepted 3000/3000 exact Float32 packing changes, invalid 0/600. No property read in post-render.
+PASS lost-event wake throttling, 10000 healthy readings, 1000 delayed events after close.
+
+5. Mô hình phát lại tăng tốc với gián đoạn chủ động. Tín hiệu PCM lặp, đồng hồ mô phỏng.
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+6. Đường kính bìa với vòng và phổ, mức 0,8, thanh tua 12, không nảy.
+size75
+263 162 s1 r1 orig=51.2 (50.0,45.2) f=51.2 @40.1 text=98.0,45.2 seek=94.1 top=64.7 r=38.06 disc=51.20
+350 345 s1 r1 orig=76.0 (59.0,58.0) f=69.0 @36.5 text=113.0,55.5 seek=124.0 top=82.0 r=35.49 disc=49.43
+size76
+263 162 s1 r1 orig=51.2 (50.0,45.2) f=60.4 @40.7 text=98.0,45.2 seek=94.1 top=64.7 r=39.19 disc=57.62
+350 345 s1 r1 orig=76.0 (59.0,58.0) f=83.2 @58.0 text=113.0,55.5 seek=124.0 top=82.0 r=51.50 disc=75.72
+
+7. Phát nhạc và nền
+PASS MusicPlus binary contains native waveform symbols. No AVPlayer/AVQueuePlayer or audio session activation selector in module. Video reader rejects assets with audio tracks. Manual play button path preserved.
+PASS 60000 transient window transfers, 60000 resumptions without reader restart.
+PASS 10000 mocked background sessions, 100000 reader starts. No concurrent readers, stale deliveries rejected, position preserved, capture, close, failure, stall and retry.
+PASS 5000 mocked corner lifecycles, 25000 loads. Stale delivery, reparent, capture, low power, heat, reduced motion, idle, reopen, cache expiry, failed load, memory warning.
+PASS 10000 mocked playback sessions. Direct priority, coalesced bridge events, missing data, skip, stale result, switch off and dismiss.
+PASS 1200 MusicPlus transport cycles: provider absent, CA, PNG, personal overrides, animation stop, cached and restored SF symbols
+PASS real button handlers with 30000 interrupted presses, 30000 taps, 30000 non-touch activations, duplicates, cancels and eight blocked states. No unexpected commands.
+PASS version=75 10000 busy periods of 100 ms at nominal 30 fps. Decode requests while blocked=0, recovered=10000.
+PASS 10000 detach/reattach cycles and cancelled callbacks. Long stall ends after 12 retries, two flushes and one failure callback.
+
+8. Kiểm tra tĩnh. Clang arm64, số byte thông báo trên từng tệp.
+0 ../qa76/analyze/CCPMAlbum.m.log
+0 ../qa76/analyze/CCPMLocalWave.m.log
+0 ../qa76/analyze/CCPMMeter.m.log
+0 ../qa76/analyze/CCPMMixer.m.log
+0 ../qa76/analyze/CCPMPlayback.m.log
+0 ../qa76/analyze/CCPMRemote.m.log
+0 ../qa76/analyze/CCPMTrack.m.log
+0 ../qa76/analyze/MusicPlus.m.log
+0 ../qa76/analyze/Settings.m.log
+0 total
+
+9. Gói và quá trình nâng cấp mô phỏng
+Package 18 files including control. Identical paths and file modes. Changed files
+DEBIAN/control
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/Info.plist
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/MusicPlus
+var/jb/Library/MobileSubstrate/DynamicLibraries/CCPMMixer.dylib
+var/jb/Library/MobileSubstrate/DynamicLibraries/CCPMRemote.dylib
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/ControllCenterPlusPrefs
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/Info.plist
+PASS identical SHA256 ControllCenterPlus.dylib 49ea5512744851597eb19e109d463a7a8ead4c3dab9720fa375965d495356f05
+ControllCenterPlus-1.2.6-75-MusicPlus-Rootless.deb 833448 bytes SHA256 38fd412c08afc427bd722b0837bfafcf46ee156085592c6b53043874524d1a3d
+ControllCenterPlus-1.2.6-75-MusicPlus-Rootless-SRC.zip 1431562 bytes SHA256 304dc161b065338406f012fdacd48d7f47552a74397a48bad1550a18ffc0395e
+ControllCenterPlus-1.2.6-76-MusicPlus-Rootless.deb 844824 bytes SHA256 1a67504d4387e5f5287f78a18bf5227fa8d046834531a317002e42d3dd622e33
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-76 com.saoqiang.controllcenter 200 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 50 synthetic theme and preferences files
+PASS 1.2.6-75 to 1.2.6-76 17 payload files, 12 separate files unchanged, prior rows unchanged, spectrum page verified
+PASS 768 bridge states, 32 text states, 1098000 marquee cases, 1000000 seeks, 32768 tints, GIF resolution, v71 cache
+PASS against supplied FlexMusic R6 C predicates for bridge and overflowing text
+PASS seven keys, 32 settings states, icon/compact asset selection, motion and stale-result guards
+PASS R6 defaults, artwork math byte comparison, MediaRemote aliases, snapshot fields and notification
+PASS R6 package iphoneos-arm64 seven keys and lyric sources, SHA256 8842975f58de569e0eea47fa6857eb11ca24446b75957b70def91a3e649df035
+PASS 50000 R6 timestamp comparisons, 29763 accepted, 20237 rejected
+PASS iphoneos-arm64 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+PASS supplied R6 idle expression, visibility call and hide predicate
+PASS packaged fifth row, labels, defaults, gallery actions and independent hide switch
+PASS host media model: four inputs with audio, seven silent streams decoded, one photo, two package overlays, rename, rollback, delete, shared UUID isolation

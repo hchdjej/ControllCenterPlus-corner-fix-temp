@@ -1,0 +1,371 @@
+ControllCenter Plus 1.2.6-55 · Linux · Clang 22.1.8 · SDK iPhoneOS 16.5
+Hai cây build độc lập, chạy Tools/build.sh và Tools/build.sh --roothide.
+So sánh nội dung giải nén gồm cả DEBIAN. Thời gian tạo tệp .deb có thể khác.
+Các kiểm tra không cài gói lên iPhone, không đo mức pin hoặc FPS của SpringBoard.
+
+Video tham chiếu IMG_2327.MOV
+1.222 khung hình H.264, 886 × 1920, thời lượng luồng hình 32,2 giây.
+Theo chênh lệch PTS liên tiếp, trung vị 16,67 ms, phân vị 95 là 50 ms, tối đa 65 ms.
+Không thể tách độ trễ của trình ghi hình khỏi độ trễ của giao diện bằng tệp này.
+
+Lệnh chạy tại thư mục gốc với trình biên dịch và thư viện như bản 54
+python3 Tests/paired55.py 2000000000 8
+python3 Tests/replay55.py /duong/dan/ma-nguon-54
+python3 Tests/glow_replay50.py /duong/dan/ma-nguon-54
+python3 Tests/glow_interrupt51.py
+python3 Tests/handoff54.py
+python3 Tests/connection54.py 1000000000 7
+bash Tests/stress.sh 1000000000 7
+bash Tests/run.sh
+bash Tests/sanitize.sh
+bash Tests/clip50.sh --sanitize
+Tệp C paired55 cũng đã chạy 10 triệu lượt với ASan và UBSan. LeakSanitizer không được hỗ trợ trong môi trường này.
+
+Cách đọc số liệu mô hình cặp
+unconfirmed là số trường hợp giá trị đích sáng trước khi có tiến độ hợp lệ.
+early_fit là số đầu vào đúng khớp hình học và chủ sở hữu để xếp nút sớm.
+rebuild là giả định một ô đã có lớp viền, không đổi nếu cùng chủ và cửa sổ còn hiện.
+flick_lit và closing_lit đếm giá trị đích dương khi dự kiến đóng và khi đã báo đóng.
+Đầu vào cố ý bao gồm nhiều sự kiện đến sai thứ tự. Các con số không đại diện
+cho tần suất xảy ra lỗi trên thiết bị. Bộ thử Objective-C riêng đo số lần dựng
+với 15 ô không đổi. Mô hình xác định kết quả của các hàm điều phối, không chạy UIKit.
+
+— paired55 —
+PASS [0, 250000000) 2d81d2be334c8509
+PASS [250000000, 500000000) 0bb5c6521bf42880
+PASS [500000000, 750000000) 9bdf453244f53c16
+PASS [750000000, 1000000000) 6265a0612fc35597
+PASS [1000000000, 1250000000) 0017f0b5289cf684
+PASS [1250000000, 1500000000) 088ed9ac407c685f
+PASS [1500000000, 1750000000) 2f0789d9a1b78ac0
+PASS [1750000000, 2000000000) 851330941acabf66
+Model targets. Before and after columns use identical synthetic input.
+normal 1000000000
+recorded 1000000000
+grouped 1000000000
+split 1000000000
+unconfirmed54 1500475135
+unconfirmed55 0
+early_fit55 70304242
+rebuild54 2000000000
+rebuild55 1500004515
+cancelled 1341287474
+flick 658712526
+flick_lit54 637802636
+flick_lit55 0
+closing_lit54 1462154130
+closing_lit55 0
+recorded_closing_lit54 731070468
+recorded_closing_lit55 0
+PASS pairs=2000000000 checksum=7d0361eb90136f75
+
+— replay55 —
+cycles / fresh mounts on return / complete teardowns / queued return passes / close writes
+v54 700 10500 700 700 0
+v55 700 0 0 0 525
+PASS 15 stable hosts with 7 styles and 5 levels, no geometry or owner changes
+
+— handoff54 —
+v55 (synthetic) orphan layout requests=0/1000, entries into compact placement during grouped zoom=0/64, pending deadlines for 100 begins=1, active after hide=0, active on confirmed touch=0
+v55 AirDrop (grouped): original taps=4, supplementary expansion calls=1.
+v55 AirDrop (split): original taps=4, supplementary expansion calls=1.
+v55: 9859 checks, 0 failures
+v54: PASS 65536 edit combinations + 4 master/identity checks. Mock panel (100 views) and external track: visits=103, theme calls=102, slider updates=4.
+
+— glow_hosts45 —
+PASS 1x1 surface selection, 7007 native samples without remounting, pending layout at close, cancellation, immediate dismissal
+PASS all seven styles, hidden window, unrelated window, background, 3500 suppressed callbacks, matching foreground, observer removal
+PASS module host routing, native and fallback containers, 7 styles x 64 visibility masks, 3 grouped rows, expansion, 1000 presentation/dismiss cycles, 22651 simulated attachments
+
+— glow_replay50 —
+PASS 7 styles x 5 thicknesses x 2 model rates. 7 single, 5 large and 3 joined surfaces.
+v55 replay cycles / samples / changed samples / opacity-setter invocations: 70 6370 4760 71400
+v54 replay cycles / samples / changed samples / opacity-setter invocations: 70 6370 4760 33320
+PASS v55 gates all surfaces including group slices, v54 gated only singles. No timing measurement.
+
+— glow_interrupt51 —
+PASS 140/140 foreground after interrupted drag
+PASS 140/140 reopen after window loss on grid fade
+PASS 140/140 expand and collapse with a stray sample
+PASS 140/140 expand and collapse after partial fade
+PASS 140/140 unrelated window preserves native drag
+PASS 140/140 no resurrection during closing
+PASS 140/140 confirmed cancellation restores tiles
+PASS 140/140 preserve unconfirmed opening
+PASS 140/140 unpaired activation does not change brightness
+PASS 140/140 no mounts or observers after dismissal
+PASS 140/140 no observers, work or tiles while off
+PASS 140/140 off to on after interrupted fade
+PASS 140/140 foreground and window conditions both required
+PASS 140/140 new progress before queued mount takes precedence
+PASS 140/140 ignore stray progress in a hidden window
+PASS 140/140 collapse while backgrounded cannot remount
+PASS 140/140 off and on in background stays detached
+PASS 140/140 subsequent activation restores once
+PASS 140/140 foreground while disabled then re-enable
+PASS 140/140 close through interruption cleans up
+2800 checks, 0 failures
+
+— fade49 —
+PASS native zero endpoint cancels fallback, reverses immediately without extra fading, same gate for all sizes
+PASS production opacity setter, mid-fade reversal from presentation value, 10001 direct changes, no extra animations
+
+— clip50 —
+PASS 2240 actual size changes, one clip each, live single/large switching, clamped radii
+PASS 17500 unchanged/translation layouts, zero key formatting or rebuilding, 7 x 5 single clips, 3 group slices, full detach
+
+— clipsan55 —
+PASS 2240 actual size changes, one clip each, live single/large switching, clamped radii
+PASS 17500 unchanged/translation layouts, zero key formatting or rebuilding, 7 x 5 single clips, 3 group slices, full detach
+
+— glow_pixels51 —
+PASS 1x1 simulated borders before encoding: 22400 tile frames, 141980160 outside pixels checked, 0 changed outside, 22400 with active top edge.
+
+— sanitize55 —
+30147 10000000 5000000 5000000 5000000 5000000 7501618 0 351148 10000000 7498388 6704313 3295687 3191385 0 7311941 0 3656055 0 a032abc33166cf1f
+
+— conn —
+PASS [0, 142857142) 7fa1c025a7123a33
+PASS [142857142, 285714285) ba4924f5f9eb3a59
+PASS [285714285, 428571428) 2f605c22916d42bb
+PASS [428571428, 571428571) 550dd1703bb44430
+PASS [571428571, 714285714) f81685fa164b97b8
+PASS [714285714, 857142857) d7053d3beda733a4
+PASS [857142857, 1000000000) cbe1acbd04da43f4
+PASS cases=1000000000 split=500000000 grouped=500000000 missing_open_completion=500004496 reversals=500004294 window_loss=499981599 stale_deadlines=1749975241 checksum=5b777dfe0b16e109
+
+— stress —
+PASS [0, 142857142)  c8f52cb35f974cac
+PASS [142857142, 285714285)  8739fc63e5f91736
+PASS [285714285, 428571428)  8d0b353f6c32dc38
+PASS [428571428, 571428571)  0630352bec96319d
+PASS [571428571, 714285714)  b3fbfcfc47ab7892
+PASS [714285714, 857142857)  feba853a91e916d7
+PASS [857142857, 1000000000)  fc1e6c1c2162668a
+PASS cases=1000000000 reversals=387501943 missed_callbacks=916669529 landscape=499978310 recording=500010508 normal=499989492 checksum=75a8c51ecdeabef0
+
+— compare —
+PASS Rootless repeated build identical extracted payload and control
+PASS RootHide repeated build identical extracted payload and control
+PASS production inputs equal
+
+— upgrades —
+PASS static checks for video-only preference changes, gesture separation, off-main import path, suspended cache creation and deferred replacement
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-55 com.saoqiang.controllcenter 116 rows, 4 signed slices
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-55 com.saoqiang.controllcenter 116 rows, 4 signed slices
+PASS identical common payload resources across both variants, total 7 files. No package maintenance scripts.
+PASS poster helper and worker source checks
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64.deb ControllCenterPlus.dylib arm64 84367438-a548-3b12-b597-900d6aef91fe ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64.deb ControllCenterPlus.dylib arm64e 0efd489a-365e-3cb4-8267-23ced3104769 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64.deb ControllCenterPlusPrefs arm64 10a5799c-014d-3764-9c08-fefdbcc11534 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64.deb ControllCenterPlusPrefs arm64e 2a2f46b7-f279-3473-acd4-8b39df95f5df ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64e.deb ControllCenterPlus.dylib arm64 2f1ef834-5d94-3251-8369-df3758e801d2 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64e.deb ControllCenterPlus.dylib arm64e 85314e18-29e1-398f-a289-64fbe45df711 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64e.deb ControllCenterPlusPrefs arm64 edf8bc70-da90-3977-aa66-aeec3b68d974 ImageIO, no UIImage file-path selectors
+PASS com.saoqiang.controllcenter_1.2.6-55_iphoneos-arm64e.deb ControllCenterPlusPrefs arm64e 8a71b4a7-8b03-354f-b077-796b0fddb6cb ImageIO, no UIImage file-path selectors
+PASS iphoneos-arm64 1.2.6-54 to 1.2.6-55 and repeat extraction, 5 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+PASS iphoneos-arm64 7 byte-identical files incl. prefs binary, settings, icons and filters. Bundle properties except versions unchanged. Tweak updated.
+PASS iphoneos-arm64e 1.2.6-54 to 1.2.6-55 and repeat extraction, 5 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+PASS iphoneos-arm64e 7 byte-identical files incl. prefs binary, settings, icons and filters. Bundle properties except versions unchanged. Tweak updated.
+
+— movie —
+codec_name=h264
+width=864
+height=1536
+pix_fmt=yuv420p
+r_frame_rate=60/1
+duration=22.500000
+nb_frames=1350
+PASS decode all frames
+
+— run55 —
+PASS 59184 1x1 layouts, 32..168 pt, circular clipping, stable glyph and optional labels
+PASS 41511 native and video fill geometries, 0..100%, bottom anchored, 1x to 3x
+PASS 1x1, saved layout, expansion direction, grouping, split and theme policies
+PASS 21920 grid classifications, fractional button alignment, 70 shape and slice configurations
+PASS reversible glow visibility, endpoint resets, invalid samples and 1400 simulated 60/120 Hz reversals
+PASS 1200 synthetic alpha contours, 1440000 corner samples. Largest circular fit error 0.2174 px.
+PASS 17851045 samples across 60/120 Hz model clocks. Largest step 1.0000x nominal. Minimum core clearance 0.0600 pt.
+PASS 7 styles, 12 footprints, 39 radii, 5 widths, 2 scales: 32760 combinations, 6229080 interior samples
+PASS glow: 9360 tracks, 8084760 head positions, 763368 stack slice checks, worst chord loss 3.770%
+PASS split: 524880 layouts, 2099520 visible controls, hidden slots excluded
+PASS 1098 input timestamps, 562176 simulated steps, 2772 power changes (512 while held), 1386 stale OFF repairs, 3744 reversals, 24252 simulated hot steps without readers
+PASS 1023 input timestamps, 523776 simulated steps, 2620 power changes (512 while held), 1310 stale OFF repairs, 3592 reversals, 22996 simulated hot steps without readers
+25.000 fps, cap 12, 12.00 frames/s selected over 100 s
+29.970 fps, cap 12, 12.00 frames/s selected over 100 s
+PASS 360 cadence scenarios, 1079670 inputs, 606084 submissions, 339924 modeled worker deferrals avoided
+PASS 1280 volume transition cases, 50000 closes and 50000 cancellations with stale completions
+PASS slider theme policy, six states, transition out of clip, white meter: 103424 combinations of flags and levels
+PASS 34: 1966080 video/selection/expansion cases, 120012 slider samples, 1001 native alpha cases
+PASS range [0, 12500) hash=4090e51a494cd6a5
+PASS range [12500, 25000) hash=49a1ed10b4333cd8
+PASS range [25000, 37500) hash=e8c54e207844c1d8
+PASS range [37500, 50000) hash=ac7fa75619b40129
+PASS range [50000, 62500) hash=c247f61e7d36443f
+PASS range [62500, 75000) hash=bff60cf586d7c987
+PASS range [75000, 87500) hash=2eacee96b6323bab
+PASS range [87500, 100000) hash=2b517457555413e9
+PASS power cases=100000 initially_on=50000 initially_off=50000 stale_button=49782 stale_controller=24738 volume_held=37756 cancelled_close=18792 eligible_discard_batches=38866
+PASS isolated video plans=100000 normal=50000 capture=50000 remote=50306 power_saving=50000 shared=51596 no_proxies=25006 hot_or_reduce=3050 four_distinct_core=41436 four_core_while_capturing=20718 other_slots_retained=462104 dropped_on_volume_off=0 dropped_on_capture_flip=0 hash=fbb42da39f0d33d8
+PASS file stamps: in-place equal length edit, atomic replacement with same mtime, deletion
+PASS 32 theme scan cases and 32 image refresh policies
+PASS panel states, timing, teardown flag and status encoding
+PASS 200 panel sequences: 100 reversed, 200 abrupt end resets blocked, stale window notifications rejected
+PASS 200 simulated sequences: normal=40 capture=40 lowPower=40 hot=40 reduced=40. 80 interrupted then closed. 5646 motion samples. 4 alias regressions and 200 seam bridges passed.
+linear: mean time to 50% 266.56 ms, max opening step 0.125, late samples 350, mid-close opacity loss sum 890.8
+balanced: mean time to 50% 134.95 ms, max opening step 0.363, late samples 0, mid-close opacity loss sum 989.2
+fast: mean time to 50% 74.06 ms, max opening step 0.549, late samples 0, mid-close opacity loss sum 1193.0
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=100000 normal=49988 capture=50012 hide=59940 poster=25326 shared=4129 play=10605
+PASS swipe sequences=100000 normal=50000 capture=50000 cancelledOpen=24656 reversedClose=25116 lock=12566 staleWakesRejected=21866 consumedWakes=183176 starts=277072 checksum=66d40ffc94fb27c7
+PASS video cadence: 57312 sequences, 5622276 time samples, 268890 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS video fit cases=1000000 7 shapes, rotation, expansion, masks, timing, alpha checksum=5342608455
+PASS 115200 clip-sharing configurations, 15 targets, expansion priority, hidden rows and 32 power/capture states
+PASS 500 panel scenarios (250 normal + 250 capture), 1500 pulls, 250 cancellations, 24836 fade samples, 8028 Focus rows, 1000 artwork fits, 2450 remote video grants
+PASS Shazam 3x fixture, fitted CAML bounds 146.05 x 48.00 pt, space to title 6.00 pt (geometry only)
+PASS three simulated tails, reverse, clear, reopen; synthetic clock drift after 300 frames old=150.0 ms new=0.0 ms
+PASS motion cases=1000000 normal=500000 capture=500000 header=1000000 reverse=499154 close=500846 parked=81750 hash=075481118bdad7b6
+PASS video route models=100000 normal=50000 recording=50000 noTrack=36700 local=12722 service=25890 fallback=24688 shortFlicks=6916 fullHosts=3920 earlyAllowed=46710 newVolumeReaders=46104 hash=558f675db9cb0e96
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+PASS interior tint geometry: 207600 of 207600 positive gaps, 0 nonpositive boundaries untouched. Actual rendering and frame lag unmeasured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 100000 request/retry sequences
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+PASS Connectivity: 6 module sizes, 36 cached size transitions, 390 centered layouts with six supplied controls, 1-12 supplied controls
+2340 layout cases passed
+54600 slider cases passed
+0 stayed in place
+46080 arrangements, 1382400 swaps, 1244160 geometries passed
+1446 transformed edges, 331776 calibrated frames, 1658886 icon placements passed
+PASS option B sizing, 1174464 grids, 7046784 tiles (5303040 with an odd grid dimension)
+6998400 visible tile drag operations passed
+524880 visibility/size/order combinations passed
+Material match and press handoff passed
+Tracks (capture 0): 62784 opacity pairs, 408 reversals, max step in 0.3143 / out 0.5524
+Tracks (capture 1): 62784 opacity pairs, 198 reversals, max step in 0.3143 / out 0.5524
+Diagonal crossings, compact cells and continuous panel edges passed
+Status mismatch, missing subtitle, press continuity and stale geometry passed
+Motion: 34992 paths, 1936224 frames, 699840 mid-flight reversals passed
+Playback: 4374 timing cases including 0..160 ms setup and 0..8 missed callbacks passed
+Repeated events and coalescing passed
+Interrupted transitions: 40608 displayed panel positions recovered with delayed frames
+Tracks: 12672 -> 5389 submitted values for 6 opens and 6 closes, 57.5% fewer. All visible knots matched.
+Interrupted transitions: 20304 displayed panel positions recovered with delayed frames
+Tracks: 6468 -> 3031 submitted values for 6 opens and 6 closes, 53.1% fewer. All visible knots matched.
+60 Hz or capture: 3031 vs 5389 values, 43.8% fewer than 1.2.6-12.
+IMG_2215: 9 fixtures x 6 origins x 2 directions, max horizontal error 97.50 -> 0.50 MOV pixels (model)
+Invalid layouts, reordered buttons, stale gestures, touch handoff and bounded return passed
+Idle preparation with capture changes: 55208 interruption and frame budget scenarios passed
+IMG_2217: 1187 timestamps, 28224 simulated transitions, 657768 samples. Maximum wait for next recorded frame 50.00 ms.
+PASS [0, 100000)  786be4dab67063ce
+PASS cases=100000 reversals=38430 missed_callbacks=91724 landscape=49899 recording=50003 normal=49997 checksum=786be4dab67063ce
+PASS [0, 100000) 5416b1930ee44c0a
+PASS cases=100000 split=50000 grouped=50000 missing_open_completion=50188 reversals=50217 window_loss=50048 stale_deadlines=174863 checksum=5416b1930ee44c0a
+PASS [0, 100000) b9af21e13a686ee0
+Model targets. Before and after columns use identical synthetic input.
+normal 50000
+recorded 50000
+grouped 50000
+split 50000
+unconfirmed54 74922
+unconfirmed55 0
+early_fit55 3458
+rebuild54 100000
+rebuild55 74727
+cancelled 66931
+flick 33069
+flick_lit54 32039
+flick_lit55 0
+closing_lit54 73142
+closing_lit55 0
+recorded_closing_lit54 36554
+recorded_closing_lit55 0
+PASS pairs=100000 checksum=b9af21e13a686ee0
+PASS [0, 100000)  d4a2f08981709e33
+PASS cases=100000 grouped=13394 off=56496 fallback=30110 sim_60hz=50000 sim_120hz=50000 checksum=d4a2f08981709e33
+PASS video master OFF by default, 15 video targets, row order, 15 independent switches and selections
+PASS 1x1 disabled by default between compact and long press controls
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS Glow below Theme, stepper 1..5, switch OFF, 7 styles, no preview
+PASS style ID consistency, dynamic caption, selection and cache invalidation source checks
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-55 com.saoqiang.controllcenter 116 rows, 4 signed slices
+PASS iphoneos-arm64 two extractions preserved 38 synthetic theme and preferences files
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-55 com.saoqiang.controllcenter 116 rows, 4 signed slices
+PASS iphoneos-arm64e two extractions preserved 38 synthetic theme and preferences files
+
+— sanitize —
+1234 2000000 1000000 1000000 1001144 999417 1000124 3499386 e1572a0cba555337
+PASS 59184 1x1 layouts, 32..168 pt, circular clipping, stable glyph and optional labels
+PASS 41511 native and video fill geometries, 0..100%, bottom anchored, 1x to 3x
+PASS 1x1, saved layout, expansion direction, grouping, split and theme policies
+PASS 21920 grid classifications, fractional button alignment, 70 shape and slice configurations
+PASS reversible glow visibility, endpoint resets, invalid samples and 1400 simulated 60/120 Hz reversals
+PASS 1200 synthetic alpha contours, 1440000 corner samples. Largest circular fit error 0.2174 px.
+PASS 17851045 samples across 60/120 Hz model clocks. Largest step 1.0000x nominal. Minimum core clearance 0.0600 pt.
+PASS 7 styles, 12 footprints, 39 radii, 5 widths, 2 scales: 32760 combinations, 6229080 interior samples
+PASS glow: 9360 tracks, 8084760 head positions, 763368 stack slice checks, worst chord loss 3.770%
+PASS split: 524880 layouts, 2099520 visible controls, hidden slots excluded
+PASS Connectivity: 6 module sizes, 36 cached size transitions, 390 centered layouts with six supplied controls, 1-12 supplied controls
+2340 layout cases passed
+54600 slider cases passed
+PASS 1098 input timestamps, 562176 simulated steps, 2772 power changes (512 while held), 1386 stale OFF repairs, 3744 reversals, 24252 simulated hot steps without readers
+PASS 1023 input timestamps, 523776 simulated steps, 2620 power changes (512 while held), 1310 stale OFF repairs, 3592 reversals, 22996 simulated hot steps without readers
+25.000 fps, cap 12, 12.00 frames/s selected over 100 s
+29.970 fps, cap 12, 12.00 frames/s selected over 100 s
+PASS 360 cadence scenarios, 1079670 inputs, 606084 submissions, 339924 modeled worker deferrals avoided
+PASS 1280 volume transition cases, 50000 closes and 50000 cancellations with stale completions
+PASS slider theme policy, six states, transition out of clip, white meter: 103424 combinations of flags and levels
+PASS 34: 1966080 video/selection/expansion cases, 120012 slider samples, 1001 native alpha cases
+PASS range [0, 154) hash=d70bafd9adec576d
+PASS range [154, 308) hash=c2d9c10e49e219d1
+PASS range [308, 462) hash=7f74c9c926dc56ae
+PASS range [462, 617) hash=bb4d1ae77b168a1c
+PASS range [617, 771) hash=f674d172dca82147
+PASS range [771, 925) hash=7d018b1c702efb0c
+PASS range [925, 1079) hash=9af12d1549eda53c
+PASS range [1079, 1234) hash=7d1b6530948fc785
+PASS power cases=1234 initially_on=616 initially_off=618 stale_button=630 stale_controller=318 volume_held=474 cancelled_close=246 eligible_discard_batches=458
+PASS isolated video plans=1234 normal=617 capture=617 remote=608 power_saving=616 shared=606 no_proxies=288 hot_or_reduce=32 four_distinct_core=518 four_core_while_capturing=259 other_slots_retained=5802 dropped_on_volume_off=0 dropped_on_capture_flip=0 hash=602a446dc515db1c
+PASS file stamps: in-place equal length edit, atomic replacement with same mtime, deletion
+PASS 32 theme scan cases and 32 image refresh policies
+PASS panel states, timing, teardown flag and status encoding
+PASS 200 panel sequences: 100 reversed, 200 abrupt end resets blocked, stale window notifications rejected
+PASS 200 simulated sequences: normal=40 capture=40 lowPower=40 hot=40 reduced=40. 80 interrupted then closed. 5646 motion samples. 4 alias regressions and 200 seam bridges passed.
+linear: mean time to 50% 266.56 ms, max opening step 0.125, late samples 350, mid-close opacity loss sum 890.8
+balanced: mean time to 50% 134.95 ms, max opening step 0.363, late samples 0, mid-close opacity loss sum 989.2
+fast: mean time to 50% 74.06 ms, max opening step 0.549, late samples 0, mid-close opacity loss sum 1193.0
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=1234 normal=616 capture=618 hide=738 poster=305 shared=55 play=136
+PASS swipe sequences=1234 normal=617 capture=617 cancelledOpen=316 reversedClose=338 lock=142 staleWakesRejected=246 consumedWakes=2264 starts=3412 checksum=abb9ade571596451
+PASS video cadence: 57312 sequences, 5622276 time samples, 268890 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS video fit cases=1234 7 shapes, rotation, expansion, masks, timing, alpha checksum=6585914
+PASS 115200 clip-sharing configurations, 15 targets, expansion priority, hidden rows and 32 power/capture states
+PASS 500 panel scenarios (250 normal + 250 capture), 1500 pulls, 250 cancellations, 24836 fade samples, 8028 Focus rows, 1000 artwork fits, 2450 remote video grants
+PASS Shazam 3x fixture, fitted CAML bounds 146.05 x 48.00 pt, space to title 6.00 pt (geometry only)
+PASS three simulated tails, reverse, clear, reopen; synthetic clock drift after 300 frames old=150.0 ms new=0.0 ms
+PASS motion cases=100000 normal=50000 capture=50000 header=100000 reverse=49950 close=50050 parked=8106 hash=16cb6e5c51f5491b
+PASS video route models=100000 normal=50000 recording=50000 noTrack=36700 local=12722 service=25890 fallback=24688 shortFlicks=6916 fullHosts=3920 earlyAllowed=46710 newVolumeReaders=46104 hash=558f675db9cb0e96
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+PASS interior tint geometry: 207600 of 207600 positive gaps, 0 nonpositive boundaries untouched. Actual rendering and frame lag unmeasured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 100000 request/retry sequences
+1234 2000000 264292 1124194 611514 1000000 3fb5135d0125341d
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+
+SHA-256
+8be3153707a97cb11ccca3b3036559df89f99ca2719e036a4b25ffd806dee99c ControllCenterPlus-1.2.6-55-Demo.mp4
+09b1d2ffdbadf6cb7a874cc27ca80150bf60ef6472b6ad257e07fb0f2548748f ControllCenterPlus-1.2.6-55-RootHide.deb
+dce4f1ac7f7002eb4d7420400fe7189afe47c2fc79f574d61e0b33051d29c9dd ControllCenterPlus-1.2.6-55-Rootless.deb

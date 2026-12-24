@@ -1,0 +1,47 @@
+sessions=40000 x 50000 ticks, threads=9 full_stride=1 seed=17192080
+sessions 1000 pairs 50000000 wall 28.41 s running checksums 1230bf7c0f4a9716 a8d161a0f5aaa65f
+sessions 2000 pairs 100000000 wall 54.43 s running checksums 6d3c843a9d59aac4 32f4416f4c7f5cd0
+sessions 3000 pairs 150000000 wall 80.58 s running checksums 07897b0715ced746 2800d12f4aa8ace1
+sessions 4000 pairs 200000000 wall 107.24 s running checksums 48c1e0cb72b3c0ab fd969679424fab26
+sessions 5000 pairs 250000000 wall 133.94 s running checksums b49c3d31889c8849 068ba9b8a66d3638
+sessions 6000 pairs 300000000 wall 160.46 s running checksums e91474ddfc9acc63 735471379f842077
+sessions 7000 pairs 350000000 wall 185.97 s running checksums 42da15be62e505c6 5d2216096b37100e
+sessions 8000 pairs 400000000 wall 210.76 s running checksums bb6cf705ce639d0d 13bb025a6e1099f8
+sessions 9000 pairs 450000000 wall 234.36 s running checksums be07e973fb43811e d7579ff75d40346e
+sessions 10000 pairs 500000000 wall 258.94 s running checksums bba2f44c92f2c01a 1b46a8652ead92dc
+sessions 11000 pairs 550000000 wall 284.26 s running checksums bf60f0448308fe4b 4fac3e7b242b4b64
+sessions 12000 pairs 600000000 wall 310.41 s running checksums de8ccb5fbd297f6d 6f1cc0324abc93f6
+sessions 13000 pairs 650000000 wall 336.38 s running checksums 694de4ca0183d7eb ab9435298c585b4e
+sessions 14000 pairs 700000000 wall 361.34 s running checksums 8e10bbbd1680b149 477d898c53376b1d
+sessions 15000 pairs 750000000 wall 387.39 s running checksums cf4e08642fc4f21d a54e70b1f5989819
+sessions 16000 pairs 800000000 wall 416.67 s running checksums 2b985879e344cafc 9180079210846610
+sessions 17000 pairs 850000000 wall 447.20 s running checksums cb86c91ef9716f63 3234181558077060
+sessions 18000 pairs 900000000 wall 476.76 s running checksums ff6a0c128b77cec2 e6870c633829125f
+sessions 19000 pairs 950000000 wall 505.69 s running checksums ee830aee0a825471 97886366620457ab
+sessions 20000 pairs 1000000000 wall 534.45 s running checksums cae521fbb4ebfdae dddb47993b083a84
+sessions 21000 pairs 1050000000 wall 563.29 s running checksums a19896468cfc23bf 9c752a3c33f14514
+sessions 22000 pairs 1100000000 wall 590.28 s running checksums b57548146baaf2e1 b79e100be602ee62
+sessions 23000 pairs 1150000000 wall 618.88 s running checksums 6d6276e61d4786e4 c4353c6dd8bb4b2e
+sessions 24000 pairs 1200000000 wall 644.80 s running checksums 7d6c97e064418f67 9319be06864c20d6
+sessions 25000 pairs 1250000000 wall 670.98 s running checksums 713369a692c86f37 70c38e2e2a35b1a2
+sessions 26000 pairs 1300000000 wall 699.95 s running checksums d893882422bc9702 feb6b60f41a2e42d
+sessions 27000 pairs 1350000000 wall 728.64 s running checksums 9a2a2560563e0a9c 364a54523fba91b6
+sessions 28000 pairs 1400000000 wall 757.50 s running checksums 9839fdf809d707af 086e3e9616b8c5cc
+sessions 29000 pairs 1450000000 wall 786.04 s running checksums 3c951967dd29051f d2030e9f64d61141
+sessions 30000 pairs 1500000000 wall 814.33 s running checksums d6178c886a040e0e b7cddc0d25cd7853
+sessions 31000 pairs 1550000000 wall 842.17 s running checksums d18b2ccd147b31eb 8aeae775278ea833
+sessions 32000 pairs 1600000000 wall 869.74 s running checksums 7250944a5fa69cce 2e2deefc36878e12
+sessions 33000 pairs 1650000000 wall 898.42 s running checksums d20a0180f2fc8caa 7594b5e9ef69f094
+sessions 34000 pairs 1700000000 wall 925.44 s running checksums 4332238c85bb694e 2f6d075c602a7587
+sessions 35000 pairs 1750000000 wall 950.34 s running checksums 33ba023926b166d9 03782cb0dacfcf9b
+sessions 36000 pairs 1800000000 wall 976.95 s running checksums 466cbf65e8d2cfff 4f59c60264a2c036
+sessions 37000 pairs 1850000000 wall 1002.28 s running checksums 7563f4dae6fc0918 cafd74f361126655
+sessions 38000 pairs 1900000000 wall 1026.74 s running checksums ba9ea18f094389b2 4ecd1de9a8fb77bb
+sessions 39000 pairs 1950000000 wall 1050.86 s running checksums c5a37f496d746af9 b0cd706aa8316e71
+sessions 40000 pairs 2000000000 wall 1076.48 s running checksums c5affc024cd8dd5f b84d4d06a05146b8
+pairs=2000000000 active=2000000000 full_geometry=2000000000 recording=1874921652 recording_expanded=1406395016 hot_recording_expanded=351658284
+interruption_window=1312640000 no_usable_source=224842193 concurrent_options=626232766 layout_changes=10529329 same_source=1678728615 identical_sampled_tip_and_state=1087044816
+v79 unavailable=224842193 missing_or_false=0 expired=0 held_while_fresher=196986493 behind_64ms=211751997 source_switches=136257440
+v79 birth_attempts=632443947 clipped_at_birth=950140 empty_when_audible=45164 refills=8289 false_births=0 spline_passes=4414564620 checksum=c5affc024cd8dd5f
+v80 unavailable=224842193 missing_or_false=0 expired=0 held_while_fresher=33574111 behind_64ms=12812565 source_switches=73466619
+v80 birth_attempts=632148294 clipped_at_birth=0 empty_when_audible=0 refills=26274 false_births=0 spline_passes=2000000000 checksum=b84d4d06a05146b8

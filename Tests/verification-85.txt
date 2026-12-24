@@ -1,0 +1,81 @@
+ControllCenter Plus 1.2.6-85 · Rootless
+
+Đã biên dịch cho arm64 và arm64e bằng Clang 22 và iPhoneOS16.5.sdk, đích iOS 15 trở lên.
+SHA-256 DEB 85
+f3b733ef183409c512c6a23b1db2aa502897c787f2c8fd9f785c94cc1686842e
+
+Các lệnh kiểm tra
+
+bash Tests/check85.sh
+bash Tests/run.sh --host-only
+python3 Tests/verify_package.py <85.deb>
+python3 Tests/verify_overlay.py <85.deb>
+python3 Tests/verify_upgrade85.py <84.deb> <85.deb>
+python3 Tests/verify_upgrade85.py <83.deb> <85.deb>
+
+1. Thử độ phân giải và các ô GIF
+
+Kích thước mỗi khung tính bằng pixel với cạnh dài nguồn 512 px. “Compact” là máy dưới 5 GiB RAM, “large” là máy từ 5 GiB RAM. Đây là độ phân giải được lưu, chưa tính việc phóng hình khi hiển thị. Thử nghiệm ảnh BGRA kiểm tra biên trong suốt, vùng màu phẳng và giới hạn thay đổi giá trị ở từng điểm ảnh. Chế độ làm rõ áp dụng khi thu nhỏ lúc nhập, không thay ảnh khi phát.
+2 GIF frames: v84 240, v85 compact 320, v85 large 320 px
+30 GIF frames: v84 240, v85 compact 254, v85 large 318 px
+60 GIF frames: v84 190, v85 compact 190, v85 large 238 px
+120 GIF frames: v84 137, v85 compact 137, v85 large 172 px
+240 GIF frames: v84 94, v85 compact 94, v85 large 118 px
+512 GIF frames: v84 64, v85 compact 64, v85 large 81 px
+2000 GIF frames: v84 32, v85 compact 32, v85 large 40 px
+PASS 1999 frame counts, both memory budgets, seven padded atlases. Peak 14752012 bytes.
+PASS test edge contrast 90 to 98, no overshoot.
+PASS flat colours, transparent boundaries, 1.25 million randomized BGRA pixels.
+PASS QR and flashlight IDs, 685000+ video geometry checks, even dimensions, no enlargement.
+PASS QR, flashlight, unknown vendor, named and anonymous symbols, nested glyphs, video, material, fill, text and ambiguous artwork.
+PASS 20 settings pages, 282 unique labels and notes, 574 translations. Format specifiers preserved.
+PASS 1200 simulated seconds at 60 Hz, regular + capture toggles, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, regular + capture toggles, 1309200 samples with unmodified timeline.
+PASS 1200 simulated seconds at 60 Hz, capture, 654600 samples with unmodified timeline.
+PASS 1200 simulated seconds at 120 Hz, capture, 1309200 samples with unmodified timeline.
+PASS 400000 simulated updates, 84178 stale replies, 4233 failures injected, 12957 valid deliveries. All ten targets and the volume-only process.
+PASS actual mount and teardown with mock layers: 700000 stable calls, zero additional transactions or GIF installs, replacement, detach, offset and ten-slot cleanup.
+PASS 80 display scenarios with the production method on 60/120 Hz mock screens, both storage formats, pause and resume.
+
+2. Video nền
+
+FFmpeg tạo mẫu chuyển động 1280 × 720 gồm 40 khung, sau đó thu về 448 × 252, 640 × 360 và 768 × 432. Mỗi bản được cắt giữa và phóng vừa ba ô ở tỉ lệ 3×. SSIM gần 1 hơn biểu thị hình gần với bản tham chiếu lấy trực tiếp từ clip đã lưu. Đo cùng một video tổng hợp và thiết lập mã hóa H.264. Kết quả chỉ đánh giá thay đổi độ phân giải, không đo chất lượng AVFoundation hay mức tiêu thụ điện của thiết bị.
+Stale jobs reaching mock I/O: image=0 metadata=0 proxy=0
+Stop during thumbnail: decode calls including the in-flight one=1
+PASS 10000 valid loading cycles. Mock I/O counts, not on-device measurements.
+PASS all 32768 slot masks in both process models, OFF/ON, root OFF, missing master and unavailable assets
+PASS shared background/volume, cancel once, empty queue when disabled, retry after rapid re-enable
+SSIM against a direct scale of the saved clip, 40 synthetic frames at 20 fps, 448 / 640 / 768 px
+(228, 228) [0.997073, 0.999091, 0.99932]
+(492, 228) [0.993118, 0.998513, 0.998951]
+(228, 492) [0.990795, 0.996977, 0.998048]
+
+3. Đóng gói và nâng cấp
+
+Kiểm tra cài đè bằng giải nén gói, đối chiếu quyền, định danh, phụ thuộc, dữ liệu mẫu và thiết lập. Hai thư viện xử lý âm thanh giữ nguyên nội dung. Settings.json chỉ thêm nhóm GIF QR mặc định tắt.
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-85 com.saoqiang.controllcenter 216 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 53 synthetic theme and preferences files
+PASS 1.2.6-84 to 85, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v85 extractions preserve nine synthetic private GIF folders and per-target settings.
+PASS 1.2.6-83 to 85, verified audio, Settings.json, defaults, ID, dependencies, paths and permissions.
+PASS two v85 extractions preserve nine synthetic private GIF folders and per-target settings.
+PASS 5 GIF switches off by default, ten assignments, 30 independent transforms
+PASS video master OFF by default, 15 video targets, row order, 15 independent switches and selections
+PASS 1x1 disabled by default between compact and long press controls
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS Glow below Theme, stepper 1..5, switch OFF, 7 styles, no preview
+PASS style ID consistency, dynamic caption, selection and cache invalidation source checks
+PASS MusicPlus settings, four sizes and eleven independent controls
+PASS MusicPlus paths, labels, 11 runtime bounds and normalized slider intervals
+PASS MusicMisc placement, hidden children, image picker and individual storage keys
+
+4. Giới hạn
+
+Các phép thử chạy trên Linux với mã thật, dữ liệu tổng hợp và lớp mô phỏng. Chưa cài gói lên thiết bị thật. Chưa xác nhận giao diện riêng của từng phiên bản iOS, quay màn hình trên thiết bị, nhiệt độ, độ trễ, pin, bộ nhớ đỉnh của SpringBoard hoặc tần số quét thực tế. Không thể khôi phục chi tiết đã mất từ những GIF nhập bằng phiên bản trước.
+
+Nên thử sau khi cài trên máy
+- Bật GIF QR cùng Video QR, chạm để quét mã rồi quay lại. Tắt GIF riêng và kiểm tra biểu tượng cũ.
+- Thử các ô kết nối thu gọn và mở rộng, trượt âm lượng và độ sáng khi đang phát video. Kiểm tra số phần trăm và nền.
+- Chọn GIF có nền trong suốt. So sánh bản đã nhập với bản nhập lại từ cùng tệp gốc và cùng tỷ lệ.
+- Kiểm tra ẩn, hiện bảng, bật tắt quay màn hình và tiết kiệm pin khi phát nhạc.

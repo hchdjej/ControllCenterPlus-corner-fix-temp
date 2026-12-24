@@ -1,0 +1,108 @@
+ControllCenter Plus 1.2.6-78 · kiểm tra trên máy phát triển
+
+Bộ thử Linux dùng đối tượng thay thế cho iOS, nhịp thời gian mô phỏng và dữ liệu âm thanh thử. Cửa sổ FFT trong bài so sánh do bộ thử cung cấp dưới dạng các dải tần, không lấy trực tiếp trên iPhone. Không thể dùng kết quả này làm số đo FPS, pin hoặc nhiệt, hay xác nhận iOS sẽ cấp phổ cho mọi ứng dụng. Mỗi chuỗi kiểm tra có phạm vi riêng.
+
+Các phép thử mới và kiểm tra bộ nhớ với ASan/UBSan
+PASS changed numeric scale, first nonzero row after FFT: shared 0/3000, separate 3000/3000.
+PASS 72000 FFT offers at 120 Hz, 18000 paced admissions, gradient refreshes 9000/18000. No stale or future sample.
+PASS 30000 capture gaps with single early discovery. 12000 mode, age, source, cadence, empty and recovery reports.
+
+PASS 12000 group resets, 36000 buttons, deselection, replacement, autosizing, 2x/3x scale and unrelated masks. No residual group mask/border or native frame writes.
+
+Thử trên mã đọc của 77 với WAV lặp
+No IPC reply, simulated native measurements: 351 windows, 348 local, 348 ring+columns, 348 level changes, 265 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v77 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v77 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v77 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 0/18000 ticks, 0 level changes, 0 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+
+Thử trên mã đọc của 78 với cùng WAV lặp
+No IPC reply, simulated native measurements: 351 windows, 348 local, 348 ring+columns, 348 level changes, 265 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v78 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v78 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v78 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 730 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17998 level changes, 13491 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+
+Thử trên mã đọc của 78 với tín hiệu do bộ thử tạo
+No IPC reply, simulated native measurements: 3000 windows, 2997 local, 2997 ring+columns, 2997 level changes, 2209 particle requests, 1 starts.
+PASS frozen data expired, priority restored, inactive native class stayed silent, missing data backed off, balanced starts/stops.
+v78 frozen controller + active analyzer with 59 resizes: 1798/1800 local ring+columns.
+PASS retry interrupted on route recovery, 2000 healthy rechecks without a controller restart.
+v78 MediaRemoteUI primary: live before 500/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 715 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+v78 MediaRemoteUI secondary: live before 498/500, local 970/970, changing ring + nonzero spectrum 970/970, particles 715 requested, restored 890/890, 79 resizes.
+Missing frames during repeated packets and recovery: 0.
+First local frame after repeat began: 7. Spectrum changes at a fixed width: 938.
+No remote packets, no readable waveform, native FFT supplied. Active ring + spectrum 17998/18000 ticks, 17998 level changes, 13263 particle requests, 299 resizes.
+PASS 600 expired reads return zero. No remnant callback or pending spectrum after stop.
+PASS stale views rejected, 59 capture transitions, 7200 reads at 17 and 34 ms, 7192 live.
+PASS actual repair methods, 10000 detached layer/mask cycles, 50 particles, both ink modes, zero transactions for intact or paused layers.
+PASS 60000 transient window transfers, 60000 resumptions without reader restart.
+PASS 10000 mocked background sessions, 100000 reader starts. No concurrent readers, stale deliveries rejected, position preserved, capture, close, failure, stall and retry.
+PASS 5000 mocked corner lifecycles, 25000 loads. Stale delivery, reparent, capture, low power, heat, reduced motion, idle, reopen, cache expiry, failed load, memory warning.
+PASS 10000 mocked playback sessions. Direct priority, coalesced bridge events, missing data, skip, stale result, switch off and dismiss.
+PASS real button handlers with 30000 interrupted presses, 30000 taps, 30000 non-touch activations, duplicates, cancels and eight blocked states. No unexpected commands.
+PASS version=75 10000 busy periods of 100 ms at nominal 30 fps. Decode requests while blocked=0, recovered=10000.
+PASS 10000 detach/reattach cycles and cancelled callbacks. Long stall ends after 12 retries, two flushes and one failure callback.
+
+Mô phỏng hai giờ tăng tốc, đồng hồ và kênh liên lạc giả lập
+seconds=7200 capture_changes=239 width_changes=1028 normal=206820 capture=103410 small=155010 large=155220
+windows=310230 packets=310230 cadence_skips=0 outages=153 resumed=153 expired_rejected=13006 largest_used_age_ms=118
+skips_at_capture_start=0 packets_used_after_120ms=0 tempo_only_ticks_at_test_tag_126=0
+PASS accelerated two-hour mixed replay, repeated PCM, mock clock, audio route and notification transport
+
+Kiểm tra kết nối và hồi quy
+PASS 3 Linux processes, mock notify state, 24000 ticks, 27650 accepted frames, 100 rejected partial writes, 2000 closed ticks, 12100 primary, 9000 alternate, 900 no live frames
+PASS mock channels: 1200000 ticks, 600000 capture, 2000 token recoveries, 1056000 accepted, 182000 silent, zero false reopens
+sender mixer core: full=1797 partial=0 missing=3
+sender mixer bars: full=1797 partial=3 missing=0
+sender remote core: full=1797 partial=0 missing=3
+
+Phân tích tĩnh với Clang trên arm64 không có cảnh báo cho các tệp sau
+CCPMAlbum.m, CCPMLocalWave.m, CCPMMeter.m, CCPMPlayback.m, CCPMRemote.m, GroupAppearance.m, LiveWave.m, NativeGroup.m, Settings.m
+
+Đối chiếu gói, nâng cấp, tài nguyên và mã máy
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-78 com.saoqiang.controllcenter 200 rows, 10 signed slices
+PASS iphoneos-arm64 two extractions preserved 50 synthetic theme and preferences files
+PASS 1.2.6-77 to 1.2.6-78 17 payload files, 12 separate files unchanged, prior rows unchanged, spectrum page verified
+PASS 768 bridge states, 32 text states, 1098000 marquee cases, 1000000 seeks, 32768 tints, GIF resolution, v71 cache
+PASS against supplied FlexMusic R6 C predicates for bridge and overflowing text
+PASS seven keys, 32 settings states, icon/compact asset selection, motion and stale-result guards
+PASS R6 defaults, artwork math byte comparison, MediaRemote aliases, snapshot fields and notification
+PASS R6 package iphoneos-arm64 seven keys and lyric sources, SHA256 8842975f58de569e0eea47fa6857eb11ca24446b75957b70def91a3e649df035
+PASS 50000 R6 timestamp comparisons, 29763 accepted, 20237 rejected
+PASS iphoneos-arm64 15 media selections; horizontal, vertical and shared Volume; 18 extractions, video master absent/OFF/ON, 12 media files intact, 3 silent H.264 fixtures decoded on host
+PASS supplied R6 idle expression, visibility call and hide predicate
+PASS packaged fifth row, labels, defaults, gallery actions and independent hide switch
+PASS host media model: four inputs with audio, seven silent streams decoded, one photo, two package overlays, rename, rollback, delete, shared UUID isolation
+PASS new SpringBoard bridge, optional accessors, group selection layers, legacy and new capture channels and localized strings on both slices.
+PASS MusicPlus and CCPMRemote lack AVPlayer, AVAudioRecorder, audio category and audio session activation selectors.
+Package 18 files including control. Identical paths and file modes. Changed files
+DEBIAN/control
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/Info.plist
+var/jb/Library/ControlCenter/Bundles/MusicPlus.bundle/MusicPlus
+var/jb/Library/MobileSubstrate/DynamicLibraries/CCPMRemote.dylib
+var/jb/Library/MobileSubstrate/DynamicLibraries/ControllCenterPlus.dylib
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/ControllCenterPlusPrefs
+var/jb/Library/PreferenceBundles/ControllCenterPlusPrefs.bundle/Info.plist
+PASS identical SHA256 CCPMMixer.dylib 38db6f86b8bbd8f110347c71cbc198ad18d70c9a577fc73b5b9204f15db7f58d
+ControllCenterPlus-1.2.6-77-MusicPlus-Rootless.deb 850984 bytes SHA256 27241cb701906d4acf3299945857c0063e2f8b7cfea5b66ead58e716aecf495e
+ControllCenterPlus-1.2.6-77-MusicPlus-Rootless-SRC.zip 1479232 bytes SHA256 97686deb772410242414af1efa51c396a184afcc92521d1b67768fe4883883d5
+ControllCenterPlus-1.2.6-78-Rootless.deb 854384 bytes SHA256 4f618596460856699ccd34dd747337eaa3f8fdc0437f700d45c8cecb82bb6c78

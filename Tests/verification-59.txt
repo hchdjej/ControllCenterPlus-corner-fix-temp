@@ -1,0 +1,35 @@
+ControllCenter Plus 1.2.6-59 · MusicPlus · Rootless
+
+Gói để thử trên máy
+ControllCenterPlus-1.2.6-59-MusicPlus-Rootless.deb
+SHA-256  e494219799c4a881c17da1b3f29da3656008175b3441c2ea362d9d1d0dd05c90
+
+Đã biên dịch bằng Clang 22, iPhoneOS 16.5 SDK, mục tiêu iOS 15.0.
+Gói iphoneos-arm64 chứa arm64 và arm64e cho tweak, bảng Cài đặt và MusicPlus.
+Định danh của MusicPlus là com.saoqiang.controllcenter.musicplus.
+
+Các lệnh từ thư mục mã nguồn
+
+  bash Tests/run.sh --host-only
+  bash Tests/sanitize.sh
+  bash Tools/build.sh
+  python3 -B Tests/verify_package.py packages/*_iphoneos-arm64.deb
+  python3 -B Tests/verify_overlay.py packages/*_iphoneos-arm64.deb
+
+Lệnh so sánh cần ba tệp ngoài, lần lượt là gói 58, gói 59 và FlexMusic R6 Rootless
+
+  python3 -B Tests/music_upgrade.py "$OLD_DEB" "$NEW_DEB" "$FLEX_DEB"
+
+Kết quả trên máy build
+
+  PASS  754.032 bố cục, bốn kích thước, mặc định 3×2, lưu khi thả tay.
+  PASS  1.574.272 phép kiểm tra thời gian phát, thứ tự phản hồi, tạm dừng và tua.
+  PASS  11 thanh chỉnh khớp SRC tham chiếu về tên, giá trị, giới hạn, bước chỉnh và đơn vị.
+  PASS  Các chương trình C trong bộ ASan và UBSan đã chạy hết.
+  PASS  132 mục cấu hình và 6 phần mã Mach-O được kiểm tra chữ ký.
+  PASS  Giải nén thử bản 59 hai lần trên dữ liệu mẫu vẫn giữ 38 tệp cũ.
+  PASS  Nâng cấp thử từ 58 qua giải nén, giữ cấu trúc cài đặt cũ và 12 tệp FlexMusic.
+
+Đây là kiểm tra tĩnh, kiểm tra logic và giải nén. Chưa cài trên thiết bị iOS.
+Cần kiểm tra thực tế việc nhận ô của CCSupport, hiển thị bìa, điều khiển ứng dụng nhạc,
+xoay màn hình, đổi cả bốn kích thước và lưu lựa chọn sau khi mở lại Cài đặt.

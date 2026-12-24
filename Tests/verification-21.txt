@@ -1,0 +1,138 @@
+ControllCenter Plus 1.2.6-21 | Linux x86_64 | iPhoneOS 16.5 SDK | minimum target 15.0
+These are C host models and offline package checks. No iPhone, SpringBoard, real gestures, video decoding, capture or power measurements.
+A capture flag changes scheduling and budgets. Recorded timestamps drive a separate deterministic cadence fixture.
+The synthetic out-of-phase 2x3 test retains some gaps and overlaps. See the stack_motion results.
+
+PASS clang static analysis of 23 Objective-C files for arm64 Rootless and arm64e RootHide, 46 passes with empty diagnostic logs
+Build and signing checks
+arm64 arm64e 
+arm64 arm64e 
+dpkg-deb: building package 'com.saoqiang.controllcenter' in 'packages/com.saoqiang.controllcenter_1.2.6-21_iphoneos-arm64e.deb'.
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-21 com.saoqiang.controllcenter 109 rows, 4 signed slices
+arm64 arm64e 
+arm64 arm64e 
+dpkg-deb: building package 'com.saoqiang.controllcenter' in 'packages/com.saoqiang.controllcenter_1.2.6-21_iphoneos-arm64.deb'.
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-21 com.saoqiang.controllcenter 109 rows, 4 signed slices
+
+bash Tests/video.sh 1000000000
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=1000000000 normal=500000002 capture=499999998 hide=596247812 poster=274883212 shared=37268795 play=91600181
+PASS swipe sequences=1000000000 normal=500000000 capture=500000000 cancelledOpen=249952500 reversedClose=250026886 lock=125025422 staleWakesRejected=205306688 consumedWakes=901765322 starts=1840236436 checksum=130005f8bed5f657
+PASS video cadence: 57312 sequences, 5622276 time samples, 196818 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+
+bash Tests/stack_stress.sh 1000000000 8
+PASS [0, 125000000)  fc4d9ecd6933959a
+PASS [125000000, 250000000)  cbde8e4545f8f16b
+PASS [250000000, 375000000)  3b2e4ac39b4d5614
+PASS [375000000, 500000000)  d083522191570d8a
+PASS [500000000, 625000000)  ffd30431b1e3b09b
+PASS [625000000, 750000000)  94f45c8ea756a9dd
+PASS [750000000, 875000000)  5578243732f56150
+PASS [875000000, 1000000000)  ab149c98c6fcbdfa
+PASS cases=1000000000 grouped=131870260 off=562525000 fallback=305604740 sim_60hz=500000000 sim_120hz=500000000 checksum=4975e87ac46dfa83
+
+bash Tests/stress.sh 1000000000 8
+PASS [0, 125000000)  c2d19561f010ec50
+PASS [125000000, 250000000)  cfdbe2098593756b
+PASS [250000000, 375000000)  6b154311a0725512
+PASS [375000000, 500000000)  c8b91b78f55e39e1
+PASS [500000000, 625000000)  cc146846220cd4d7
+PASS [625000000, 750000000)  7b85bd415e3f8910
+PASS [750000000, 875000000)  7b64a086f9331913
+PASS [875000000, 1000000000)  17fb9f9e68450fec
+PASS cases=1000000000 reversals=387501943 missed_callbacks=916669529 landscape=499978310 recording=500010508 normal=499989492 checksum=75a8c51ecdeabef0
+
+bash Tests/sanitize.sh (ASan and UBSan on host C models with leak detection disabled)
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=1234 normal=616 capture=618 hide=738 poster=341 shared=54 play=101
+PASS swipe sequences=1234 normal=617 capture=617 cancelledOpen=316 reversedClose=338 lock=142 staleWakesRejected=232 consumedWakes=1145 starts=2293 checksum=30b2cfb91d706897
+PASS video cadence: 57312 sequences, 5622276 time samples, 196818 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 100000 request/retry sequences
+1234 2000000 264292 1124194 611514 1000000 3fb5135d0125341d
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+
+bash Tests/run.sh
+PASS overlay and 14 targets, all 32768 toggle masks over 32 environment states, 15728640 slot decisions
+PASS video policy cases=100000 normal=49988 capture=50012 hide=59940 poster=27285 shared=3718 play=9057
+PASS swipe sequences=100000 normal=50000 capture=50000 cancelledOpen=24656 reversedClose=25116 lock=12566 staleWakesRejected=20428 consumedWakes=90293 starts=184189 checksum=cf97eac30328e7f5
+PASS video cadence: 57312 sequences, 5622276 time samples, 196818 starts, 9460 old wakes rejected, 1187 recorded timestamps plus 60/120 Hz model clocks
+PASS 500 stack scenarios, 100000 edits, 28352 swaps
+PASS 500 motion scenarios, 250 regular (60/120 Hz), 250 recording cadence (30 Hz), 270500 samples, 100 interrupted pulls, 1500 row swaps, 1500 guard sets.
+Model with synchronous scale: baseline 189158 seams and 99190 bottom offsets over 1 px, shared pivots 0 seams. Native timing not measured.
+Synthetic stagger test: 207600 moving boundaries. Mean absolute gap/overlap 27.554 to 4.714 model pixels. 162532 residuals above 1 pixel, max 18.183 px. This is a stress input, not a phone measurement.
+PASS 10000 synthetic Apple identifiers, v17 aliases, 8 live edits, 31302 reusable frames and inset highlights
+PASS 5764801 interleavings of switch, retry, collapse, presentation and completion.
+PASS 100000 request/retry sequences
+PASS 19656 distinct row orders, 2 positions, missing/duplicate/unsupported controls, native ID and frame checks
+PASS 9528 rapid toggle sequences, 9528 stale tickets rejected, 413900 joined layouts across recorded/60/120 Hz cadence
+1560 layout cases passed
+54600 slider cases passed
+0 stayed in place
+46080 arrangements, 1382400 swaps, 1244160 geometries passed
+1446 transformed edges, 331776 calibrated frames, 1658886 icon placements passed
+PASS option B sizing, 1174464 grids, 7046784 tiles (5303040 with an odd grid dimension)
+6998400 visible tile drag operations passed
+524880 visibility/size/order combinations passed
+Material match and press handoff passed
+Tracks (capture 0): 62784 opacity pairs, 408 reversals, max step in 0.3143 / out 0.5524
+Tracks (capture 1): 62784 opacity pairs, 198 reversals, max step in 0.3143 / out 0.5524
+Diagonal crossings, compact cells and continuous panel edges passed
+Status mismatch, missing subtitle, press continuity and stale geometry passed
+Motion: 34992 paths, 1936224 frames, 699840 mid-flight reversals passed
+Playback: 4374 timing cases including 0..160 ms setup and 0..8 missed callbacks passed
+Repeated events and coalescing passed
+Interrupted transitions: 40608 displayed panel positions recovered with delayed frames
+Tracks: 12672 -> 5389 submitted values for 6 opens and 6 closes, 57.5% fewer. All visible knots matched.
+Interrupted transitions: 20304 displayed panel positions recovered with delayed frames
+Tracks: 6468 -> 3031 submitted values for 6 opens and 6 closes, 53.1% fewer. All visible knots matched.
+60 Hz or capture: 3031 vs 5389 values, 43.8% fewer than 1.2.6-12.
+IMG_2215: 9 fixtures x 6 origins x 2 directions, max horizontal error 97.50 -> 0.50 MOV pixels (model)
+Invalid layouts, reordered buttons, stale gestures, touch handoff and bounded return passed
+Idle preparation with capture changes: 55208 interruption and frame budget scenarios passed
+IMG_2217: 1187 timestamps, 28224 simulated transitions, 657768 samples. Maximum wait for next recorded frame 50.00 ms.
+PASS [0, 100000)  786be4dab67063ce
+PASS cases=100000 reversals=38430 missed_callbacks=91724 landscape=49899 recording=50003 normal=49997 checksum=786be4dab67063ce
+PASS [0, 100000)  d4a2f08981709e33
+PASS cases=100000 grouped=13394 off=56496 fallback=30110 sim_60hz=50000 sim_120hz=50000 checksum=d4a2f08981709e33
+PASS 15 video targets, row order, 15 independent switches and selections
+Slider and connectivity settings passed
+28 modules and six retired preferences passed
+PASS iphoneos-arm64 ControllCenter Plus 1.2.6-21 com.saoqiang.controllcenter 109 rows, 4 signed slices
+PASS iphoneos-arm64 two extractions preserved 38 synthetic theme and preferences files
+PASS iphoneos-arm64e ControllCenter Plus 1.2.6-21 com.saoqiang.controllcenter 109 rows, 4 signed slices
+PASS iphoneos-arm64e two extractions preserved 38 synthetic theme and preferences files
+
+Offline extraction on temporary trees with sample settings. No system install or device access.
+PASS v20 file comparison, changes to existing files limited to README.md, control, Prefs/Resources/Info.plist, Runtime/Entry.m, Runtime/VideoBackdrop.h, Runtime/VideoBackdrop.m, Tests/run.sh, Tests/sanitize.sh, Tests/verify_package.py, Tests/video.sh
+PASS 15 destinations, gallery, importer, Settings icons, theme, 2x1/2x3 and connectivity implementation identical to preview
+PASS lifecycle guards, silent player, poster fallback and event-driven playback source checks
+PASS iphoneos-arm64e 1.2.6-19 to 1.2.6-21 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64e 1.2.6-20 to 1.2.6-21 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS RootHide repeated extraction preserved 15 sample selections, thumbnail, poster and movie
+PASS iphoneos-arm64 1.2.6-19 to 1.2.6-21 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS iphoneos-arm64 1.2.6-20 to 1.2.6-21 and repeat extraction, 239 theme files byte-identical, 3 preference icons and sample preferences intact
+PASS Rootless repeated extraction preserved 15 sample selections, thumbnail, poster and movie
+
+SHA-256 of release packages, runtime changes and main test inputs
+11d6b0d5b7cda1240cf252d99eb99342225c8f2d594dbd52957f1a35bbfd1aed  ControllCenterPlus-1.2.6-21-RootHide.deb
+d187b2dcdad1ce0082b0394dbfc6db5d6bfa60fed6c60a782d856404d71bbbdd  ControllCenterPlus-1.2.6-21-Rootless.deb
+ece41a5b6d6455e4d35d3296eb4ff78827390123cc6af8800e38e21f07114713  Runtime/Entry.m
+53106dc5e01d14901c4833e3bdaee8b2ef2d11b8e2c4be9e3f35e8b065dc52d2  Runtime/VideoBackdrop.h
+170b320e3e4f7eb0b39d7d795d38698e61acd06e0c2e4f5fa0fc41a2c99266f5  Runtime/VideoBackdrop.m
+11b3ace6b22c267fee119c5268bbec2e71d004e255e978866ee92343c0789e05  Common/VideoPolicy.h
+c6c05477ca3845ae500bc4b44af45cde23f04a51393ab1b5c8f0d61a631d0881  Common/VideoTargets.h
+af0e3d547daa8101fa7eb12ca9bfabea211db8a99b836ec2c8133d6ac8e21b3e  Common/VideoTransition.h
+9561f9915471f5bbb8a5f68636157c2bfeae89b5b96adc09c2ec69106b597cec  Tests/video_cadence.c
+4a261f8abc4c2631709b2531b37bb048e1baa3eff25281915ac4c6545d5522d4  Tests/video_policy.c
+81f004af0391a952ed08cb6b2edaa4ebb708a5223df1c2df155758aaf1f28d9f  Tests/video_swipe.c
+408e092e892cebc3f857bb9b26791c5bc48eed9366c3e8eeb0242ee2ba6af557  Tests/video_targets.c
+14fac666c45d71d8ccdf237309ba7e2a737ce4b58b014cbf8623a766944766b1  Tests/video.sh
+02fe87341c2e2e897482fe05bb97b149b5cd81ccf19f5a971b217936494973bc  Tests/stress.c
+8e91857ee2bf83944fdf84a1ea2924948a7f4a3d5927224d63d85b37ac6201af  Tests/stack_stress.c

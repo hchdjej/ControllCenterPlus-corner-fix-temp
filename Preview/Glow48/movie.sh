@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+./render | ffmpeg -y -hide_banner -nostdin -loglevel warning -stats_period 4 -stats -f rawvideo -pix_fmt rgb24 -video_size 1080x1920 -framerate 60 -i pipe:0 -an -vf 'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p' -color_primaries bt709 -colorspace bt709 -color_trc bt709 -color_range tv -movflags +faststart -vcodec libx264 -threads 5 -filter_threads 2 -preset fast -profile:v high -level:v 4.2 -crf 15.5 -maxrate 15M -bufsize 30M -g 120 -force_key_frames '0,5,12.5,20,27.5,35,42.5,50,57.5,59.5,61.5,63.5,65.5' -x264-params 'aq-mode=3:aq-strength=0.75:deblock=-1,-1' picture.mp4

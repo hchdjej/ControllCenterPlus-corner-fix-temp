@@ -1,0 +1,47 @@
+ControllCenter Plus 1.2.6-80 · Rootless
+Đối chiếu Music Plus với 1.2.6-79
+
+PHẠM VI
+
+40.000 phiên mô phỏng × 50.000 lượt hiển thị hoạt động = 2.000.000.000 cặp, một lượt cho mỗi bản với cùng đầu vào. Mỗi phiên tương ứng khoảng 28–42 phút nếu cố định 30 hoặc 20 Hz. Thời gian được tăng tốc. Phép thử chạy trên Linux x86_64. Các lượt trong cùng phiên có liên quan với nhau. Không quy đổi số lượt này thành số bài hát hoặc số phiên quay trên iPhone.
+
+Có 1.874.921.652 lượt đang quay, trong đó 1.406.395.016 lượt vừa quay vừa mở rộng và 351.658.284 lượt trong nhóm này gắn cờ nhiệt cao. Có 10.529.329 lần thay đổi hình học. Mô hình chuyển qua 8 kích thước, 3 mức tốc độ, 12 tình huống nguồn và các giới hạn 1, 2, 5, 20, 50 hạt. Cả hai bên đều tính trạng thái 72 điểm vòng, độ nảy bìa, 24 hoặc 51 chiều cao cột và chuyển động từng hạt. Không bỏ qua lượt nào trong phép thử chính.
+
+Dữ liệu dùng 512 cấu hình phổ tổng hợp có sẵn, kể cả hàng im lặng và từng dải đơn. Thời điểm, độ trễ, gián đoạn, mẫu lặp, nguồn dự phòng và bố cục thay đổi theo cùng chuỗi xác định. Các hàm tính vòng, đặt hạt bản 79 được đối chiếu với SRC gốc. Phép thử dùng mô hình lựa chọn từ các nguồn đã cung cấp, không tái hiện đầy đủ thời gian khởi động bộ phân tích iOS. Việc nhận gói, xử lý DSP, khởi động nguồn, giữ và hủy lớp được thử riêng.
+
+KHI QUAY VÀ MỞ RỘNG
+
+• Lặp chính mẫu vừa dùng trong lúc có nguồn khác mới hơn và cho dữ liệu khác giảm từ 134.648.841 xuống 12.091.026, tương đương 91,02%. Mức lặp còn lại chủ yếu liên quan đến khoảng chờ trước khi đổi nguồn. Đây là số lượt chọn dữ liệu, không phải số khung hình đứng.
+• Chọn mẫu chậm hơn lựa chọn đang có từ 64 ms giảm từ 149.199.886 xuống 0. Đây là chênh lệch giữa hai mốc thu mẫu, không phải độ trễ từ loa đến màn hình.
+• Đổi nguồn khi cả hai lượt liên tiếp đều có tín hiệu giảm từ 97.742.298 xuống 50.651.136.
+• 158.386.152 lượt trong nhóm này không có nguồn khác 0 hợp lệ, gồm các khoảng im lặng hoặc mất dữ liệu có chủ đích. Cả hai bản trả về 0 theo thiết kế, không lấy BPM để tự tạo nhịp.
+
+TRÊN CẢ 2 TỶ CẶP
+
+• Lặp trong khi có nguồn mới hơn giảm từ 196.986.493 xuống 33.574.111. Số lượt chậm hơn lựa chọn đang có từ 64 ms giảm từ 211.751.997 xuống 12.812.565. Số còn lại thuộc nhóm không quay. Không thay chính sách ưu tiên nguồn chính khi không quay.
+• Không có mẫu quá 120 ms được chọn, không bỏ sót khi mô hình có nguồn hợp lệ, không phát sinh hạt mới nếu không có tín hiệu. Cả hai bản đều có 224.842.193 lượt không có đầu vào khả dụng.
+• Hạt bị cắt ngay khi sinh giảm từ 950.140 trên 632.443.947 lần thử xuống 0 trên 632.148.294 lần thử. Số lượt có mức âm đủ ngưỡng nhưng không thấy hạt trong mô hình giảm từ 45.164 xuống 0. Mô hình tính là thấy hạt khi hệ số hiển thị lớn hơn 0. Mô hình không đo điểm ảnh thực, ánh sáng, độ trong suốt do người dùng đặt hoặc lớp che bên ngoài.
+• Số lần làm mượt hình vòng giảm từ 4.414.564.620 xuống 2.000.000.000, bớt 54,70%. Các bước tính thay đổi mức âm theo thời gian vẫn được giữ đủ.
+
+THỬ RIÊNG
+
+• Đầu vào bộ điều khiển dao động 28–38 ms. Số mẫu mới tăng từ 18.000 lên 35.999 trên 36.000 lượt. Lượt đầu xác nhận mốc ban đầu. Với đầu vào 120 Hz, bản 80 nhận 3.000 mẫu mới trong 100 giây.
+• Khi nguồn chính chập chờn 5 Hz và có dự phòng đang thay đổi ở lịch vẽ 30 Hz, số lượt trống giảm từ 120 xuống 0 trên 25.200 lượt bị tác động. Vòng và phổ lặp mẫu giảm từ 12.600 xuống 240. Ở 20 Hz, giảm từ 8.400 xuống 240 trên 16.800 lượt. Trong các bài này, nguồn chính phục hồi 120/120 lần mỗi trường hợp. Mất mọi nguồn vẫn làm hiệu ứng giảm dần.
+• 4.000 tình huống gói cũ, hết hạn, sai phiên và ở tương lai. Ghi đè bằng gói cũ giảm từ 2.000 xuống 0. Trống tín hiệu giảm từ 1.000 xuống 0. Toàn bộ mẫu hết hạn đều được loại ở cả hai bản.
+• 360.448 cặp kiểm tra trên 22 cỡ trình phát. Hạt mới bị cắt giảm từ 3.036 xuống 0. Kiểm tra thay đổi cửa sổ giữ trạng thái 8.000/8.000 lần ở 85 ms và xóa đúng 4.000/4.000 lần ở 170 ms. Kiểm tra 200.000 trường hợp cột bị che vẫn cập nhật đủ 100.000 thay đổi nhìn thấy.
+• Bài phát lại PCM tổng hợp trong 2 giờ mô phỏng có 239 lần chuyển trạng thái quay, 1.028 lần đổi độ rộng, 310.230 gói và 153/153 lần phục hồi. Các bài khác kiểm tra 14 tổ hợp 44,1 và 48 kHz, nhiều độ lệch giữa hai đồng hồ, đóng/mở, im lặng, đổi cách sắp xếp kênh và quyền sở hữu lớp.
+• So với 79, thời gian CPU cho phần tính chung vòng, độ nảy, cột và hạt ở 6 trường hợp mở rộng giảm từ 13,8% đến 29,9%. Mỗi số dùng trung vị của 3 lượt chạy riêng trên cùng một lõi. Mỗi lượt lấy trung vị 7 lần × 24.000 bước trên Linux với GCC -O3 -march=native. Đầu vào giống nhau, cùng nguồn chính. Không gồm DSP, IPC, tạo đường vẽ, GPU hoặc ghi video. Khi nguồn cũ bỏ mẫu, bản 80 có thể xử lý nhiều dữ liệu hợp lệ hơn. Khi chạy đồng thời với các phép thử khác, ở 50 hạt và 30 Hz từng ghi nhận thời gian CPU tăng 2,9% khi mở rộng và 9,9% khi thu gọn. Kết quả thay đổi theo tải máy. Không dùng phần trăm này để suy ra mức tiêu thụ pin hoặc giảm nhiệt.
+• 100.000 lần kiểm tra 1–4 bước tính cho kết quả vòng cuối, mức âm và độ nảy trùng từng bit khi dùng cùng đầu vào. Bộ kiểm thử trên máy build và kiểm tra AddressSanitizer, UndefinedBehaviorSanitizer đã qua, gồm 1 triệu cặp kiểm tra hình học riêng. Phân tích tĩnh Clang trên 8 tệp không phát hiện vấn đề.
+
+GÓI ROOTLESS
+
+Kiểm tra 10 phần mã arm64 và arm64e đã ký, 200 dòng tùy chọn, 18 tệp gồm thông tin gói. Đường dẫn và quyền giữ nguyên. Giải nén cài đè trong thư mục thử giữ nguyên tùy chọn, giao diện và tệp nền mẫu. Không cài lên iPhone, không đo FPS, nhiệt độ hoặc mức pin của thiết bị. Cần thử trực tiếp để xác nhận trên phiên bản iOS, ứng dụng phát nhạc và đường âm thanh cụ thể.
+
+SHA-256 của DEB 80
+8c35affc6336d0785ac149600185966f522c704a30bdfa203a5240719b3cf648
+SHA-256 của DEB 79 dùng đối chiếu
+4033b343a17ab4263dbd0f7c1350346f3edce661789da7cc9225571f0e7e1a05
+SHA-256 của ZIP 79 dùng đối chiếu
+0141498e59f6ef0ea96a670222866979cc105678fde36d0653667d20148a8d91
+
+Xem README.md để dựng lại và chạy thử. Các nhật ký gốc cùng mã kiểm tra nằm trong Tests. Thống kê chia nhóm được đếm lại từ đúng chuỗi đầu vào của lần chạy chính. Chạy lại 50 triệu cặp đầu trên 7 luồng cho hai mã kiểm tra trùng với mốc đầu của lần chạy 9 luồng. Các phép kiểm tra bổ sung không cộng vào 2 tỷ cặp đã nêu.
