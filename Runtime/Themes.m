@@ -427,7 +427,17 @@ void CCRefreshThemeView(UIView *view) {
                     different,newPass,!objc_getAssociatedObject(old,&customKey))) return;
             UIImage *fresh=nil;
             requestDepth++;
-            @try {fresh=reloadImage(old);}
+            @try {
+                // UIImage's named-image cache can keep the previous DIY PNG
+                // alive even after the selected theme and our own caches have
+                // changed. Resolve the current theme directly first; use the
+                // original request only when the new theme has no replacement.
+                if (CCFlag(CCActive(),@"ccbDIYIconEnabled")) {
+                    id bundle=recipe[2]==NSNull.null?nil:recipe[2];
+                    fresh=customImage(recipe[1],bundle);
+                }
+                if (!fresh) fresh=reloadImage(old);
+            }
             @finally {requestDepth--;}
             if (fresh && fresh!=old && iv.image==old) {
                 if (!objc_getAssociatedObject(fresh,&sourceKey))
