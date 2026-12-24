@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install release-test media tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Build package
         run: bash Tools/linux-build.sh --rootless-only
       - uses: actions/upload-artifact@v4
